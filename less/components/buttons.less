@@ -1,6 +1,6 @@
 button, .button {
 	display: inline-block;
-	padding: 8px 12px 12px 8px;
+	padding: 8px 8px 10px 8px;
 	border: 1px solid @primary;
 	color: @primary;
 	.-transition;
@@ -29,9 +29,13 @@ button, .button {
 	.-shadow;
 }
 
-.-with-icon i {
-	display: inline-block;
-	padding-right: 8px;
+.-with-icon {
+	padding: 8px 12px 12px 8px;
+
+	i {
+		display: inline-block;
+		padding-right: 8px;
+	}
 }
 
 .-minimal {

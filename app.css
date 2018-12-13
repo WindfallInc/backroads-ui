@@ -29,12 +29,7 @@
   font-family: "clarendon-text-pro", serif;
   font-weight: 400;
 }
-/**
-* Windfall Framework
-* ---------------
-* Built with love by your friends @windfallstudio
-* http://www.windfallstudio.com
-*/
+/** * Windfall Framework * --------------- * Built with love by your friends @windfallstudio * http://www.windfallstudio.com */
 html,
 body,
 div,
@@ -331,9 +326,7 @@ h6 {
   font-weight: normal;
   margin-bottom: 20px;
 }
-/*=====================================================
- Links & Paragraph styles
- ======================================================*/
+/*===================================================== Links & Paragraph styles ======================================================*/
 p {
   font-family: 'trade-gothic-next', sans-serif;
   font-weight: 400;
@@ -382,9 +375,7 @@ a:hover {
 .-heavy {
   font-weight: 800;
 }
-/*=====================================================
- Lists
- ======================================================*/
+/*===================================================== Lists ======================================================*/
 ul,
 ol {
   margin-bottom: 0.273em;
@@ -491,7 +482,7 @@ h4 small,
 h5 small {
   color: #777;
 }
-/*  Blockquotes  */
+/* Blockquotes */
 blockquote {
   line-height: 20px;
   color: #777;
@@ -519,10 +510,9 @@ blockquote cite a:visited {
   color: #555555;
 }
 hr {
-  border: 1px solid #ccc;
-  clear: both;
-  margin: 16px 0 18px;
-  height: 0;
+  margin: 20px 0;
+  border: none;
+  border-bottom: 1px solid #bcbab5;
 }
 abbr,
 acronym {
@@ -535,7 +525,7 @@ acronym {
 abbr {
   text-transform: none;
 }
-/** Print styles.  Inlined to avoid required HTTP connection: www.phpied.com/delay-loading-your-print-css/ Credit to Paul Irish and HTML5 Boilerplate (html5boilerplate.com) */
+/** Print styles. Inlined to avoid required HTTP connection: www.phpied.com/delay-loading-your-print-css/ Credit to Paul Irish and HTML5 Boilerplate (html5boilerplate.com) */
 @media print {
   * {
     background: transparent !important;
@@ -3957,7 +3947,7 @@ and also iPads specifically.
 button,
 .button {
   display: inline-block;
-  padding: 8px 12px 12px 8px;
+  padding: 8px 8px 10px 8px;
   border: 1px solid #53c4bd;
   color: #53c4bd;
   transition: 0.2s linear all;
@@ -3980,6 +3970,9 @@ button:hover,
 }
 .-shadow-hover:hover {
   box-shadow: 0px 0px 60px -3px rgba(0, 0, 0, 0.33);
+}
+.-with-icon {
+  padding: 8px 12px 12px 8px;
 }
 .-with-icon i {
   display: inline-block;
