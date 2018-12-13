@@ -1,0 +1,75 @@
+button, .button {
+	display: inline-block;
+	padding: 8px 12px 12px 8px;
+	border: 1px solid @primary;
+	color: @primary;
+	.-transition;
+
+	&:hover {
+		background: @primary;
+		color: white;
+	}
+}
+
+.-full-width {
+	display: block;
+	width: 100%;
+}
+
+.-rounded {
+	border-radius: 5px;
+}
+
+.-border-under {
+	border: none;
+	border-bottom: 1px solid @primary;
+}
+
+.-shadow-hover:hover {
+	.-shadow;
+}
+
+.-with-icon i {
+	display: inline-block;
+	padding-right: 8px;
+}
+
+.-minimal {
+	border: 1px solid transparent;
+
+	&:hover {
+		background: transparent;
+		color: @hover;
+		border-bottom: 1px solid @hover;
+	}
+}
+
+.-button-warning {
+	border-color: @warning;
+	color: @warning;
+	.-transition;
+
+	&:hover {
+		background: @warning;
+	}
+}
+
+.-button-danger {
+	border-color: @danger;
+	color: @danger;
+	.-transition;
+
+	&:hover {
+		background: @danger;
+	}
+}
+
+.-button-success {
+	border-color: @success;
+	color: @success;
+	.-transition;
+
+	&:hover {
+		background: @success;
+	}
+}
