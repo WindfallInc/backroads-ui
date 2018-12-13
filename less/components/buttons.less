@@ -77,3 +77,58 @@ button, .button {
 		background: @success;
 	}
 }
+
+.buttons {
+	.button {
+		border: 1px solid @primary;
+		border-right: none;
+		margin-left: -4px;
+	}
+
+	.button:last-child {
+		border-right: 1px solid @primary;
+	}
+
+}
+
+.buttons.-pills {
+	.button:first-child {
+		border-radius: 5px 0 0 5px;
+	}
+
+	.button:last-child {
+		border-radius: 0 5px 5px 0;
+	}
+}
+
+.buttons.-minimal {
+	border-bottom: 1px solid @primary;
+
+	.button {
+		border: 2px solid transparent;
+
+		&:hover {
+			background: transparent;
+			color: @hover;
+			border-bottom: 2px solid @hover;
+		}
+	}
+}
+
+.buttons.-vertical {
+	.button {
+		display: block;
+		width: 100%;
+		border: 1px solid @primary;
+		border-bottom: none;
+	}
+
+	.button:first-child {
+		border-radius: 5px 5px 0 0;
+	}
+
+	.button:last-child {
+		border-radius: 0 0 5px 5px;
+		border-bottom: 1px solid @primary;
+	}
+}

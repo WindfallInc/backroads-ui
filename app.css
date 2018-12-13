@@ -4010,6 +4010,44 @@ button:hover,
 .-button-success:hover {
   background: #66ba89;
 }
+.buttons .button {
+  border: 1px solid #53c4bd;
+  border-right: none;
+  margin-left: -4px;
+}
+.buttons .button:last-child {
+  border-right: 1px solid #53c4bd;
+}
+.buttons.-pills .button:first-child {
+  border-radius: 5px 0 0 5px;
+}
+.buttons.-pills .button:last-child {
+  border-radius: 0 5px 5px 0;
+}
+.buttons.-minimal {
+  border-bottom: 1px solid #53c4bd;
+}
+.buttons.-minimal .button {
+  border: 2px solid transparent;
+}
+.buttons.-minimal .button:hover {
+  background: transparent;
+  color: #2d847e;
+  border-bottom: 2px solid #2d847e;
+}
+.buttons.-vertical .button {
+  display: block;
+  width: 100%;
+  border: 1px solid #53c4bd;
+  border-bottom: none;
+}
+.buttons.-vertical .button:first-child {
+  border-radius: 5px 5px 0 0;
+}
+.buttons.-vertical .button:last-child {
+  border-radius: 0 0 5px 5px;
+  border-bottom: 1px solid #53c4bd;
+}
 .alert {
   position: relative;
   background: white;
@@ -4020,6 +4058,30 @@ button:hover,
   font-size: 14px;
   text-transform: uppercase;
   font-weight: 700;
+}
+.card {
+  position: relative;
+  border: 1px solid #bcbab5;
+  padding: 20px;
+}
+.card.-with-image {
+  padding: 170px 20px 20px 20px;
+}
+.card.-with-image .image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 150px;
+}
+.card.with-footer {
+  padding-bottom: 110px;
+}
+.card.with-footer .card-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
 }
 /* Custom Styles */
 /* Mobile Styles */
