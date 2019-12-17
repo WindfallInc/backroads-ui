@@ -12,6 +12,60 @@
   font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
 }
+.-blue {
+  color: #2cbbe7;
+}
+.-teal {
+  color: #53c4bd;
+}
+.-purple {
+  color: #2e358f;
+}
+.-red {
+  color: #ee5a66;
+}
+.-teal {
+  color: #53c4bd;
+}
+.-green {
+  color: #66ba89;
+}
+.-yellow {
+  color: #f3ae00;
+}
+.-orange {
+  color: #ff880c;
+}
+.-lime {
+  color: #a9b500;
+}
+.-blue-bg {
+  background: #2cbbe7;
+}
+.-teal-bg {
+  background: #53c4bd;
+}
+.-purple-bg {
+  background: #2e358f;
+}
+.-red-bg {
+  background: #ee5a66;
+}
+.-teal-bg {
+  background: #53c4bd;
+}
+.-green-bg {
+  background: #66ba89;
+}
+.-yellow-bg {
+  background: #f3ae00;
+}
+.-orange-bg {
+  background: #ff880c;
+}
+.-lime-bg {
+  background: #a9b500;
+}
 /** * Windfall Framework * --------------- * Built with love by your friends @windfallstudio * http://www.windfallstudio.com */
 html,
 body,
@@ -2431,34 +2485,8 @@ img {
 .ie9 .checkbox.checked i {
   top: 0;
 }
-/* ------------------ COLORS -------------------- */
-.-blue {
-  color: #2cbbe7;
-}
-.-teal {
-  color: #53c4bd;
-}
-.-purple {
-  color: #2e358f;
-}
-.-red {
-  color: #ee5a66;
-}
-.-teal {
-  color: #53c4bd;
-}
-.-green {
-  color: #66ba89;
-}
-.-yellow {
-  color: #f3ae00;
-}
-.-orange {
-  color: #ff880c;
-}
-.-lime {
-  color: #a9b500;
-}
+/* ------------------ BASIC COLORS -------------------- */
+/* ------------------ Additional color modifiers should be added in colors.less */
 .-dark {
   color: #403e43;
 }
@@ -2470,33 +2498,6 @@ img {
 }
 .-primary {
   color: #53c4bd;
-}
-.-blue-bg {
-  background: #2cbbe7;
-}
-.-teal-bg {
-  background: #53c4bd;
-}
-.-purple-bg {
-  background: #2e358f;
-}
-.-red-bg {
-  background: #ee5a66;
-}
-.-teal-bg {
-  background: #53c4bd;
-}
-.-green-bg {
-  background: #66ba89;
-}
-.-yellow-bg {
-  background: #f3ae00;
-}
-.-orange-bg {
-  background: #ff880c;
-}
-.-lime-bg {
-  background: #a9b500;
 }
 .-dark-bg {
   background: #403e43;
