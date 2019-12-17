@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h2 id="preprocessing">Preprocessing</h2>
+
+<p>We use LESS. You can use <a href="https://codekitapp.com/">Code Kit</a>. If it&#8217;s a Laravel Project, you should use <a href="https://laravel.com/docs/5.7/mix">Laravel Mix</a>.</p>
+
+<h2 id="compilingsetup">Compiling &amp; Setup</h2>
+
+<p>If it&#8217;s a Laravel project, you should be using <a href="https://laravel.com/docs/5.7/mix">Laravel Mix</a> to compile assets. When you start a new project, you should copy the <code>less</code> directory in the (Orca)<a href="#cn:1" id="cnref:1" title="see citation" class="citation">(1)</a> repository into your <code>resources/assets</code> directory and edit <code>webpack.mix.js</code> to match the code below.</p>
+
+<pre><code class="js">
+let mix = require('laravel-mix');
+
+/*
+ |--------------------------------------------------------------------------
+ | Mix Asset Management
+ |--------------------------------------------------------------------------
+ |
+ | Mix provides a clean, fluent API for defining some Webpack build steps
+ | for your Laravel application. By default, we are compiling the Sass
+ | file for the application as well as bundling up all the JS files.
+ |
+ */
+
+mix.js('resources/assets/js/app.js', 'public/js')
+   .less('resources/assets/less/app.less', 'public/css');
+
+</code></pre>
+
+<h3 id=".componentand.component-element">.component and .component-element</h3>
+
+<pre><code class="html">&lt;div class=&quot;news&quot;&gt;
+</code></pre>
+
+<ul>
+<li>A single reusable component or pattern</li>
+<li>Children are separated with <code>_</code></li>
+<li>All lowercase, can contain <code>-</code> in name</li>
+<li>Avoid more than 3 levels deep</li>
+</ul>
+
+<pre><code class="css">
+.news {
+     … 
+    .news_story {
+             … 
+        .publish-date {
+             … 
+        }
+    }
+}
+
+</code></pre>
+
+<pre><code class="html">&lt;div class=&quot;news&quot;&gt;
+    &lt;div class=&quot;news_item&quot;&gt;
+        &lt;div class=&quot;publish-date&quot;&gt;
+</code></pre>
+
+<p>Be descriptive with component elements. Consider <code>class=&quot;news_story&quot;</code> instead of <code>class=&quot;news_item&quot;</code></p>
+
+<pre><code class="html">&lt;div class=&quot;news&quot;&gt;
+    &lt;div class=&quot;.news_story&quot;&gt;
+</code></pre>
+
+<p>You can use plurals &amp; singulars for readability. Consider <code>class=&quot;member&quot;</code> instead of <code>class=&quot;members__member&quot;</code></p>
+
+<pre><code class="html">&lt;div class=&quot;members&quot;&gt;
+    &lt;div class=&quot;member&quot;&gt;
+</code></pre>
+
+<h3 id=".-modifier">.-modifier</h3>
+
+<pre><code class="html">&lt;div class=&quot;button -rounded -active&quot;&gt;
+</code></pre>
+
+<pre><code class="css">.button {
+    .-rounded {
+        …  
+    }
+
+    .-active {
+        …
+    }
+}
+</code></pre>
+
+<ul>
+<li>A modifier changes only simple properties of a component, or adds a property</li>
+<li>Modifiers are <strong>always tied</strong> to a component and don&#8217;t work on their own. It&#8217;s okay to write &#8220;global&#8221; modifier selectors, they need to be in the <code>modifiers.less</code> directory.</li>
+<li>Multiple modifiers are possible. Each modifier is responsible for a property: <code>class=&quot;alert -success -rounded -large&quot;</code>. If you keep using these modifiers together, consider a <strong>variation</strong> (see below)</li>
+<li>Since modifiers have a single responsibility, the order in HTML or CSS shouldn&#8217;t matter</li>
+</ul>
+
+<h3 id=".component--variation">.component&#8211;variation</h3>
+
+<pre><code class="html">&lt;div class=&quot;alert--success&quot;&gt;
+</code></pre>
+
+<pre><code class="css">.alert--success {
+    .alert;
+    …
+    
+    /* Variations */
+    .-success;
+    .-rounded;
+    .-large;
+}
+</code></pre>
+
+<ul>
+<li>A variation adds more than one properties at once to a class, and acts as a shorthand for multiple modifiers often used together</li>
+<li>It&#8217;s used stand-alone without the need to use the base class <code>button</code></li>
+<li>Even variations should be generic and reusable if possible: <code>class=&quot;alert--success&quot;</code> is better than <code>class=&quot;partner--saved&quot;</code></li>
+</ul>
+
+<h3 id=".-helper-property">.-helper-property</h3>
+
+<pre><code class="html">&lt;div class=&quot;-align-right&quot;&gt;
+&lt;div class=&quot;-visibility-hidden&quot;&gt;
+&lt;div class=&quot;-text-ellipsis&quot;&gt;
+&lt;div class=&quot;-margin-top&quot;&gt;
+</code></pre>
+
+<ul>
+<li>Reusable utility classes throughout the entire project like modifiers that are often used.</li>
+<li>Prefixed by type (= the property that will be effected)</li>
+<li>Each helper class is responsible for a well-defined set of properties.</li>
+</ul>
+
+<h2 id="domstructure">DOM structure</h2>
+
+<ul>
+<li>All styling is done by classes (except for HTML that is out of our control IE: dynamic image backgrounds.)</li>
+<li>Avoid #id&#8217;s for styling</li>
+<li>Make elements easily reusable, moveable in a project, or between projects</li>
+<li>Avoid multiple components on 1 DOM-element. Break them up.</li>
+</ul>
+
+<pre><code class="html">&lt;!-- Try to avoid, news padding or margin could break the grid--&gt; 
+&lt;div class=&quot;three columns news&quot;&gt;
+    …
+&lt;/div&gt;    
+
+&lt;!-- More flexible, readable &amp; moveable --&gt;
+&lt;div class=&quot;three columns&quot;&gt;
+    &lt;article class=&quot;news&quot;&gt;
+        …
+    &lt;/article&gt;
+&lt;/div&gt;   
+</code></pre>
+
+<p>Tags are interchangeable since styling is done by class.</p>
+
+<pre><code class="html">&lt;!-- All the same --&gt;
+&lt;div class=&quot;article&quot;&gt;
+&lt;section class=&quot;article&quot;&gt;
+&lt;article class=&quot;article&quot;&gt;
+</code></pre>
+
+<p>Html tags that are out of control (eg. the output of an editor) are scoped by the component.</p>
+
+<pre><code class="html">&lt;div class=&quot;article&quot;&gt;
+    &lt;!-- custom html output --&gt;
+&lt;/div&gt;    
+</code></pre>
+
+<pre><code class="css">.article {
+    /* Tag instead of class here */
+    &amp; h2 {
+        …
+    }
+
+    &amp; p {
+        …
+    }    
+}
+</code></pre>
+
+<h3 id="classorder">Class order</h3>
+
+<pre><code class="html">&lt;div class=&quot;component -modifier -helper&quot;&gt;
+</code></pre>
+
+<p>Visual class grouping can be done with <code>… | …</code>:</p>
+
+<pre><code class="html">&lt;div class=&quot;component | -modifier | -helper&quot;&gt;
+</code></pre>
+
+<h2 id="codestyle">Code style</h2>
+
+<p>Position and Display properties should always be listed first within a rule set.</p>
+
+<pre><code class="css">
+.item {
+    position: fixed;
+    display: block;
+}
+
+</code></pre>
+
+<p>Mixins should always be listed last, unless the mixin contains position or display properties.</p>
+
+<pre><code class="css">
+.item {
+    position: fixed;
+    display: block;
+    -rounded;
+    -transition;
+    -shadow;
+}
+
+</code></pre>
+
+<p>If mixins contain position or display properties, the modifier name should match be the start with the property name and the the value <code>.-name-value</code>.</p>
+
+<pre><code class="css">
+.-display-flex {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+}
+
+.item {
+    -display-flex;
+}
+
+</code></pre>
+
+<h2 id="filestructure">File structure</h2>
+
+<p>The <code>less</code> directory in Orca is structured like this:</p>
+
+<h3 id="basedirectory">Base Directory</h3>
+
+<p>The <code>base</code> directory contains the twelve column grid and css reset files for the framework. These are called into the <code>base.less</code> file.</p>
+
+<pre><code>|-- base
+|--- grid.less
+|--- reset.less
+
+</code></pre>
+
+<h3 id="componentsdirectory">Components Directory</h3>
+
+<p>The <code>components</code> directory contains optional styles that can be added to the framework files for the framework. To start, it contains a flex grid, forms styling and table styling. Added libraries should be added to this directory.</p>
+
+<pre><code>|-- components
+|--- flex.less
+|--- forms.less
+|--- tables.less
+</code></pre>
+
+<h3 id="app.lessfile">app.less File</h3>
+
+<p>The <code>app.less</code> file is a list of included <code>.less</code> files and media queries. There shouldn&#8217;t be any styles written here.</p>
+
+<pre><code>|-- app.less
+</code></pre>
+
+<h3 id="requiredfiles">Required Files</h3>
+
+<p>The remainder of the files are required for the framework to compile. <code>options.less</code> is where required variables, colors and fonts are set. <code>modifiers.less</code> is where modifying mixins are set. Mobile styles go into <code>mobile.less</code> and all project-specific styles go into <code>style.less</code>.</p>
+
+<pre><code>|-- base.less
+|-- mobile.less
+|-- modifiers.less
+|-- options.less
+|-- style.less
+</code></pre>
+
+<div class="citations">
+<hr />
+<ol>
+
+<li id="cn:1">
+<p> <a href="#cnref:1" title="return to body" class="reversecitation">&#160;&#8617;</a></p>
+</li>
+
+</ol>
+</div>
+
+</body>
+</html>
+

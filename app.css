@@ -5,19 +5,19 @@
   font-family: 'Oswald';
   font-style: normal;
   font-weight: 400;
-  src: local('Oswald Regular'), local('Oswald-Regular'), url(https://fonts.gstatic.com/s/oswald/v16/TK3iWkUHHAIjg752GT8D.ttf) format('truetype');
+  src: url(https://fonts.gstatic.com/s/oswald/v29/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvsUZiYA.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
   font-weight: 500;
-  src: local('Oswald Medium'), local('Oswald-Medium'), url(https://fonts.gstatic.com/s/oswald/v16/TK3hWkUHHAIjg75-6hwTus9H.ttf) format('truetype');
+  src: url(https://fonts.gstatic.com/s/oswald/v29/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvsUZiYA.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Oswald';
   font-style: normal;
   font-weight: 600;
-  src: local('Oswald SemiBold'), local('Oswald-SemiBold'), url(https://fonts.gstatic.com/s/oswald/v16/TK3hWkUHHAIjg75-xhsTus9H.ttf) format('truetype');
+  src: url(https://fonts.gstatic.com/s/oswald/v29/TK3_WkUHHAIjg75cFRf3bXL8LICs1y9osUZiYA.ttf) format('truetype');
 }
 .icon {
   font-family: "Ionicons";
@@ -2448,6 +2448,7 @@ img {
 .ie9 .checkbox.checked i {
   top: 0;
 }
+/* ------------------ COLORS -------------------- */
 .-blue {
   color: #2cbbe7;
 }
@@ -2526,6 +2527,7 @@ img {
 .-primary-bg {
   background: #53c4bd;
 }
+/* ------------------ NOTIFIERS -------------------- */
 .-warning {
   color: #f3ae00;
 }
@@ -2544,6 +2546,7 @@ img {
 .-success-bg {
   background: #f3ae00;
 }
+/* ------------------ LAYOUT -------------------- */
 .-flex {
   display: flex;
 }
@@ -2556,9 +2559,123 @@ img {
   align-items: center;
   justify-content: center;
 }
-.-caps {
+.-sticky {
+  position: sticky;
+  top: 175px;
+}
+hr.clearfix {
+  border: none;
+  opacity: 0;
+}
+.-space-around {
+  display: flex;
+  justify-content: space-around;
+}
+.-space-between {
+  display: flex;
+  justify-content: space-around;
+}
+.-relative {
+  position: relative;
+}
+.-block {
+  display: block;
+}
+.-inline {
+  display: inline;
+}
+.-inline-block {
+  display: inline-block;
+}
+.-strip {
+  padding: 10px 0;
+}
+.-box-small {
+  padding: 30px 0;
+}
+.-box {
+  padding: 50px 0;
+}
+.-box-medium {
+  padding: 100px 0;
+}
+.-box-large {
+  padding: 150px 0;
+}
+.-box-top-small {
+  padding-top: 30px;
+}
+.-box-top {
+  padding-top: 50px;
+}
+.-box-top-medium {
+  padding-top: 100px;
+}
+.-box-top-large {
+  padding-top: 150px;
+}
+.-box-bottom {
+  padding-bottom: 50px;
+}
+.-box-bottom-small {
+  padding-bottom: 30px;
+}
+.-box-bottom-medium {
+  padding-bottom: 100px;
+}
+.-box-bottom-large {
+  padding-bottom: 150px;
+}
+.-squeeze {
+  padding: 0 20vw;
+}
+.-wide {
+  max-width: 1800px;
+}
+.-centering {
+  display: block;
+  margin: auto;
+  text-align: center;
+}
+/* ------------------ TYPOGRAPHY -------------------- */
+.-caps,
+.-uppercase {
   text-transform: uppercase;
 }
+.-lowercase {
+  text-transform: lowercase;
+}
+.-titlecase,
+.-capitalize {
+  text-transform: capitalize;
+}
+.-no-transform {
+  text-transform: none;
+}
+.-italic {
+  font-style: italic;
+}
+.-bold {
+  font-weight: 700;
+}
+.-small {
+  font-size: 11px;
+}
+.-regular {
+  font-size: 16px;
+  line-height: 21px;
+}
+.-medium {
+  font-size: 20px;
+  line-height: 25px;
+}
+.-bigger {
+  font-size: 24px;
+}
+.-huge {
+  font-size: 38px;
+}
+/* ------------------ ALIGNMENT -------------------- */
 .-center,
 .-align-center {
   text-align: center;
@@ -2572,6 +2689,7 @@ span.-center {
 .-align-right {
   text-align: right;
 }
+/* ------------------ ELEMENT STYLES -------------------- */
 .-transition {
   transition: 0.2s linear all;
 }
@@ -2628,6 +2746,7 @@ hr.clearfix {
 .-margin-left {
   margin-left: 20px;
 }
+/* ------------------ EVENT MODIFIERS -------------------- */
 .-hidden {
   display: none;
 }
@@ -2636,6 +2755,53 @@ hr.clearfix {
 }
 .-pointer {
   cursor: pointer;
+}
+/* ------------------ BORDERS -------------------- */
+.-border-top {
+  border-top: 1px solid;
+}
+.-border-right {
+  border-right: 1px solid;
+}
+.-border-bottom {
+  border-bottom: 1px solid;
+}
+.-border-left {
+  border-left: 1px solid;
+}
+.-border {
+  border: 1px solid;
+}
+.-border-white {
+  border-color: white;
+}
+.-border-dark {
+  border-color: #403e43;
+}
+.-border-light {
+  border-color: #bcbab5;
+}
+.-rounded {
+  border-radius: 5px;
+}
+.-rounded-bottom {
+  border-radius: 0 0 5px 5px;
+}
+.-rounded-top {
+  border-radius: 5px 5px 0 0;
+}
+.-rounded-left {
+  border-radius: 5px 0 0 5px;
+}
+.-rounded-right {
+  border-radius: 0 5px 5px 0;
+}
+/* ------------------ RESPONSIVE -------------------- */
+.-no-mobile {
+  display: block;
+}
+.-no-desktop {
+  display: none;
 }
 /* Components */
 .grid,
@@ -3715,7 +3881,7 @@ button {
   color: #403e43;
   font-family: 'trade-gothic-next', sans-serif;
   text-transform: uppercase;
-  background: #fcfaf7;
+  background: white;
   padding: 15px 0;
   transition: 0.2s linear all;
   -webkit-appearance: none;
@@ -3828,7 +3994,7 @@ a.password-reset {
 }
 .select:focus {
   outline: none;
-  background-color: #bcbab5;
+  background-color: white;
 }
 input[type="submit"] {
   display: inline-block;
@@ -3858,7 +4024,7 @@ table {
 }
 /* Zebra striping */
 tr:nth-of-type(odd) {
-  background: #f5eee4;
+  background: #b0aea8;
 }
 th {
   color: #403e43;
@@ -3875,7 +4041,7 @@ th {
 }
 thead tr {
   background-color: #403e43;
-  color: #fcfaf7;
+  color: white;
   font-size: 10px;
 }
 thead tr:nth-of-type(odd) {
@@ -3885,13 +4051,13 @@ thead tr:nth-of-type(odd) {
 }
 thead th {
   background-color: #403e43;
-  color: #fcfaf7;
+  color: white;
   font-size: 10px;
   letter-spacing: 1px;
 }
 .-label {
   background: #53c4bd;
-  color: #fcfaf7;
+  color: white;
   font-family: "clarendon-text-pro", serif;
   font-weight: 400;
 }
@@ -4085,4 +4251,13 @@ button:hover,
 }
 /* Custom Styles */
 /* Mobile Styles */
+@media (max-width: 1024px) {
+  /* ------------------ RESPONSIVE -------------------- */
+  .-no-mobile {
+    display: none;
+  }
+  .-no-desktop {
+    display: block;
+  }
+}
 /*# sourceMappingURL=app.css.map */
