@@ -4123,6 +4123,26 @@ button:hover,
   background: #53c4bd;
   color: white;
 }
+.-inverse {
+  border: 1px solid #53c4bd;
+  background: #53c4bd;
+  color: white;
+  transition: 0.2s linear all;
+}
+.-inverse:hover {
+  background: white;
+  color: #53c4bd;
+}
+.-colored {
+  border: 1px solid #53c4bd;
+  background: #53c4bd;
+  color: white;
+  transition: 0.2s linear all;
+}
+.-colored:hover {
+  border: 1px solid #2d847e;
+  background: #2d847e;
+}
 .-full-width {
   display: block;
   width: 100%;
@@ -4231,23 +4251,32 @@ button:hover,
   padding: 20px;
 }
 .card.-with-image {
-  padding: 170px 20px 20px 20px;
+  padding: 20px;
+  padding-top: 220px;
 }
 .card.-with-image .image {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
-  height: 150px;
+  height: 200px;
 }
-.card.with-footer {
+.card.-with-footer {
   padding-bottom: 110px;
 }
-.card.with-footer .card-footer {
+.card.-with-footer .card-footer {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
+  max-height: 90px;
+}
+.card.-stacked {
+  margin-top: 20px;
+}
+.card.-rounded {
+  overflow: hidden;
+  border-radius: 5px;
 }
 /* Custom Styles */
 /* Mobile Styles */

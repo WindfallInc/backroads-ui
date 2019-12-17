@@ -11,6 +11,30 @@ button, .button {
 	}
 }
 
+.-inverse {
+	border: 1px solid @primary;
+	background: @primary;
+	color: white;
+	.-transition;
+
+	&:hover {
+		background: white;
+		color: @primary;
+	}
+}
+
+.-colored {
+	border: 1px solid @primary;
+	background: @primary;
+	color: white;
+	.-transition;
+
+	&:hover {
+		border: 1px solid @hover;
+		background: @hover;
+	}
+}
+
 .-full-width {
 	display: block;
 	width: 100%;
