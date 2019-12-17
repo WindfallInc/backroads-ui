@@ -1,32 +1,15 @@
 @charset "UTF-8";
-@import "https://use.typekit.net/haq3nit.css";
-@import "http://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css";
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 400;
-  src: url(https://fonts.gstatic.com/s/oswald/v29/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvsUZiYA.ttf) format('truetype');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 500;
-  src: url(https://fonts.gstatic.com/s/oswald/v29/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvsUZiYA.ttf) format('truetype');
-}
-@font-face {
-  font-family: 'Oswald';
-  font-style: normal;
-  font-weight: 600;
-  src: url(https://fonts.gstatic.com/s/oswald/v29/TK3_WkUHHAIjg75cFRf3bXL8LICs1y9osUZiYA.ttf) format('truetype');
-}
+@import url('//fonts.googleapis.com/css?family=Oswald:400,500,600.css');
+@import url('//use.typekit.net/haq3nit.css');
+@import url('//code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css');
 .icon {
-  font-family: "Ionicons";
+  font-family: 'Ionicons';
 }
 .main-font {
   font-family: 'trade-gothic-next', sans-serif;
 }
 .serif {
-  font-family: "clarendon-text-pro", serif;
+  font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
 }
 /** * Windfall Framework * --------------- * Built with love by your friends @windfallstudio * http://www.windfallstudio.com */
@@ -3781,7 +3764,7 @@ textarea,
   /* margin-left: -5px; */
   font-size: 18px;
   background-color: transparent;
-  font-family: "clarendon-text-pro", serif;
+  font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
   transition: 0.2s linear all;
 }
@@ -3802,7 +3785,7 @@ textarea {
 }
 .large-input {
   font-size: 21px;
-  font-family: "clarendon-text-pro", serif;
+  font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
 }
 input:focus,
@@ -3831,13 +3814,13 @@ input[type="checkbox"]:after {
   right: 0;
   bottom: 0;
   top: 4px;
-  font-family: "Ionicons";
+  font-family: 'Ionicons';
   font-size: 20px;
   content: "\f401";
   transition: 0.2s linear all;
 }
 input[type="checkbox"]:checked:after {
-  font-family: "Ionicons";
+  font-family: 'Ionicons';
   content: "\f3ff";
   transition: 0.2s linear all;
 }
@@ -3860,13 +3843,13 @@ input[type="radio"]:after {
   right: 0;
   bottom: 0;
   top: 4px;
-  font-family: "Ionicons";
+  font-family: 'Ionicons';
   font-size: 20px;
   content: "\f401";
   transition: 0.2s linear all;
 }
 input[type="radio"]:checked:after {
-  font-family: "Ionicons";
+  font-family: 'Ionicons';
   content: "\f400";
   transition: 0.2s linear all;
 }
@@ -3946,7 +3929,7 @@ a.password-reset {
   right: 0;
   top: 0;
   bottom: 0;
-  font-family: "Ionicons";
+  font-family: 'Ionicons';
   content: "\f3d0";
   font-size: 25px;
   z-index: 1;
@@ -3965,7 +3948,7 @@ a.password-reset {
   background-image: none;
   -webkit-appearance: none;
   font-size: 18px;
-  font-family: "clarendon-text-pro", serif;
+  font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
 }
 .select-style select:focus {
@@ -3986,7 +3969,7 @@ a.password-reset {
   right: 10px;
   top: 0;
   bottom: 0;
-  font-family: "Ionicons";
+  font-family: 'Ionicons';
   content: "\f3d0";
   font-size: 20px;
   color: #403e43;
@@ -4028,7 +4011,7 @@ tr:nth-of-type(odd) {
 }
 th {
   color: #403e43;
-  font-family: "clarendon-text-pro", serif;
+  font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
   font-size: 13px;
 }
@@ -4046,7 +4029,7 @@ thead tr {
 }
 thead tr:nth-of-type(odd) {
   background: #403e43;
-  font-family: "clarendon-text-pro", serif;
+  font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
 }
 thead th {
@@ -4058,7 +4041,7 @@ thead th {
 .-label {
   background: #53c4bd;
   color: white;
-  font-family: "clarendon-text-pro", serif;
+  font-family: 'clarendon-text-pro', serif;
   font-weight: 400;
 }
 /* 
