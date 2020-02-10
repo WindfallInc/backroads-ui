@@ -1,17 +1,73 @@
-input, textarea, .select, .daterange-input {
+.-has-error {
+	border: 1px solid #f25151;
+	-webkit-box-shadow: 0px 0px 0px 4px rgba(242,81,81,0.25);
+	-moz-box-shadow: 0px 0px 0px 4px rgba(242,81,81,0.25);
+	box-shadow: 0px 0px 0px 4px rgba(242,81,81,0.25);
+}
+
+.-focus, .-on-focus:focus {
+	outline: none;
+	border: 1px solid #1f9b82;
+	-webkit-box-shadow: 0px 0px 0px 4px rgba(31,155,130,0.25);
+	-moz-box-shadow: 0px 0px 0px 4px rgba(31,155,130,0.25);
+	box-shadow: 0px 0px 0px 4px rgba(31,155,130,0.25);
+}
+
+.-hover, .-on-hover:hover {
+	border: 1px solid @light;
+	outline: none;
+	-webkit-box-shadow: 0px 0px 0px 4px rgba(228,228,228,0.5);
+	-moz-box-shadow: 0px 0px 0px 4px rgba(228,228,228,0.5);
+	box-shadow: 0px 0px 0px 4px rgba(228,228,228,0.5);
+}
+
+.-success, .-on-hover-success:hover {
+	border: 1px solid @success;
+	outline: none;
+	-webkit-box-shadow: 0px 0px 0px 4px rgba(102, 186, 137,.25);
+	-moz-box-shadow: 0px 0px 0px 4px rgba(102, 186, 137,.25);
+	box-shadow: 0px 0px 0px 4px rgba(102, 186, 137,.25);
+}
+
+.-warning, .-on-hover-warning:hover {
+	border: 1px solid @warning;
+	outline: none;
+	-webkit-box-shadow: 0px 0px 0px 4px rgba(243, 174, 0,.25);
+	-moz-box-shadow: 0px 0px 0px 4px rgba(243, 174, 0,.25);
+	box-shadow: 0px 0px 0px 4px rgba(243, 174, 0,.25);
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="phone"],
+textarea, 
+.select, 
+.daterange-input {
 	display: block;
 	width: 100%;
 	margin-bottom:0;
 	padding: 8px 5px;
 	border: none;
-	border-bottom: 1px solid @light;
+	border: 1px solid @light;
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	/* margin-left: -5px; */
 	font-size: 18px;
 	background-color: transparent;
+	.-rounded;
 	.serif;
 	.-transition;
+
+	&:hover {
+		.-hover;
+	}
+
+	&:focus {
+		.-focus;
+	}
 }
 
 label, .password-reset {
@@ -37,13 +93,6 @@ textarea {
 	.serif;
 }
 
-input:focus, textarea:focus {
-	background: rgba(0,0,0,.2);
-	outline: none;
-	-webkit-appearance: none;
-	-moz-appearance: none;
-}
-
 input[type="checkbox"]:focus {
 	background: transparent;
 }
@@ -57,6 +106,14 @@ input[type="checkbox"] {
 	height: 20px;
 	padding: 0;
 	margin:0 10px 0 0;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	background-color: transparent;
+	.-transition;
+
+	&:focus {
+		outline: none;
+	}
 }
 
 input[type="checkbox"]:after {
@@ -74,6 +131,7 @@ input[type="checkbox"]:after {
 input[type="checkbox"]:checked:after {
 	.icon;
 	content: "\f3ff";
+	color: @success;
 	.-transition;
 }
 
@@ -90,6 +148,14 @@ input[type="radio"] {
 	height: 20px;
 	padding: 0;
 	margin:0 10px 0 0;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	background-color: transparent;
+	.-transition;
+
+	&:focus {
+		outline: none;
+	}
 }
 
 input[type="radio"]:after {
@@ -107,7 +173,55 @@ input[type="radio"]:after {
 input[type="radio"]:checked:after {
 	.icon;
 	content: "\f400";
+	color: @success;
 	.-transition;
+}
+
+input[type="checkbox"].switch {
+	height: 24px;
+  	width: 40px;
+  	border: 1px solid @light;
+  	border-radius: 24px;
+  	margin-bottom: -8px;
+  	.-hover;
+
+  	&:focus {
+  		.-focus;
+  	}
+
+  	&:hover {
+  		.-hover;
+  	}
+
+  	&:checked {
+  		.-success-bg;
+  		.-success;
+  	}
+}
+
+input[type="checkbox"].switch::after {
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  content: '';
+  border: 1px solid transparent;
+  .-light-bg;
+}
+
+input[type="checkbox"].switch:checked:after {
+  left: 20px;
+  .-white-bg;
+}
+
+.switch:disabled:not(:checked)::after {
+  opacity: .6;
+}
+
+label.switch {
+	line-height: 24px;
+	.-inline-block;
 }
 
 button {
@@ -185,7 +299,7 @@ a.password-reset {
 	position: relative;
     border: none;
     width: auto;
-    border-radius: 0;
+    .-rounded;
     overflow: hidden;
     background: transparent;
 }
@@ -219,7 +333,6 @@ a.password-reset {
     background-image: none;
     -webkit-appearance: none;
     font-size: 18px;
-    .serif;
 }
 
 .select-style select:focus {
@@ -228,7 +341,6 @@ a.password-reset {
 
 .select {
 	position: relative;
-	border-radius: 0;
 }
 
 .select-wrap {
@@ -251,8 +363,7 @@ a.password-reset {
 }
 
 .select:focus {
-    outline: none;
-    background-color: white;
+    .-focus;
 }
 
 input[type="submit"] {
