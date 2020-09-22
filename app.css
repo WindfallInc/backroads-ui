@@ -1,16 +1,15 @@
 @charset "UTF-8";
-@import url('//fonts.googleapis.com/css?family=Oswald:400,500,600.css');
+@import url('//fonts.googleapis.com/css?family=Bitter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900.css');
 @import url('//use.typekit.net/haq3nit.css');
 @import url('//code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css');
 .icon {
   font-family: 'Ionicons';
 }
 .main-font {
-  font-family: 'trade-gothic-next', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 .serif {
-  font-family: 'clarendon-text-pro', serif;
-  font-weight: 400;
+  font-family: 'Bitter', serif;
 }
 .-blue {
   color: #2cbbe7;
@@ -220,7 +219,7 @@ html {
 }
 body {
   background: #fff;
-  font-family: 'trade-gothic-next', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
   color: #555555;
   position: relative;
@@ -287,7 +286,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'trade-gothic-next', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 300;
   color: #444444;
   text-rendering: optimizeLegibility;
@@ -376,7 +375,7 @@ h6 {
 }
 /*===================================================== Links & Paragraph styles ======================================================*/
 p {
-  font-family: 'trade-gothic-next', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
   font-size: 16px;
   font-size: 1rem;
@@ -2672,6 +2671,9 @@ span.-center {
   position: sticky;
   top: 175px;
 }
+.-blur {
+  backdrop-filter: blur(10px);
+}
 hr.clearfix {
   border: none;
   opacity: 0;
@@ -2745,6 +2747,50 @@ hr.clearfix {
 }
 .-padding-15 {
   padding: 15px;
+}
+.-strip {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.-box-small {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+.-box {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+.-box-medium {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+.-box-large {
+  padding-top: 150px;
+  padding-bottom: 150px;
+}
+.-box-top {
+  padding-top: 50px;
+}
+.-box-top-small {
+  padding-top: 30px;
+}
+.-box-top-medium {
+  padding-top: 100px;
+}
+.-box-top-large {
+  padding-top: 150px;
+}
+.-box-bottom {
+  adding-bottom: 50px;
+}
+.-box-bottom-small {
+  padding-bottom: 30px;
+}
+.-box-bottom-medium {
+  adding-bottom: 100px;
+}
+.-box-bottom-large {
+  padding-bottom: 150px;
 }
 .-box-10 {
   padding: 10px 0;
@@ -3919,8 +3965,7 @@ textarea,
   font-size: 18px;
   background-color: transparent;
   border-radius: 5px;
-  font-family: 'clarendon-text-pro', serif;
-  font-weight: 400;
+  font-family: 'Bitter', serif;
   transition: 0.2s linear all;
 }
 input[type="text"]:hover,
@@ -3957,7 +4002,7 @@ label,
 .password-reset {
   display: block;
   font-size: 12px;
-  font-family: 'trade-gothic-next', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   margin-top: 20px;
   text-transform: uppercase;
@@ -3970,8 +4015,7 @@ textarea {
 }
 .large-input {
   font-size: 21px;
-  font-family: 'clarendon-text-pro', serif;
-  font-weight: 400;
+  font-family: 'Bitter', serif;
 }
 input[type="checkbox"]:focus {
   background: transparent;
@@ -4111,7 +4155,7 @@ button {
   border: none;
   border-bottom: 1px solid white;
   color: #403e43;
-  font-family: 'trade-gothic-next', sans-serif;
+  font-family: 'Inter', sans-serif;
   text-transform: uppercase;
   background: white;
   padding: 15px 0;
@@ -4240,7 +4284,7 @@ input[type="submit"]:hover {
   color: white;
 }
 .help {
-  font-family: 'trade-gothic-next', sans-serif;
+  font-family: 'Inter', sans-serif;
   color: #53c4bd;
 }
 .form-section {
@@ -4260,8 +4304,7 @@ tr:nth-of-type(odd) {
 }
 th {
   color: #403e43;
-  font-family: 'clarendon-text-pro', serif;
-  font-weight: 400;
+  font-family: 'Bitter', serif;
   font-size: 13px;
 }
 td,
@@ -4278,8 +4321,7 @@ thead tr {
 }
 thead tr:nth-of-type(odd) {
   background: #403e43;
-  font-family: 'clarendon-text-pro', serif;
-  font-weight: 400;
+  font-family: 'Bitter', serif;
 }
 thead th {
   background-color: #403e43;
@@ -4290,8 +4332,7 @@ thead th {
 .-label {
   background: #53c4bd;
   color: white;
-  font-family: 'clarendon-text-pro', serif;
-  font-weight: 400;
+  font-family: 'Bitter', serif;
 }
 /* 
 Max width before this PARTICULAR table gets nasty
