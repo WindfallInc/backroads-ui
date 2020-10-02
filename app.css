@@ -2781,13 +2781,13 @@ hr.clearfix {
   padding-top: 150px;
 }
 .-box-bottom {
-  adding-bottom: 50px;
+  padding-bottom: 50px;
 }
 .-box-bottom-small {
   padding-bottom: 30px;
 }
 .-box-bottom-medium {
-  adding-bottom: 100px;
+  padding-bottom: 100px;
 }
 .-box-bottom-large {
   padding-bottom: 150px;
@@ -2934,6 +2934,13 @@ hr.clearfix {
 }
 .-rounded-bottom-left {
   border-radius: 0 0 0 5px;
+}
+/* ------------------ TRANSFORMS -------------------- */
+.-rotated-45 {
+  transform: rotate(45deg);
+}
+.-rotated-90 {
+  transform: rotate(90deg);
 }
 /* ------------------ RESPONSIVE -------------------- */
 .-no-mobile {
@@ -4741,6 +4748,30 @@ button:hover,
   100% {
     -webkit-transform: rotateY(180deg);
     transform: rotateY(180deg);
+  }
+}
+.wp-block-columns {
+  display: flex;
+  margin: 20px 0;
+}
+.wp-block-column {
+  flex: 1;
+  margin: 0 20px;
+}
+@media (max-width: 764px) {
+  .wp-block-columns.has-3-columns {
+    flex-flow: row wrap;
+  }
+  .has-3-columns .wp-block-column:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 478px) {
+  .wp-block-columns.has-3-columns {
+    display: block;
+  }
+  .wp-block-column {
+    margin: 20px 0;
   }
 }
 /* Custom Styles */
