@@ -2,11 +2,31 @@
 	position: relative;
 	background: white;
 	padding: 20px;
+	border: 1px solid @light;
+	.-rounded;
 	.-shadow;
 
 	.label {
-		font-size: 14px;
-		.-caps;
-		.-bold;
+		.-bigger;
+		.-weight-light;
+		.-primary;
+	}
+
+	.buttons {
+		.-block;
+		.-align-right;
+		.-padding-top;
+
+		.button {
+			border: 1px solid transparent;
+			.-padding-vertical-5;
+			.-padding-horizontal;
+			.-main-font;
+			.-weight-bold;
+			.-space-1;
+			.-caps;
+			.-smaller;
+			.-margin-left;
+		}
 	}
 }

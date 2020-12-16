@@ -1,97 +1,119 @@
-table { 
-	width: 100%; 
-	border-collapse: collapse; 
-	margin:50px auto;
-	border: 1px solid @light; 
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin:25px auto;
+	overflow: hidden;
+
+	tr {
+		.-border-small;
+	}
+
+	td, th {
+		.-padding-10;
+		.-align-left;
+		.-size-75;
+		border: none;
+	}
 }
 
-/* Zebra striping */
-tr:nth-of-type(odd) { 
-	background: darken(@light, 5%); 
+table.-striped {
+	tr {
+		background: @gray-000;
+		.-gray;
+
+		&:nth-of-type(odd) {
+			.-white-bg;
+		}
+	}
+
+	thead tr {
+		background-color: @gray-000 !important;
+	}
 }
 
-th { 
-	color: @dark;
-	.serif;
-	font-size: 13px;
-}
+table.-highlight {
+	tr {
+		.-transition;
 
-td, th { 
-	padding: 10px; 
-	border: none; 
-	text-align: left; 
-	font-size: 13px;
+		&:hover {
+			background: @accent;
+		}
+	}
 }
 
 thead {
-	tr {
-		background-color: @dark;
-		color: white;
-		font-size: 10px;
+	border-bottom: .25px solid @light;
+	.-rounded-top;
+
+	td, th {
+		padding: 5px 10px;
+		color: @gray;
+		.-size-75;
+		.-weight-medium;
+		.-caps;
 	}
 
-	tr:nth-of-type(odd) { 
-		background: @dark;
-		.serif;
+	tr {
+		background-color: @gray-000 !important;
 	}
 
 	th {
-		background-color: @dark;
-		color: white;
-		font-size: 10px;
-		letter-spacing: 1px;
+		color: @gray;
+		.-smaller;
+		.-space-1;
+		.-caps;
+		.-weight-medium;
 	}
 }
 
-.-label { 
-	background: @primary;
-	color: white;
-	.serif;
+.-label {
+	.-weight-medium;
+	color: @gray-900;
 }
 
 
-/* 
+/*
 Max width before this PARTICULAR table gets nasty
 This query will take effect for any screen smaller than 760px
 and also iPads specifically.
 */
-@media 
+@media
 only screen and (max-width: 760px),
 (min-device-width: 768px) and (max-device-width: 1024px)  {
-	table { 
-	  	width: 100%; 
+	table {
+	  	width: 100%;
 	}
 
 	/* Force table to not be like tables anymore */
-	table, thead, tbody, th, td, tr { 
-		display: block; 
+	table, thead, tbody, th, td, tr {
+		display: block;
 	}
-	
+
 	/* Hide table headers (but not display: none;, for accessibility) */
-	thead tr { 
+	thead tr {
 		position: absolute;
 		top: -9999px;
 		left: -9999px;
 	}
-	
+
 	tr { border: 1px solid @light; }
-	
-	td { 
+
+	td {
 		/* Behave  like a "row" */
 		border: none;
-		border-bottom: 1px solid @dark; 
+		border-bottom: 1px solid @dark;
 		position: relative;
-		padding-left: 50%; 
+		padding-left: 50%;
 	}
 
-	td:before { 
+	td:before {
 		/* Now like a table header */
 		position: absolute;
 		/* Top/left values mimic padding */
 		top: 6px;
 		left: 6px;
-		width: 45%; 
-		padding-right: 10px; 
+		width: 45%;
+		padding-right: 10px;
 		white-space: nowrap;
 		/* Label the data */
 		content: attr(data-column);

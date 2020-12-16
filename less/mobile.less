@@ -1,8 +1,25 @@
 /* ------------------ RESPONSIVE -------------------- */
-.-no-mobile {
+.-no-mobile, .-hidden-mobile, .-only-desktop {
 	display: none;
 }
 
-.-no-desktop {
+.-no-desktop, .-hidden-desktop, .-only-mobile {
 	display: block;
+}
+
+.-no-desktop-flex, .-hidden-desktop-flex, .-only-mobile-flex {
+	display: flex;
+}
+
+.-no-mobile-flex, .-hidden-mobile-flex, .-only-desktop-flex {
+	display: none;
+}
+
+/* ------------------ LAYOUT -------------------- */
+.row.-flex {
+	display: block;
+}
+
+.-full-mobile {
+	width: 100%;
 }

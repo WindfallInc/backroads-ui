@@ -6,28 +6,17 @@
 
 // Ionicons
 @import url('//code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css');
-.icon {
+.icon, .-icon {
 	font-family: 'Ionicons';
 }
 
-// Set Variables here:
+// Set Color Variables Here
+@import "colors";
 
-@blue: #2cbbe7;
-@purple: #2e358f;
-@red: #ee5a66;
-@teal: #53c4bd;
-@green: #66ba89;
-@yellow: #f3ae00;
-@orange: #ff880c;
-@lime: #a9b500;
-@cream: #fcfaf7;
-
-@dark: #403e43;
-@light: #bcbab5;
-
-@primary: @teal;
-@link: @teal;
-@hover: darken(@teal, 20%);
+@primary: @purple;
+@accent: @purple-100;
+@link: @purple;
+@hover: darken(@purple, 20%);
 
 @warning: @yellow;
 @danger: @red;
@@ -38,11 +27,11 @@
 @mobile: '(max-width: 1024px)';
 
 // Fonts
-.main-font {
+.main-font, .-main-font {
 	font-family: 'Inter', sans-serif;
 }
 
-.serif {
+.serif, .-serif {
 	font-family: 'Bitter', serif;
 }
 

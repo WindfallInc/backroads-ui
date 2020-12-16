@@ -1,42 +1,3 @@
-.-has-error {
-	border: 1px solid #f25151;
-	-webkit-box-shadow: 0px 0px 0px 4px rgba(242,81,81,0.25);
-	-moz-box-shadow: 0px 0px 0px 4px rgba(242,81,81,0.25);
-	box-shadow: 0px 0px 0px 4px rgba(242,81,81,0.25);
-}
-
-.-focus, .-on-focus:focus {
-	outline: none;
-	border: 1px solid #1f9b82;
-	-webkit-box-shadow: 0px 0px 0px 4px rgba(31,155,130,0.25);
-	-moz-box-shadow: 0px 0px 0px 4px rgba(31,155,130,0.25);
-	box-shadow: 0px 0px 0px 4px rgba(31,155,130,0.25);
-}
-
-.-hover, .-on-hover:hover {
-	border: 1px solid @light;
-	outline: none;
-	-webkit-box-shadow: 0px 0px 0px 4px rgba(228,228,228,0.5);
-	-moz-box-shadow: 0px 0px 0px 4px rgba(228,228,228,0.5);
-	box-shadow: 0px 0px 0px 4px rgba(228,228,228,0.5);
-}
-
-.-success, .-on-hover-success:hover {
-	border: 1px solid @success;
-	outline: none;
-	-webkit-box-shadow: 0px 0px 0px 4px rgba(102, 186, 137,.25);
-	-moz-box-shadow: 0px 0px 0px 4px rgba(102, 186, 137,.25);
-	box-shadow: 0px 0px 0px 4px rgba(102, 186, 137,.25);
-}
-
-.-warning, .-on-hover-warning:hover {
-	border: 1px solid @warning;
-	outline: none;
-	-webkit-box-shadow: 0px 0px 0px 4px rgba(243, 174, 0,.25);
-	-moz-box-shadow: 0px 0px 0px 4px rgba(243, 174, 0,.25);
-	box-shadow: 0px 0px 0px 4px rgba(243, 174, 0,.25);
-}
-
 input[type="text"], 
 input[type="email"], 
 input[type="password"],
@@ -58,7 +19,6 @@ textarea,
 	font-size: 18px;
 	background-color: transparent;
 	.-rounded;
-	.serif;
 	.-transition;
 
 	&:hover {
@@ -70,111 +30,119 @@ textarea,
 	}
 }
 
-label, .password-reset {
-	display: block;
-	font-size: 12px;
-	.main-font;
-	font-weight: 600;
-	margin-top: 20px;
-	.-caps;
-}
-
 textarea {
+	.-main-font;
 	resize: none;
 
 }
 
-.form-heading {
-	padding: 20px;
-}
-
-.large-input {
-	font-size: 21px;
-	.serif;
-}
-
-input[type="checkbox"]:focus {
-	background: transparent;
-}
-
 input[type="checkbox"] {
 	position: relative;
-	display: inline-block;
+	display: inline-flex;
+	.-flex-align-center;
+	.-justify-center;
 	width: auto;
-	border: none;
+	border: 1px solid @light;
 	width: 20px;
 	height: 20px;
 	padding: 0;
-	margin:0 10px 0 0;
+	margin:0px 10px 0 0;
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	background-color: transparent;
+	.-circle;
 	.-transition;
 
 	&:focus {
+		background: transparent;
 		outline: none;
+		.-focus;
 	}
-}
 
-input[type="checkbox"]:after {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	top: 4px;
-	.icon;
-	font-size: 20px;
-	content: "\f401";
-	.-transition;
-}
+	&:hover {
+		.-hover;
+	}
 
-input[type="checkbox"]:checked:after {
-	.icon;
-	content: "\f3ff";
-	color: @success;
-	.-transition;
-}
+	&:after {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		font-size: 14.5px;
+		content: "";
+		color: @success;
+		.-flex;
+		.-flex-align-center;
+		.-justify-center;
+		.-icon;
+		.-transition;
+	}
 
-input[type="radio"]:focus {
-	background: transparent;
+	&:checked {
+		background: @success;
+		.-success;
+
+		&:after {
+			.-white;
+			content: "\f121";
+			.-transition;
+		}
+	}
 }
 
 input[type="radio"] {
 	position: relative;
-	display: inline-block;
+	display: inline-flex;
+	.-flex-align-center;
+	.-justify-center;
 	width: auto;
-	border: none;
+	border: 1px solid @light;
 	width: 20px;
 	height: 20px;
 	padding: 0;
-	margin:0 10px 0 0;
+	margin:0px 10px 0 0;
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	background-color: transparent;
+	.-circle;
 	.-transition;
 
 	&:focus {
+		background: transparent;
 		outline: none;
+		.-focus;
 	}
-}
 
-input[type="radio"]:after {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	top: 4px;
-	.icon;
-	font-size: 20px;
-	content: "\f401";
-	.-transition;
-}
+	&:hover {
+		.-hover;
+	}
 
-input[type="radio"]:checked:after {
-	.icon;
-	content: "\f400";
-	color: @success;
-	.-transition;
+	&:after {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		font-size: 14.5px;
+		content: "";
+		border: 1px solid transparent;
+		.-flex;
+		.-flex-align-center;
+		.-justify-center;
+		.-circle;
+		.-transition;
+	}
+
+	&:checked {
+		background: @success;
+		.-success;
+
+		&:after {
+			.-white;
+			.-transition;
+		}
+	}
 }
 
 input[type="checkbox"].switch {
@@ -193,30 +161,30 @@ input[type="checkbox"].switch {
   		.-hover;
   	}
 
+  	&::after {
+  		left: 2px;
+		top: 2px;
+		border-radius: 50%;
+		width: 15px;
+		height: 15px;
+		content: '';
+		border: 1px solid transparent;
+		.-light-bg;
+  	}
+
   	&:checked {
   		.-success-bg;
   		.-success;
+
+  		&::after {
+	  		left: 20px;
+  			.-white-bg;
+	  	}
   	}
-}
 
-input[type="checkbox"].switch::after {
-  left: 2px;
-  top: 2px;
-  border-radius: 50%;
-  width: 15px;
-  height: 15px;
-  content: '';
-  border: 1px solid transparent;
-  .-light-bg;
-}
-
-input[type="checkbox"].switch:checked:after {
-  left: 20px;
-  .-white-bg;
-}
-
-.switch:disabled:not(:checked)::after {
-  opacity: .6;
+  	&:disabled:not(:checked)::after {
+	  opacity: .6;
+	}
 }
 
 label.switch {
@@ -224,22 +192,64 @@ label.switch {
 	.-inline-block;
 }
 
-button {
-	display: flex;
-	font-size: 15px;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
+.select-style, .select-wrap {
+	position: relative;
+	.-block;
+
+    &:after {
+    	display: flex;
+		position: absolute;
+		align-items: center;
+		justify-content: center;
+		right: 10px;
+		top: 0;
+		bottom: 0;
+		.-icon;
+		content: "\f123";
+		font-size: 20px;
+		color: @light;
+		pointer-events: none;
+		.-transition;
+    }
+
+    &:hover {
+    	&:after {
+    		color: @dark;
+    	}
+    }
+
+    select {
+	    padding: 8px 5px;
+	    width: 100%;
+	    border: none;
+	    box-shadow: none;
+	    background: transparent;
+	    background-image: none;
+	    -webkit-appearance: none;
+	    color: @gray;
+	    border: 1px solid @light;
+
+	    &:focus {
+	    	outline: none;
+	    }
+	}
+}
+
+button, input[type="submit"] {
 	border: none;
-	border-bottom: 1px solid white;
-	color: @dark;
-	.main-font;
+	border: 1px solid @primary;
+	.-block;
+	.-align-center;
+	.-white;
+	.-primary-bg;
+	.-padding-vertical-10;
+	.-padding-horizontal;
+	.-main-font;
+	.-weight-bold;
+	.-space-1;
 	.-caps;
-	background: white;
-	padding: 15px 0;
+	.-rounded;
 	.-transition;
-	-webkit-appearance: none;
-	-moz-appearance: none;
 
 	i {
 		display: inline-block;
@@ -248,38 +258,40 @@ button {
 		.-transition;
 	}
 
-}
+	&:hover {
+		.-focus;
 
-button:hover {
-	border-bottom: 1px solid @dark;
-
-	i {
-		padding-left: 15px;
+		i {
+			padding-left: 15px;
+		}
 	}
+
 }
 
-a.password-reset {
-	margin-left: 30px;
+label {
+	.-block;
+	.-small;
+	.-main-font;
+	.-weight-medium;
+	.-caps;
 }
 
-.lower-submit {
-	margin: 30px auto;
+.form-heading {
+	.-padding;
 }
 
-.has-error {
-	position: relative;
+.large-input {
+	.-big;
+}
+
+.form-section {
+	.-padding;
+	.-shadow;
+	.-margin-bottom;
 }
 
 .has-error input, .has-error input:focus {
-	border: 1px solid @primary;
-}
-
-.has-error input {
-	border: 1px solid lighten(@primary, 20%);
-}
-
-.has-error input:focus {
-	border: 1px solid @primary;
+	.-has-error;
 }
 
 .help-block {
@@ -293,99 +305,4 @@ a.password-reset {
 	font-size: 12px;
 	color: @primary;
 	margin-bottom: 20px;
-}
-
-.select-style {
-	position: relative;
-    border: none;
-    width: auto;
-    .-rounded;
-    overflow: hidden;
-    background: transparent;
-}
-
-.select-style:before {
-	position: absolute;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	right: 0;
-	top: 0;
-	bottom: 0;
-	.icon;
-	content: "\f3d0";
-	font-size: 25px;
-	z-index: 1;
-	pointer-events: none;
-	.-transition;
-}
-
-.select-style:hover:before {
-	color: @primary;
-}
-
-.select-style select {
-    padding: 8px 5px;
-    width: 130%;
-    border: none;
-    box-shadow: none;
-    background: transparent;
-    background-image: none;
-    -webkit-appearance: none;
-    font-size: 18px;
-}
-
-.select-style select:focus {
-    outline: none;
-}
-
-.select {
-	position: relative;
-}
-
-.select-wrap {
-	position: relative;
-}
-
-.select-wrap:after {
-	display: flex;
-	position: absolute;
-	align-items: center;
-	justify-content: center;
-	right: 10px;
-	top: 0;
-	bottom: 0;
-	.icon;
-	content: "\f3d0";
-	font-size: 20px;
-	color: @dark;
-	pointer-events: none;
-}
-
-.select:focus {
-    .-focus;
-}
-
-input[type="submit"] {
-	display: inline-block;
-	padding: 8px 15px;
-	border: 1px solid @dark;
-	color: @dark;
-	.-transition;
-
-	&:hover {
-		background: @dark;
-		color: white;
-	}
-}
-
-.help {
-	.main-font;
-	color: @primary;
-}
-
-.form-section {
-	padding: 20px;
-	.-shadow;
-	margin-bottom: 30px;
 }

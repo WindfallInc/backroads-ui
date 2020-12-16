@@ -16,7 +16,7 @@
 		</div>
 
 		<div class="two columns">
-			<a class="button -with-icon -full-width -align-center" href="https://github.com/WindfallInc/Orca" target="_blank"><i class="ion-social-github"></i> Github</a>
+			<a class="button -button-primary-soft -with-icon -full-width -align-center -rounded -weight-bold -caps -space-1 -small" href="https://github.com/WindfallInc/Orca" target="_blank"><i class="ion-social-github"></i> Github</a>
 		</div>
 	</div>
 
@@ -377,15 +377,19 @@
 	</div>
 
 	<div class="row -margin-top">
-		<div class="four columns">
+		<div class="three columns">
+			<a href="#" class="button -full-width -button-primary -with-icon -align-center"><i class="ion-gear-a"></i>Primary</a>
+		</div>
+
+		<div class="three columns">
 			<a href="#" class="button -full-width -button-warning -with-icon -align-center"><i class="ion-alert-circled"></i>Warning</a>
 		</div>
 
-		<div class="four columns">
+		<div class="three columns">
 			<a href="#" class="button -full-width -button-danger -with-icon -align-center"><i class="ion-close-circled"></i>Danger</a>
 		</div>
 
-		<div class="four columns">
+		<div class="three columns">
 			<a href="#" class="button -full-width -button-success -with-icon -align-center"><i class="ion-checkmark-circled"></i>Success</a>
 		</div>
 	</div>
@@ -402,13 +406,11 @@
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
-				<a class="button" href="#">Button</a>
 			</div>
 		</div>
 
 		<div class="three columns">
 			<div class="buttons -pills">
-				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
@@ -420,13 +422,11 @@
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
-				<a class="button" href="#">Button</a>
 			</div>
 		</div>
 
 		<div class="three columns ">
 			<div class="buttons -vertical">
-				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
 				<a class="button" href="#">Button</a>
@@ -520,58 +520,62 @@
 		</div>
 	</div>
 
-	<div class="row">
-		<div class="twelve columns">
-			<table>
-				<thead>
-					<tr>
-						<td>One</td>
-						<td>Two</td>
-						<td>Three</td>
-						<td>Four</td>
-						<td>Five</td>
-					</tr>
-				</thead>
+	<div class="-box -light-bg">
 
-				<tbody>
-					<tr>
-						<td class="-label">One</td>
-						<td>Two</td>
-						<td>Three</td>
-						<td>Four</td>
-						<td>Five</td>
-					</tr>
-					<tr>
-						<td class="-label">One</td>
-						<td>Two</td>
-						<td>Three</td>
-						<td>Four</td>
-						<td>Five</td>
-					</tr>
-					<tr>
-						<td class="-label">One</td>
-						<td>Two</td>
-						<td>Three</td>
-						<td>Four</td>
-						<td>Five</td>
-					</tr>
-					<tr>
-						<td class="-label">One</td>
-						<td>Two</td>
-						<td>Three</td>
-						<td>Four</td>
-						<td>Five</td>
-					</tr>
-					<tr>
-						<td class="-label">One</td>
-						<td>Two</td>
-						<td>Three</td>
-						<td>Four</td>
-						<td>Five</td>
-					</tr>
-				</tbody>
-			</table>
+		<div class="row">
+			<div class="twelve columns">
+				<table class="-highlight -striped -rounded -border-small -shadow-small">
+					<thead>
+						<tr>
+							<td>Name</td>
+							<td>Title</td>
+							<td>Email</td>
+							<td>Role</td>
+							<td><span class="-sr-only">Edit</span></td>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr>
+							<td class="-label">Jane Cooper</td>
+							<td>Regional Paradigm Technician</td>
+							<td>jane.cooper@example.com	</td>
+							<td>Admin</td>
+							<td><a href="#">Edit</a></td>
+						</tr>
+						<tr>
+							<td class="-label">Cody Fisher</td>
+							<td>Product Directives Officer	</td>
+							<td>cody.fisher@example.com	</td>
+							<td>Owner</td>
+							<td><a href="#">Edit</a></td>
+						</tr>
+						<tr>
+							<td class="-label">Esther Howard</td>
+							<td>Forward Response Developer</td>
+							<td>esther.howard@example.com</td>
+							<td>Member</td>
+							<td><a href="#">Edit</a></td>
+						</tr>
+						<tr>
+							<td class="-label">Jenny Wilson</td>
+							<td>Central Security Manager</td>
+							<td>jenny.wilson@example.com</td>
+							<td>Member</td>
+							<td><a href="#">Edit</a></td>
+						</tr>
+						<tr>
+							<td class="-label">Cameron Williamson</td>
+							<td>Internal Applications Engineer</td>
+							<td>cameron.williamson@example.com</td>
+							<td>Member</td>
+							<td><a href="#">Edit</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 		</div>
+
 	</div>
 
 	<div class="row -padding-top">
@@ -589,17 +593,17 @@
 				<div class="three columns">
 					<h3>Checkboxes</h3>
 					<ul>
-						<li>
+						<li class="-flex -margin-top">
 							<input type="checkbox">
 							<label class="-inline-block">Checkbox</label>
 						</li>
 						
-						<li>
+						<li class="-flex -margin-top">
 							<input type="checkbox" checked="checked">
 							<label class="-inline-block">Checkbox</label>
 						</li>
 
-						<li>
+						<li class="-flex -margin-top">
 							<input type="checkbox">
 							<label class="-inline-block">Checkbox</label>
 						</li>
@@ -609,12 +613,12 @@
 				<div class="three columns">
 					<h3>Radio Buttons</h3>
 					<ul>
-						<li>
+						<li class="-flex -margin-top">
 							<input type="radio" name="radio">
 							<label class="-inline-block">Yes</label>
 						</li>
 						
-						<li>
+						<li class="-flex -margin-top">
 							<input type="radio" name="radio" checked="checked">
 							<label class="-inline-block">No</label>
 						</li>
@@ -622,13 +626,13 @@
 
 					<h3>Switches</h3>
 					<ul>
-						<li>
+						<li class="-margin-top">
 							<input id="s1" type="checkbox" class="switch">
-							<label class="switch">No</label>
+							<label class="switch">Inactive</label>
 						</li>
-						<li>
+						<li class="-margin-top">
 							<input id="s2" type="checkbox" class="switch" checked>
-							<label class="switch">Yes</label>
+							<label class="switch">Active</label>
 						</li>
 					</ul>
 				</div>
@@ -650,7 +654,15 @@
 			<h3>Text Area</h3>
 			<textarea>New text here</textarea>
 
-			<input type="submit" value="Submit" class="-margin-top">
+			<div class="row -margin-top">
+				<div class="four columns">
+					<input type="submit" value="Submit">
+				</div>
+
+				<div class="seven columns push_one">
+					<input type="submit" value="Submit" class="_full">
+				</div>
+			</div>
 
 		</div>
 	</div>
@@ -663,19 +675,16 @@
 
 	<div class="row">
 		<div class="six columns centered">
+			
 			<div class="alert">
 				<p class="label">This is an alert.</p>
 				<p>This is an alert. It's alerting the user of something.</p>
 				
-				<div class="row">
-					<div class="eight columns centered">
-						<ul class="two_up tiles">
-							<li class="tile"><a class="button -button-success -with-icon -border-under"><i class="ion-ios-checkmark-outline"></i> Accept</a></li>
-							<li class="tile"><a class="button -button-danger -with-icon -border-under"><i class="ion-ios-close-outline"></i> Decline</a></li>
-						</ul>
-					</div>
+				<div class="buttons">
+					<a class="button -button-success -with-icon -rounded"><i class="ion-checkmark-circled"></i> Accept</a><a class="button -button-danger -with-icon -rounded"><i class="ion-close-circled"></i> Decline</a>
 				</div>
 			</div>
+
 		</div>
 	</div>
 

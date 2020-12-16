@@ -72,41 +72,11 @@ button, .button {
 	}
 }
 
-.-button-warning {
-	border-color: @warning;
-	color: @warning;
-	.-transition;
-
-	&:hover {
-		background: @warning;
-	}
-}
-
-.-button-danger {
-	border-color: @danger;
-	color: @danger;
-	.-transition;
-
-	&:hover {
-		background: @danger;
-	}
-}
-
-.-button-success {
-	border-color: @success;
-	color: @success;
-	.-transition;
-
-	&:hover {
-		background: @success;
-	}
-}
-
 .buttons {
 	.button {
 		border: 1px solid @primary;
 		border-right: none;
-		margin-left: -4px;
+		margin-left: -5px;
 	}
 
 	.button:last-child {
@@ -154,5 +124,71 @@ button, .button {
 	.button:last-child {
 		border-radius: 0 0 5px 5px;
 		border-bottom: 1px solid @primary;
+	}
+}
+
+.-button-primary {
+	border-color: @primary;
+	color: @accent;
+	background: @primary;
+	.-transition;
+
+	&:hover {
+		background: @primary;
+		.-focus;
+		.-white;
+	}
+}
+
+.-button-primary-soft {
+	border-color: @accent;
+	color: @primary;
+	background: @accent;
+	.-transition;
+
+	&:hover {
+		background: @accent;
+		border-color: @accent;
+		color: @purple-700;
+		.-focus;
+	}
+}
+
+.-button-warning {
+	border-color: @warning;
+	color: @yellow-100;
+	background: @warning;
+	.-transition;
+
+	&:hover {
+		background: @warning;
+		.-warning;
+		.-white;
+	}
+}
+
+.-button-danger {
+	border-color: @danger;
+	color: @red-100;
+	background: @danger;
+	.-transition;
+
+	&:hover {
+		background: @danger;
+		.-danger;
+		.-white;
+	}
+}
+
+.-button-success {
+	border-color: @success;
+	color: @green-100;
+	background: @success;
+	.-transition;
+
+	&:hover {
+		background: @success;
+		.-success;
+		.-white;
 	}
 }
