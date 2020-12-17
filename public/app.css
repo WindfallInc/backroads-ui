@@ -2498,6 +2498,556 @@ img {
 .ie9 .checkbox.checked i {
   top: 0;
 }
+/* ---- COLOR VARIABLES ---- */
+/* ------------------ redS -------------------- */
+.-gray-000 {
+  color: #F9FAFB;
+}
+.-gray-100 {
+  color: #F9FAFB;
+}
+.-gray-200 {
+  color: #F9FAFB;
+}
+.-gray-300 {
+  color: #F9FAFB;
+}
+.-gray-400 {
+  color: #F9FAFB;
+}
+.-gray-500 {
+  color: #F9FAFB;
+}
+.-gray-600 {
+  color: #F9FAFB;
+}
+.-gray-700 {
+  color: #F9FAFB;
+}
+.-gray-800 {
+  color: #F9FAFB;
+}
+.-gray-900 {
+  color: #F9FAFB;
+}
+.-gray-000-bg {
+  background: #F9FAFB;
+}
+.-gray-100-bg {
+  background: #F3F4F6;
+}
+.-gray-200-bg {
+  background: #E5E7EB;
+}
+.-gray-300-bg {
+  background: #D1D5DB;
+}
+.-gray-400-bg {
+  background: #9CA3AF;
+}
+.-gray-500-bg {
+  background: #6B7280;
+}
+.-gray-600-bg {
+  background: #4B5563;
+}
+.-gray-700-bg {
+  background: #374151;
+}
+.-gray-800-bg {
+  background: #1F2937;
+}
+.-gray-900-bg {
+  background: #111827;
+}
+/* ------------------ REDS -------------------- */
+.-red-000 {
+  color: #FEF2F2;
+}
+.-red-100 {
+  color: #FEF2F2;
+}
+.-red-200 {
+  color: #FEF2F2;
+}
+.-red-300 {
+  color: #FEF2F2;
+}
+.-red-400 {
+  color: #FEF2F2;
+}
+.-red-500 {
+  color: #FEF2F2;
+}
+.-red-600 {
+  color: #FEF2F2;
+}
+.-red-700 {
+  color: #FEF2F2;
+}
+.-red-800 {
+  color: #FEF2F2;
+}
+.-red-900 {
+  color: #FEF2F2;
+}
+.-red-000-bg {
+  background: #FEF2F2;
+}
+.-red-100-bg {
+  background: #FEE2E2;
+}
+.-red-200-bg {
+  background: #FECACA;
+}
+.-red-300-bg {
+  background: #FCA5A5;
+}
+.-red-400-bg {
+  background: #F87171;
+}
+.-red-500-bg {
+  background: #EF4444;
+}
+.-red-600-bg {
+  background: #DC2626;
+}
+.-red-700-bg {
+  background: #B91C1C;
+}
+.-red-800-bg {
+  background: #991B1B;
+}
+.-red-900-bg {
+  background: #7F1D1D;
+}
+/* ------------------ YELLOWS -------------------- */
+.-yellow-000 {
+  color: #FFFBEB;
+}
+.-yellow-100 {
+  color: #FFFBEB;
+}
+.-yellow-200 {
+  color: #FFFBEB;
+}
+.-yellow-300 {
+  color: #FFFBEB;
+}
+.-yellow-400 {
+  color: #FFFBEB;
+}
+.-yellow-500 {
+  color: #FFFBEB;
+}
+.-yellow-600 {
+  color: #FFFBEB;
+}
+.-yellow-700 {
+  color: #FFFBEB;
+}
+.-yellow-800 {
+  color: #FFFBEB;
+}
+.-yellow-900 {
+  color: #FFFBEB;
+}
+.-yellow-000-bg {
+  background: #FFFBEB;
+}
+.-yellow-100-bg {
+  background: #FEF3C7;
+}
+.-yellow-200-bg {
+  background: #FDE68A;
+}
+.-yellow-300-bg {
+  background: #FCD34D;
+}
+.-yellow-400-bg {
+  background: #FBBF24;
+}
+.-yellow-500-bg {
+  background: #F59E0B;
+}
+.-yellow-600-bg {
+  background: #D97706;
+}
+.-yellow-700-bg {
+  background: #B45309;
+}
+.-yellow-800-bg {
+  background: #92400E;
+}
+.-yellow-900-bg {
+  background: #78350F;
+}
+/* ------------------ GREEMS -------------------- */
+.-green-000 {
+  color: #ECFDF5;
+}
+.-green-100 {
+  color: #ECFDF5;
+}
+.-green-200 {
+  color: #ECFDF5;
+}
+.-green-300 {
+  color: #ECFDF5;
+}
+.-green-400 {
+  color: #ECFDF5;
+}
+.-green-500 {
+  color: #ECFDF5;
+}
+.-green-600 {
+  color: #ECFDF5;
+}
+.-green-700 {
+  color: #ECFDF5;
+}
+.-green-800 {
+  color: #ECFDF5;
+}
+.-green-900 {
+  color: #ECFDF5;
+}
+.-green-000-bg {
+  background: #ECFDF5;
+}
+.-green-100-bg {
+  background: #D1FAE5;
+}
+.-green-200-bg {
+  background: #A7F3D0;
+}
+.-green-300-bg {
+  background: #6EE7B7;
+}
+.-green-400-bg {
+  background: #34D399;
+}
+.-green-500-bg {
+  background: #10B981;
+}
+.-green-600-bg {
+  background: #059669;
+}
+.-green-700-bg {
+  background: #047857;
+}
+.-green-800-bg {
+  background: #065F46;
+}
+.-green-900-bg {
+  background: #064E3B;
+}
+/* ------------------ BLUES -------------------- */
+.-blue-000 {
+  color: #EFF6FF;
+}
+.-blue-100 {
+  color: #EFF6FF;
+}
+.-blue-200 {
+  color: #EFF6FF;
+}
+.-blue-300 {
+  color: #EFF6FF;
+}
+.-blue-400 {
+  color: #EFF6FF;
+}
+.-blue-500 {
+  color: #EFF6FF;
+}
+.-blue-600 {
+  color: #EFF6FF;
+}
+.-blue-700 {
+  color: #EFF6FF;
+}
+.-blue-800 {
+  color: #EFF6FF;
+}
+.-blue-900 {
+  color: #EFF6FF;
+}
+.-blue-000-bg {
+  background: #EFF6FF;
+}
+.-blue-100-bg {
+  background: #DBEAFE;
+}
+.-blue-200-bg {
+  background: #BFDBFE;
+}
+.-blue-300-bg {
+  background: #93C5FD;
+}
+.-blue-400-bg {
+  background: #60A5FA;
+}
+.-blue-500-bg {
+  background: #3B82F6;
+}
+.-blue-600-bg {
+  background: #2563EB;
+}
+.-blue-700-bg {
+  background: #1D4ED8;
+}
+.-blue-800-bg {
+  background: #1E40AF;
+}
+.-blue-900-bg {
+  background: #1E3A8A;
+}
+/* ------------------ PURPLES -------------------- */
+.-purple-000 {
+  color: #EEF2FF;
+}
+.-purple-100 {
+  color: #EEF2FF;
+}
+.-purple-200 {
+  color: #EEF2FF;
+}
+.-purple-300 {
+  color: #EEF2FF;
+}
+.-purple-400 {
+  color: #EEF2FF;
+}
+.-purple-500 {
+  color: #EEF2FF;
+}
+.-purple-600 {
+  color: #EEF2FF;
+}
+.-purple-700 {
+  color: #EEF2FF;
+}
+.-purple-800 {
+  color: #EEF2FF;
+}
+.-purple-900 {
+  color: #EEF2FF;
+}
+.-purple-000-bg {
+  background: #EEF2FF;
+}
+.-purple-100-bg {
+  background: #E0E7FF;
+}
+.-purple-200-bg {
+  background: #C7D2FE;
+}
+.-purple-300-bg {
+  background: #A5B4FC;
+}
+.-purple-400-bg {
+  background: #818CF8;
+}
+.-purple-500-bg {
+  background: #6366F1;
+}
+.-purple-600-bg {
+  background: #4F46E5;
+}
+.-purple-700-bg {
+  background: #4338CA;
+}
+.-purple-800-bg {
+  background: #3730A3;
+}
+.-purple-900-bg {
+  background: #312E81;
+}
+/* ------------------ Teals -------------------- */
+.-teal-000 {
+  color: #f4faf9;
+}
+.-teal-100 {
+  color: #f4faf9;
+}
+.-teal-200 {
+  color: #f4faf9;
+}
+.-teal-300 {
+  color: #f4faf9;
+}
+.-teal-400 {
+  color: #f4faf9;
+}
+.-teal-500 {
+  color: #f4faf9;
+}
+.-teal-600 {
+  color: #f4faf9;
+}
+.-teal-700 {
+  color: #f4faf9;
+}
+.-teal-800 {
+  color: #f4faf9;
+}
+.-teal-900 {
+  color: #f4faf9;
+}
+.-teal-000-bg {
+  background: #f4faf9;
+}
+.-teal-100-bg {
+  background: #e9f5f3;
+}
+.-teal-200-bg {
+  background: #c7e6e0;
+}
+.-teal-300-bg {
+  background: #a5d7cd;
+}
+.-teal-400-bg {
+  background: #62b9a8;
+}
+.-teal-500-bg {
+  background: #1f9b82;
+}
+.-teal-600-bg {
+  background: #1c8c75;
+}
+.-teal-700-bg {
+  background: #177462;
+}
+.-teal-800-bg {
+  background: #135d4e;
+}
+.-teal-900-bg {
+  background: #0f4c40;
+}
+/* ------------------ PINKS -------------------- */
+.-pink-000 {
+  color: #FDF2F8;
+}
+.-pink-100 {
+  color: #FDF2F8;
+}
+.-pink-200 {
+  color: #FDF2F8;
+}
+.-pink-300 {
+  color: #FDF2F8;
+}
+.-pink-400 {
+  color: #FDF2F8;
+}
+.-pink-500 {
+  color: #FDF2F8;
+}
+.-pink-600 {
+  color: #FDF2F8;
+}
+.-pink-700 {
+  color: #FDF2F8;
+}
+.-pink-800 {
+  color: #FDF2F8;
+}
+.-pink-900 {
+  color: #FDF2F8;
+}
+.-pink-000-bg {
+  background: #FDF2F8;
+}
+.-pink-100-bg {
+  background: #FCE7F3;
+}
+.-pink-200-bg {
+  background: #FBCFE8;
+}
+.-pink-300-bg {
+  background: #F9A8D4;
+}
+.-pink-400-bg {
+  background: #F472B6;
+}
+.-pink-500-bg {
+  background: #EC4899;
+}
+.-pink-600-bg {
+  background: #DB2777;
+}
+.-pink-700-bg {
+  background: #BE185D;
+}
+.-pink-800-bg {
+  background: #9D174D;
+}
+.-pink-900-bg {
+  background: #831843;
+}
+/* ------------------ Primary -------------------- */
+.-primary-000 {
+  color: #EEF2FF;
+}
+.-primary-100 {
+  color: #EEF2FF;
+}
+.-primary-200 {
+  color: #EEF2FF;
+}
+.-primary-300 {
+  color: #EEF2FF;
+}
+.-primary-400 {
+  color: #EEF2FF;
+}
+.-primary-500 {
+  color: #EEF2FF;
+}
+.-primary-600 {
+  color: #EEF2FF;
+}
+.-primary-700 {
+  color: #EEF2FF;
+}
+.-primary-800 {
+  color: #EEF2FF;
+}
+.-primary-900 {
+  color: #EEF2FF;
+}
+.-primary-000-bg {
+  background: #EEF2FF;
+}
+.-primary-100-bg {
+  background: #E0E7FF;
+}
+.-primary-200-bg {
+  background: #C7D2FE;
+}
+.-primary-300-bg {
+  background: #A5B4FC;
+}
+.-primary-400-bg {
+  background: #818CF8;
+}
+.-primary-500-bg {
+  background: #6366F1;
+}
+.-primary-600-bg {
+  background: #4F46E5;
+}
+.-primary-700-bg {
+  background: #4338CA;
+}
+.-primary-800-bg {
+  background: #3730A3;
+}
+.-primary-900-bg {
+  background: #312E81;
+}
 /* ------------------ BASIC COLORS -------------------- */
 /* ------------------ Additional color modifiers should be added in colors.less */
 .-dark {
