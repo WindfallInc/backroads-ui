@@ -2331,49 +2331,57 @@ img {
 }
 /* Tile Grid */
 .tiles {
-  display: block;
+  display: grid;
+  grid-column-gap: 1em;
+  grid-row-gap: 1em;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
 }
-.tiles > li,
-.tiles > .tile {
-  display: block;
-  height: auto;
-  float: left;
-  padding-bottom: 0;
+.one_up {
+  grid-template-columns: repeat(2, 1fr);
 }
-.tiles.two_up {
-  margin-left: -4%;
+.two_up {
+  grid-template-columns: repeat(2, 1fr);
 }
-.tiles.two_up > li,
-.tiles.two_up > .tile {
-  margin-left: 4%;
-  width: 46%;
+.three_up {
+  grid-template-columns: repeat(3, 1fr);
 }
-.tiles.three_up,
-.tiles.four_up {
-  margin-left: -2%;
+.four_up {
+  grid-template-columns: repeat(4, 1fr);
 }
-.tiles.three_up > li,
-.tiles.three_up > .tile {
-  margin-left: 2%;
-  width: 31.3%;
+.five_up {
+  grid-template-columns: repeat(5, 1fr);
 }
-.tiles.four_up > li,
-.tiles.four_up > .tile {
-  margin-left: 2%;
-  width: 23%;
+.six_up {
+  grid-template-columns: repeat(6, 1fr);
 }
-.tiles.five_up {
-  margin-left: -1.5%;
+.seven_up {
+  grid-template-columns: repeat(7, 1fr);
 }
-.tiles.five_up > li,
-.tiles.five_up > .tile {
-  margin-left: 1.5%;
-  width: 18.5%;
+.eight_up {
+  grid-template-columns: repeat(8, 1fr);
 }
-.tiles:after {
-  content: “”;
-  display: table;
-  clear: both;
+.nine_up {
+  grid-template-columns: repeat(9, 1fr);
+}
+.ten_up {
+  grid-template-columns: repeat(10, 1fr);
+}
+.eleven_up {
+  grid-template-columns: repeat(11, 1fr);
+}
+.twelve_up {
+  grid-template-columns: repeat(12, 1fr);
+}
+.sixteen_up {
+  grid-template-columns: repeat(16, 1fr);
+}
+.tile {
+  grid-column: span 1;
+}
+.tiles li {
+  grid-column: span 1;
 }
 /* Nicolas Gallagher's micro clearfix */
 .clearfix {
