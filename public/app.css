@@ -2506,464 +2506,37 @@ img {
 .ie9 .checkbox.checked i {
   top: 0;
 }
-/* ---- COLOR VARIABLES ---- */
-/* ------------------ redS -------------------- */
-.-gray-000 {
-  color: #F9FAFB;
-}
-.-gray-100 {
-  color: #F9FAFB;
-}
-.-gray-200 {
-  color: #F9FAFB;
-}
-.-gray-300 {
-  color: #F9FAFB;
-}
-.-gray-400 {
-  color: #F9FAFB;
-}
-.-gray-500 {
-  color: #F9FAFB;
-}
-.-gray-600 {
-  color: #F9FAFB;
-}
-.-gray-700 {
-  color: #F9FAFB;
-}
-.-gray-800 {
-  color: #F9FAFB;
-}
-.-gray-900 {
-  color: #F9FAFB;
-}
-.-gray-000-bg {
-  background: #F9FAFB;
-}
-.-gray-100-bg {
-  background: #F3F4F6;
-}
-.-gray-200-bg {
-  background: #E5E7EB;
-}
-.-gray-300-bg {
-  background: #D1D5DB;
-}
-.-gray-400-bg {
-  background: #9CA3AF;
-}
-.-gray-500-bg {
-  background: #6B7280;
-}
-.-gray-600-bg {
-  background: #4B5563;
-}
-.-gray-700-bg {
-  background: #374151;
-}
-.-gray-800-bg {
-  background: #1F2937;
-}
-.-gray-900-bg {
-  background: #111827;
-}
-/* ------------------ REDS -------------------- */
-.-red-000 {
-  color: #FEF2F2;
-}
-.-red-100 {
-  color: #FEF2F2;
-}
-.-red-200 {
-  color: #FEF2F2;
-}
-.-red-300 {
-  color: #FEF2F2;
-}
-.-red-400 {
-  color: #FEF2F2;
-}
-.-red-500 {
-  color: #FEF2F2;
-}
-.-red-600 {
-  color: #FEF2F2;
-}
-.-red-700 {
-  color: #FEF2F2;
-}
-.-red-800 {
-  color: #FEF2F2;
-}
-.-red-900 {
-  color: #FEF2F2;
-}
-.-red-000-bg {
-  background: #FEF2F2;
-}
-.-red-100-bg {
-  background: #FEE2E2;
-}
-.-red-200-bg {
-  background: #FECACA;
-}
-.-red-300-bg {
-  background: #FCA5A5;
-}
-.-red-400-bg {
-  background: #F87171;
-}
-.-red-500-bg {
-  background: #EF4444;
-}
-.-red-600-bg {
-  background: #DC2626;
-}
-.-red-700-bg {
-  background: #B91C1C;
-}
-.-red-800-bg {
-  background: #991B1B;
-}
-.-red-900-bg {
-  background: #7F1D1D;
-}
-/* ------------------ YELLOWS -------------------- */
-.-yellow-000 {
-  color: #FFFBEB;
-}
-.-yellow-100 {
-  color: #FFFBEB;
-}
-.-yellow-200 {
-  color: #FFFBEB;
-}
-.-yellow-300 {
-  color: #FFFBEB;
-}
-.-yellow-400 {
-  color: #FFFBEB;
-}
-.-yellow-500 {
-  color: #FFFBEB;
-}
-.-yellow-600 {
-  color: #FFFBEB;
-}
-.-yellow-700 {
-  color: #FFFBEB;
-}
-.-yellow-800 {
-  color: #FFFBEB;
-}
-.-yellow-900 {
-  color: #FFFBEB;
-}
-.-yellow-000-bg {
-  background: #FFFBEB;
-}
-.-yellow-100-bg {
-  background: #FEF3C7;
-}
-.-yellow-200-bg {
-  background: #FDE68A;
-}
-.-yellow-300-bg {
-  background: #FCD34D;
-}
-.-yellow-400-bg {
-  background: #FBBF24;
-}
-.-yellow-500-bg {
-  background: #F59E0B;
-}
-.-yellow-600-bg {
-  background: #D97706;
-}
-.-yellow-700-bg {
-  background: #B45309;
-}
-.-yellow-800-bg {
-  background: #92400E;
-}
-.-yellow-900-bg {
-  background: #78350F;
-}
-/* ------------------ GREEMS -------------------- */
-.-green-000 {
-  color: #ECFDF5;
-}
-.-green-100 {
-  color: #ECFDF5;
-}
-.-green-200 {
-  color: #ECFDF5;
-}
-.-green-300 {
-  color: #ECFDF5;
-}
-.-green-400 {
-  color: #ECFDF5;
-}
-.-green-500 {
-  color: #ECFDF5;
-}
-.-green-600 {
-  color: #ECFDF5;
-}
-.-green-700 {
-  color: #ECFDF5;
-}
-.-green-800 {
-  color: #ECFDF5;
-}
-.-green-900 {
-  color: #ECFDF5;
-}
-.-green-000-bg {
-  background: #ECFDF5;
-}
-.-green-100-bg {
-  background: #D1FAE5;
-}
-.-green-200-bg {
-  background: #A7F3D0;
-}
-.-green-300-bg {
-  background: #6EE7B7;
-}
-.-green-400-bg {
-  background: #34D399;
-}
-.-green-500-bg {
-  background: #10B981;
-}
-.-green-600-bg {
-  background: #059669;
-}
-.-green-700-bg {
-  background: #047857;
-}
-.-green-800-bg {
-  background: #065F46;
-}
-.-green-900-bg {
-  background: #064E3B;
-}
-/* ------------------ BLUES -------------------- */
-.-blue-000 {
-  color: #EFF6FF;
-}
-.-blue-100 {
-  color: #EFF6FF;
-}
-.-blue-200 {
-  color: #EFF6FF;
-}
-.-blue-300 {
-  color: #EFF6FF;
-}
-.-blue-400 {
-  color: #EFF6FF;
-}
-.-blue-500 {
-  color: #EFF6FF;
-}
-.-blue-600 {
-  color: #EFF6FF;
-}
-.-blue-700 {
-  color: #EFF6FF;
-}
-.-blue-800 {
-  color: #EFF6FF;
-}
-.-blue-900 {
-  color: #EFF6FF;
-}
-.-blue-000-bg {
-  background: #EFF6FF;
-}
-.-blue-100-bg {
-  background: #DBEAFE;
-}
-.-blue-200-bg {
-  background: #BFDBFE;
-}
-.-blue-300-bg {
-  background: #93C5FD;
-}
-.-blue-400-bg {
-  background: #60A5FA;
-}
-.-blue-500-bg {
-  background: #3B82F6;
-}
-.-blue-600-bg {
-  background: #2563EB;
-}
-.-blue-700-bg {
-  background: #1D4ED8;
-}
-.-blue-800-bg {
-  background: #1E40AF;
-}
-.-blue-900-bg {
-  background: #1E3A8A;
-}
-/* ------------------ PURPLES -------------------- */
-.-purple-000 {
-  color: #EEF2FF;
-}
-.-purple-100 {
-  color: #EEF2FF;
-}
-.-purple-200 {
-  color: #EEF2FF;
-}
-.-purple-300 {
-  color: #EEF2FF;
-}
-.-purple-400 {
-  color: #EEF2FF;
-}
-.-purple-500 {
-  color: #EEF2FF;
-}
-.-purple-600 {
-  color: #EEF2FF;
-}
-.-purple-700 {
-  color: #EEF2FF;
-}
-.-purple-800 {
-  color: #EEF2FF;
-}
-.-purple-900 {
-  color: #EEF2FF;
-}
-.-purple-000-bg {
-  background: #EEF2FF;
-}
-.-purple-100-bg {
-  background: #E0E7FF;
-}
-.-purple-200-bg {
-  background: #C7D2FE;
-}
-.-purple-300-bg {
-  background: #A5B4FC;
-}
-.-purple-400-bg {
-  background: #818CF8;
-}
-.-purple-500-bg {
-  background: #6366F1;
-}
-.-purple-600-bg {
-  background: #4F46E5;
-}
-.-purple-700-bg {
-  background: #4338CA;
-}
-.-purple-800-bg {
-  background: #3730A3;
-}
-.-purple-900-bg {
-  background: #312E81;
-}
-/* ------------------ Teals -------------------- */
-.-teal-000 {
-  color: #f4faf9;
-}
-.-teal-100 {
-  color: #f4faf9;
-}
-.-teal-200 {
-  color: #f4faf9;
-}
-.-teal-300 {
-  color: #f4faf9;
-}
-.-teal-400 {
-  color: #f4faf9;
-}
-.-teal-500 {
-  color: #f4faf9;
-}
-.-teal-600 {
-  color: #f4faf9;
-}
-.-teal-700 {
-  color: #f4faf9;
-}
-.-teal-800 {
-  color: #f4faf9;
-}
-.-teal-900 {
-  color: #f4faf9;
-}
-.-teal-000-bg {
-  background: #f4faf9;
-}
-.-teal-100-bg {
-  background: #e9f5f3;
-}
-.-teal-200-bg {
-  background: #c7e6e0;
-}
-.-teal-300-bg {
-  background: #a5d7cd;
-}
-.-teal-400-bg {
-  background: #62b9a8;
-}
-.-teal-500-bg {
-  background: #1f9b82;
-}
-.-teal-600-bg {
-  background: #1c8c75;
-}
-.-teal-700-bg {
-  background: #177462;
-}
-.-teal-800-bg {
-  background: #135d4e;
-}
-.-teal-900-bg {
-  background: #0f4c40;
-}
+/* ---- shades.less ---- */
 /* ------------------ PINKS -------------------- */
 .-pink-000 {
   color: #FDF2F8;
 }
 .-pink-100 {
-  color: #FDF2F8;
+  color: #FCE7F3;
 }
 .-pink-200 {
-  color: #FDF2F8;
+  color: #FBCFE8;
 }
 .-pink-300 {
-  color: #FDF2F8;
+  color: #F9A8D4;
 }
 .-pink-400 {
-  color: #FDF2F8;
+  color: #F472B6;
 }
 .-pink-500 {
-  color: #FDF2F8;
+  color: #EC4899;
 }
 .-pink-600 {
-  color: #FDF2F8;
+  color: #DB2777;
 }
 .-pink-700 {
-  color: #FDF2F8;
+  color: #BE185D;
 }
 .-pink-800 {
-  color: #FDF2F8;
+  color: #9D174D;
 }
 .-pink-900 {
-  color: #FDF2F8;
+  color: #831843;
 }
 .-pink-000-bg {
   background: #FDF2F8;
@@ -2995,36 +2568,463 @@ img {
 .-pink-900-bg {
   background: #831843;
 }
-/* ------------------ Primary -------------------- */
+/* ------------------ TEALS -------------------- */
+.-teal-000 {
+  color: #f4faf9;
+}
+.-teal-100 {
+  color: #e9f5f3;
+}
+.-teal-200 {
+  color: #c7e6e0;
+}
+.-teal-300 {
+  color: #a5d7cd;
+}
+.-teal-400 {
+  color: #62b9a8;
+}
+.-teal-500 {
+  color: #1f9b82;
+}
+.-teal-600 {
+  color: #1c8c75;
+}
+.-teal-700 {
+  color: #177462;
+}
+.-teal-800 {
+  color: #135d4e;
+}
+.-teal-900 {
+  color: #0f4c40;
+}
+.-teal-000-bg {
+  background: #f4faf9;
+}
+.-teal-100-bg {
+  background: #e9f5f3;
+}
+.-teal-200-bg {
+  background: #c7e6e0;
+}
+.-teal-300-bg {
+  background: #a5d7cd;
+}
+.-teal-400-bg {
+  background: #62b9a8;
+}
+.-teal-500-bg {
+  background: #1f9b82;
+}
+.-teal-600-bg {
+  background: #1c8c75;
+}
+.-teal-700-bg {
+  background: #177462;
+}
+.-teal-800-bg {
+  background: #135d4e;
+}
+.-teal-900-bg {
+  background: #0f4c40;
+}
+/* ------------------ PURPLES -------------------- */
+.-purple-000 {
+  color: #EEF2FF;
+}
+.-purple-100 {
+  color: #E0E7FF;
+}
+.-purple-200 {
+  color: #C7D2FE;
+}
+.-purple-300 {
+  color: #A5B4FC;
+}
+.-purple-400 {
+  color: #818CF8;
+}
+.-purple-500 {
+  color: #6366F1;
+}
+.-purple-600 {
+  color: #4F46E5;
+}
+.-purple-700 {
+  color: #4338CA;
+}
+.-purple-800 {
+  color: #3730A3;
+}
+.-purple-900 {
+  color: #312E81;
+}
+.-purple-000-bg {
+  background: #EEF2FF;
+}
+.-purple-100-bg {
+  background: #E0E7FF;
+}
+.-purple-200-bg {
+  background: #C7D2FE;
+}
+.-purple-300-bg {
+  background: #A5B4FC;
+}
+.-purple-400-bg {
+  background: #818CF8;
+}
+.-purple-500-bg {
+  background: #6366F1;
+}
+.-purple-600-bg {
+  background: #4F46E5;
+}
+.-purple-700-bg {
+  background: #4338CA;
+}
+.-purple-800-bg {
+  background: #3730A3;
+}
+.-purple-900-bg {
+  background: #312E81;
+}
+/* ------------------ BLUES -------------------- */
+.-blue-000 {
+  color: #EFF6FF;
+}
+.-blue-100 {
+  color: #DBEAFE;
+}
+.-blue-200 {
+  color: #BFDBFE;
+}
+.-blue-300 {
+  color: #93C5FD;
+}
+.-blue-400 {
+  color: #60A5FA;
+}
+.-blue-500 {
+  color: #3B82F6;
+}
+.-blue-600 {
+  color: #2563EB;
+}
+.-blue-700 {
+  color: #1D4ED8;
+}
+.-blue-800 {
+  color: #1E40AF;
+}
+.-blue-900 {
+  color: #1E3A8A;
+}
+.-blue-000-bg {
+  background: #EFF6FF;
+}
+.-blue-100-bg {
+  background: #DBEAFE;
+}
+.-blue-200-bg {
+  background: #BFDBFE;
+}
+.-blue-300-bg {
+  background: #93C5FD;
+}
+.-blue-400-bg {
+  background: #60A5FA;
+}
+.-blue-500-bg {
+  background: #3B82F6;
+}
+.-blue-600-bg {
+  background: #2563EB;
+}
+.-blue-700-bg {
+  background: #1D4ED8;
+}
+.-blue-800-bg {
+  background: #1E40AF;
+}
+.-blue-900-bg {
+  background: #1E3A8A;
+}
+/* ------------------ GREENS -------------------- */
+.-green-000 {
+  color: #ECFDF5;
+}
+.-green-100 {
+  color: #D1FAE5;
+}
+.-green-200 {
+  color: #A7F3D0;
+}
+.-green-300 {
+  color: #6EE7B7;
+}
+.-green-400 {
+  color: #34D399;
+}
+.-green-500 {
+  color: #10B981;
+}
+.-green-600 {
+  color: #059669;
+}
+.-green-700 {
+  color: #047857;
+}
+.-green-800 {
+  color: #065F46;
+}
+.-green-900 {
+  color: #064E3B;
+}
+.-green-000-bg {
+  background: #ECFDF5;
+}
+.-green-100-bg {
+  background: #D1FAE5;
+}
+.-green-200-bg {
+  background: #A7F3D0;
+}
+.-green-300-bg {
+  background: #6EE7B7;
+}
+.-green-400-bg {
+  background: #34D399;
+}
+.-green-500-bg {
+  background: #10B981;
+}
+.-green-600-bg {
+  background: #059669;
+}
+.-green-700-bg {
+  background: #047857;
+}
+.-green-800-bg {
+  background: #065F46;
+}
+.-green-900-bg {
+  background: #064E3B;
+}
+/* ------------------ YELLOWS -------------------- */
+.-yellow-000 {
+  color: #FFFBEB;
+}
+.-yellow-100 {
+  color: #FEF3C7;
+}
+.-yellow-200 {
+  color: #FDE68A;
+}
+.-yellow-300 {
+  color: #FCD34D;
+}
+.-yellow-400 {
+  color: #FBBF24;
+}
+.-yellow-500 {
+  color: #F59E0B;
+}
+.-yellow-600 {
+  color: #D97706;
+}
+.-yellow-700 {
+  color: #B45309;
+}
+.-yellow-800 {
+  color: #92400E;
+}
+.-yellow-900 {
+  color: #78350F;
+}
+.-yellow-000-bg {
+  background: #FFFBEB;
+}
+.-yellow-100-bg {
+  background: #FEF3C7;
+}
+.-yellow-200-bg {
+  background: #FDE68A;
+}
+.-yellow-300-bg {
+  background: #FCD34D;
+}
+.-yellow-400-bg {
+  background: #FBBF24;
+}
+.-yellow-500-bg {
+  background: #F59E0B;
+}
+.-yellow-600-bg {
+  background: #D97706;
+}
+.-yellow-700-bg {
+  background: #B45309;
+}
+.-yellow-800-bg {
+  background: #92400E;
+}
+.-yellow-900-bg {
+  background: #78350F;
+}
+/* ------------------ REDS -------------------- */
+.-red-000 {
+  color: #FEF2F2;
+}
+.-red-100 {
+  color: #FEE2E2;
+}
+.-red-200 {
+  color: #FECACA;
+}
+.-red-300 {
+  color: #FCA5A5;
+}
+.-red-400 {
+  color: #F87171;
+}
+.-red-500 {
+  color: #EF4444;
+}
+.-red-600 {
+  color: #DC2626;
+}
+.-red-700 {
+  color: #B91C1C;
+}
+.-red-800 {
+  color: #991B1B;
+}
+.-red-900 {
+  color: #7F1D1D;
+}
+.-red-000-bg {
+  background: #FEF2F2;
+}
+.-red-100-bg {
+  background: #FEE2E2;
+}
+.-red-200-bg {
+  background: #FECACA;
+}
+.-red-300-bg {
+  background: #FCA5A5;
+}
+.-red-400-bg {
+  background: #F87171;
+}
+.-red-500-bg {
+  background: #EF4444;
+}
+.-red-600-bg {
+  background: #DC2626;
+}
+.-red-700-bg {
+  background: #B91C1C;
+}
+.-red-800-bg {
+  background: #991B1B;
+}
+.-red-900-bg {
+  background: #7F1D1D;
+}
+/* ------------------ GRAYS -------------------- */
+.-gray-000 {
+  color: #F9FAFB;
+}
+.-gray-100 {
+  color: #F3F4F6;
+}
+.-gray-200 {
+  color: #E5E7EB;
+}
+.-gray-300 {
+  color: #D1D5DB;
+}
+.-gray-400 {
+  color: #9CA3AF;
+}
+.-gray-500 {
+  color: #6B7280;
+}
+.-gray-600 {
+  color: #4B5563;
+}
+.-gray-700 {
+  color: #374151;
+}
+.-gray-800 {
+  color: #1F2937;
+}
+.-gray-900 {
+  color: #111827;
+}
+.-gray-000-bg {
+  background: #F9FAFB;
+}
+.-gray-100-bg {
+  background: #F3F4F6;
+}
+.-gray-200-bg {
+  background: #E5E7EB;
+}
+.-gray-300-bg {
+  background: #D1D5DB;
+}
+.-gray-400-bg {
+  background: #9CA3AF;
+}
+.-gray-500-bg {
+  background: #6B7280;
+}
+.-gray-600-bg {
+  background: #4B5563;
+}
+.-gray-700-bg {
+  background: #374151;
+}
+.-gray-800-bg {
+  background: #1F2937;
+}
+.-gray-900-bg {
+  background: #111827;
+}
+/* ------------------ PRIMARY -------------------- */
 .-primary-000 {
   color: #EEF2FF;
 }
 .-primary-100 {
-  color: #EEF2FF;
+  color: #E0E7FF;
 }
 .-primary-200 {
-  color: #EEF2FF;
+  color: #C7D2FE;
 }
 .-primary-300 {
-  color: #EEF2FF;
+  color: #A5B4FC;
 }
 .-primary-400 {
-  color: #EEF2FF;
+  color: #818CF8;
 }
 .-primary-500 {
-  color: #EEF2FF;
+  color: #6366F1;
 }
 .-primary-600 {
-  color: #EEF2FF;
+  color: #4F46E5;
 }
 .-primary-700 {
-  color: #EEF2FF;
+  color: #4338CA;
 }
 .-primary-800 {
-  color: #EEF2FF;
+  color: #3730A3;
 }
 .-primary-900 {
-  color: #EEF2FF;
+  color: #312E81;
 }
 .-primary-000-bg {
   background: #EEF2FF;
@@ -3136,37 +3136,32 @@ img {
 .-on-focus:focus {
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
 }
 .-hover,
 .-on-hover:hover {
   border: 1px solid #9CA3AF;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
   box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
 }
 .-success,
 .-on-hover-success:hover {
   border: 1px solid #059669;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
 }
 .-warning,
 .-on-hover-warning:hover {
   border: 1px solid #D97706;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(217, 119, 6, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(217, 119, 6, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(217, 119, 6, 0.25);
 }
 /* ------------------ LAYOUT -------------------- */
 .-flex {
   display: flex;
+}
+.-inline-flex {
+  display: inline-flex;
 }
 .-flex .columns,
 .-flex .column {
@@ -3243,6 +3238,9 @@ hr.clearfix {
 .-weight-500 {
   font-weight: 500;
 }
+.-weight-600 {
+  font-weight: 600;
+}
 .-bold,
 .-weight-bold,
 .-weight-700 {
@@ -3289,6 +3287,12 @@ hr.clearfix {
 }
 .-size-75 {
   font-size: 0.75em;
+}
+.-size-80 {
+  font-size: 0.8em;
+}
+.-size-90 {
+  font-size: 0.9em;
 }
 .-size-100 {
   font-size: 1em;
@@ -3378,6 +3382,36 @@ span.-center {
 hr.clearfix {
   border: none;
   opacity: 0;
+}
+.-opacity-0 {
+  opacity: 0;
+}
+.-opacity-25 {
+  opacity: 0.25;
+}
+.-opacity-50 {
+  opacity: 0.5;
+}
+.-opacity-75 {
+  opacity: 0.75;
+}
+.-opacity-100 {
+  opacity: 1;
+}
+.-object-contain {
+  object-fit: contain;
+}
+.-object-cover {
+  object-fit: cover;
+}
+.-object-fill {
+  object-fit: fill;
+}
+.-object-none {
+  object-fit: none;
+}
+.-object-scale-down {
+  object-fit: scale-down;
 }
 /* ------------------ SPACING -------------------- */
 .-padding,
@@ -3587,6 +3621,66 @@ hr.clearfix {
   margin-top: 5px;
   margin-bottom: 5px;
 }
+.-space-x * {
+  margin-right: 10px;
+  margin-left: 10px;
+}
+.-space-x *:first-child {
+  margin-left: 0;
+}
+.-space-x *:last-child {
+  margin-right: 0;
+}
+-space-x-10 * {
+  margin-right: 5px;
+  margin-left: 5px;
+}
+-space-x-10 *:first-child {
+  margin-left: 0;
+}
+-space-x-10 *:last-child {
+  margin-right: 0;
+}
+-space-x-5 * {
+  margin-right: 2.5px;
+  margin-left: 2.5px;
+}
+-space-x-5 *:first-child {
+  margin-left: 0;
+}
+-space-x-5 *:last-child {
+  margin-right: 0;
+}
+.-space-y * {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.-space-y *:first-child {
+  margin-top: 0;
+}
+.-space-y *:last-child {
+  margin-bottom: 0;
+}
+.-space-y-10 * {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+.-space-y-10 *:first-child {
+  margin-top: 0;
+}
+.-space-y-10 *:last-child {
+  margin-bottom: 0;
+}
+.-space-y-5 * {
+  margin-top: 2.5px;
+  margin-bottom: 2.5px;
+}
+.-space-y-5 *:first-child {
+  margin-top: 0;
+}
+.-space-y-5 *:last-child {
+  margin-bottom: 0;
+}
 /* ------------------ EVENT MODIFIERS -------------------- */
 .-hidden {
   display: none;
@@ -3627,6 +3721,9 @@ hr.clearfix {
 }
 .-rounded {
   border-radius: 5px;
+}
+.-rounded-full {
+  border-radius: 9999px;
 }
 .-rounded-bottom {
   border-radius: 0 0 5px 5px;
@@ -4732,8 +4829,6 @@ textarea:hover,
 .daterange-input:hover {
   border: 1px solid #9CA3AF;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
   box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
 }
 input[type="text"]:focus,
@@ -4747,8 +4842,6 @@ textarea:focus,
 .daterange-input:focus {
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
 }
 textarea {
@@ -4780,15 +4873,11 @@ input[type="checkbox"]:focus {
   background: transparent;
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
 }
 input[type="checkbox"]:hover {
   border: 1px solid #9CA3AF;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
   box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
 }
 input[type="checkbox"]:after {
@@ -4815,8 +4904,6 @@ input[type="checkbox"]:checked {
   color: #059669;
   border: 1px solid #059669;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
 }
 input[type="checkbox"]:checked:after {
@@ -4849,15 +4936,11 @@ input[type="radio"]:focus {
   background: transparent;
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
 }
 input[type="radio"]:hover {
   border: 1px solid #9CA3AF;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
   box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
 }
 input[type="radio"]:after {
@@ -4884,8 +4967,6 @@ input[type="radio"]:checked {
   color: #059669;
   border: 1px solid #059669;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
 }
 input[type="radio"]:checked:after {
@@ -4900,22 +4981,16 @@ input[type="checkbox"].switch {
   margin-bottom: -8px;
   border: 1px solid #9CA3AF;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
   box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
 }
 input[type="checkbox"].switch:focus {
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
 }
 input[type="checkbox"].switch:hover {
   border: 1px solid #9CA3AF;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
   box-shadow: 0px 0px 0px 4px rgba(229, 231, 235, 0.5);
 }
 input[type="checkbox"].switch::after {
@@ -4933,8 +5008,6 @@ input[type="checkbox"].switch:checked {
   color: #059669;
   border: 1px solid #059669;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
 }
 input[type="checkbox"].switch:checked::after {
@@ -5019,8 +5092,6 @@ button:hover,
 input[type="submit"]:hover {
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
 }
 button:hover i,
@@ -5281,8 +5352,6 @@ button:hover,
   background: #4F46E5;
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   color: white;
 }
@@ -5298,8 +5367,6 @@ button:hover,
   color: #4338CA;
   outline: none;
   border: 1px solid #4F46E5;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(79, 70, 229, 0.25);
 }
 .-button-warning {
@@ -5313,8 +5380,6 @@ button:hover,
   color: #D97706;
   border: 1px solid #D97706;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(217, 119, 6, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(217, 119, 6, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(217, 119, 6, 0.25);
   color: white;
 }
@@ -5344,8 +5409,6 @@ button:hover,
   color: #059669;
   border: 1px solid #059669;
   outline: none;
-  -webkit-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
-  -moz-box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
   box-shadow: 0px 0px 0px 4px rgba(5, 150, 105, 0.25);
   color: white;
 }
@@ -7489,6 +7552,25 @@ pre.wp-block-verse {
   /*rtl:ignore*/
   text-align: right;
 }
+@media (max-width: 1024px) {
+  .-dynamic {
+    position: var(--position);
+    display: var(--background);
+    height: var(--height);
+    width: var(--width);
+    text-align: var(--text-align);
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    background: var(--background);
+    color: var(--color);
+    border: var(--border);
+    padding: var(--padding);
+    order: var(--order);
+    flex-direction: var(--flex-direction);
+    justify-content: var(--justify-content);
+    align-items: var(--align-items);
+  }
+}
 /* Custom Styles */
 /* Mobile Styles */
 @media (max-width: 1024px) {
@@ -7521,4 +7603,80 @@ pre.wp-block-verse {
     width: 100%;
   }
 }
-/*# sourceMappingURL=app.css.map */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #111827;
+    color: #9CA3AF;
+  }
+  .title {
+    background: #1F2937;
+    color: #9CA3AF;
+  }
+  .-white-bg,
+  .side,
+  .dropdown {
+    background: #1F2937;
+  }
+  .link,
+  .-border-light,
+  header,
+  .title {
+    border-bottom: 1px solid #374151;
+  }
+  .link h1,
+  .-border-light h1,
+  header h1,
+  .title h1,
+  .link h2,
+  .-border-light h2,
+  header h2,
+  .title h2,
+  .link h3,
+  .-border-light h3,
+  header h3,
+  .title h3 {
+    color: #9CA3AF;
+  }
+  header {
+    background: #111827;
+  }
+  header img {
+    filter: invert(1);
+  }
+  .select-menu,
+  .menu {
+    border-color: #374151;
+  }
+  .select-menu .dropdown,
+  .menu .dropdown {
+    background: #1F2937;
+    border-color: #374151;
+  }
+  .select-menu .dropdown .add-set,
+  .menu .dropdown .add-set {
+    border-color: #374151;
+  }
+  .select-menu .dropdown li,
+  .menu .dropdown li,
+  .select-menu .dropdown li a,
+  .menu .dropdown li a {
+    color: #9CA3AF;
+  }
+  .select-menu .dropdown li:hover,
+  .menu .dropdown li:hover,
+  .select-menu .dropdown li a:hover,
+  .menu .dropdown li a:hover {
+    background: #111827;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"],
+  input[type="number"],
+  input[type="tel"],
+  textarea,
+  .select,
+  .daterange-input {
+    color: #9CA3AF;
+  }
+}

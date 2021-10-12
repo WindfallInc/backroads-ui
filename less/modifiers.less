@@ -102,38 +102,34 @@
 .-focus, .-on-focus:focus {
 	outline: none;
 	border: 1px solid @primary;
-	-webkit-box-shadow: 0px 0px 0px 4px fade(@primary, 25%);
-	-moz-box-shadow: 0px 0px 0px 4px fade(@primary, 25%);
 	box-shadow: 0px 0px 0px 4px fade(@primary, 25%);
 }
 
 .-hover, .-on-hover:hover {
 	border: 1px solid @gray-400;
 	outline: none;
-	-webkit-box-shadow: 0px 0px 0px 4px fade(@light, 50%);
-	-moz-box-shadow: 0px 0px 0px 4px fade(@light, 50%);
 	box-shadow: 0px 0px 0px 4px fade(@light, 50%);
 }
 
 .-success, .-on-hover-success:hover {
 	border: 1px solid @success;
 	outline: none;
-	-webkit-box-shadow: 0px 0px 0px 4px fade(@success, 25%);
-	-moz-box-shadow: 0px 0px 0px 4px fade(@success, 25%);
 	box-shadow: 0px 0px 0px 4px fade(@success, 25%);
 }
 
 .-warning, .-on-hover-warning:hover {
 	border: 1px solid @warning;
 	outline: none;
-	-webkit-box-shadow: 0px 0px 0px 4px fade(@warning, 25%);
-	-moz-box-shadow: 0px 0px 0px 4px fade(@warning, 25%);
 	box-shadow: 0px 0px 0px 4px fade(@warning, 25%);
 }
 
 /* ------------------ LAYOUT -------------------- */
 .-flex {
 	display: flex;
+}
+
+.-inline-flex {
+	display: inline-flex;
 }
 
 .-flex .columns,
@@ -224,6 +220,10 @@ hr.clearfix {
 	font-weight: 500;
 }
 
+.-weight-600 {
+	font-weight: 600;
+}
+
 .-bold, .-weight-bold, .-weight-700 {
 	font-weight: 700;
 }
@@ -280,6 +280,14 @@ hr.clearfix {
 
 .-size-75 {
 	font-size: .75em;
+}
+
+.-size-80 {
+	font-size: .8em;
+}
+
+.-size-90 {
+	font-size: .9em;
 }
 
 .-size-100 {
@@ -354,7 +362,7 @@ span.-center {
 }
 
 .-shadow-small {
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px 0 rgba(0, 0, 0, .06);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
 .-shadow {
@@ -396,6 +404,46 @@ span.-center {
 hr.clearfix {
 	border: none;
 	opacity: 0;
+}
+
+.-opacity-0 {
+	opacity: 0;
+}
+
+.-opacity-25 {
+	opacity: .25;
+}
+
+.-opacity-50 {
+	opacity: .5;
+}
+
+.-opacity-75 {
+	opacity: .75;
+}
+
+.-opacity-100 {
+	opacity: 1;
+}
+
+.-object-contain {
+		object-fit: contain;
+}
+
+.-object-cover {
+		object-fit: cover;
+}
+
+.-object-fill	{
+		object-fit: fill;
+}
+
+.-object-none	{
+		object-fit: none;
+}
+
+.-object-scale-down	{
+		object-fit: scale-down;
 }
 
 /* ------------------ SPACING -------------------- */
@@ -499,17 +547,17 @@ hr.clearfix {
 }
 
 .-strip {
-	padding-top: 10px; 
+	padding-top: 10px;
 	padding-bottom: 10px;
 }
 
 .-box-small {
-	padding-top: 30px; 
+	padding-top: 30px;
 	padding-bottom: 30px;
 }
 
 .-box {
-	padding-top: 50px; 
+	padding-top: 50px;
 	padding-bottom: 50px;
 }
 
@@ -669,6 +717,96 @@ hr.clearfix {
 	margin-bottom: 5px;
 }
 
+.-space-x {
+	* {
+		margin-right: 10px;
+		margin-left: 10px;
+
+		&:first-child {
+			margin-left: 0;
+		}
+
+		&:last-child {
+			margin-right: 0;
+		}
+	}
+}
+
+-space-x-10 {
+	* {
+		margin-right: 5px;
+		margin-left: 5px;
+
+		&:first-child {
+			margin-left: 0;
+		}
+
+		&:last-child {
+			margin-right: 0;
+		}
+	}
+}
+
+-space-x-5 {
+	* {
+		margin-right: 2.5px;
+		margin-left: 2.5px;
+
+		&:first-child {
+			margin-left: 0;
+		}
+
+		&:last-child {
+			margin-right: 0;
+		}
+	}
+}
+
+.-space-y {
+	* {
+		margin-top: 10px;
+		margin-bottom: 10px;
+
+		&:first-child {
+			margin-top: 0;
+		}
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
+.-space-y-10 {
+	* {
+		margin-top: 5px;
+		margin-bottom: 5px;
+
+		&:first-child {
+			margin-top: 0;
+		}
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
+.-space-y-5 {
+	* {
+		margin-top: 2.5px;
+		margin-bottom: 2.5px;
+
+		&:first-child {
+			margin-top: 0;
+		}
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
 /* ------------------ EVENT MODIFIERS -------------------- */
 
 .-hidden {
@@ -722,6 +860,10 @@ hr.clearfix {
 
 .-rounded {
 	border-radius: 5px;
+}
+
+.-rounded-full {
+	border-radius: 9999px;
 }
 
 .-rounded-bottom {
