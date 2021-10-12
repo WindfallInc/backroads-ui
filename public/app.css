@@ -7603,80 +7603,8 @@ pre.wp-block-verse {
     width: 100%;
   }
 }
+/* Uncomment to enable Dark Mode styles
 @media (prefers-color-scheme: dark) {
-  body {
-    background: #111827;
-    color: #9CA3AF;
-  }
-  .title {
-    background: #1F2937;
-    color: #9CA3AF;
-  }
-  .-white-bg,
-  .side,
-  .dropdown {
-    background: #1F2937;
-  }
-  .link,
-  .-border-light,
-  header,
-  .title {
-    border-bottom: 1px solid #374151;
-  }
-  .link h1,
-  .-border-light h1,
-  header h1,
-  .title h1,
-  .link h2,
-  .-border-light h2,
-  header h2,
-  .title h2,
-  .link h3,
-  .-border-light h3,
-  header h3,
-  .title h3 {
-    color: #9CA3AF;
-  }
-  header {
-    background: #111827;
-  }
-  header img {
-    filter: invert(1);
-  }
-  .select-menu,
-  .menu {
-    border-color: #374151;
-  }
-  .select-menu .dropdown,
-  .menu .dropdown {
-    background: #1F2937;
-    border-color: #374151;
-  }
-  .select-menu .dropdown .add-set,
-  .menu .dropdown .add-set {
-    border-color: #374151;
-  }
-  .select-menu .dropdown li,
-  .menu .dropdown li,
-  .select-menu .dropdown li a,
-  .menu .dropdown li a {
-    color: #9CA3AF;
-  }
-  .select-menu .dropdown li:hover,
-  .menu .dropdown li:hover,
-  .select-menu .dropdown li a:hover,
-  .menu .dropdown li a:hover {
-    background: #111827;
-  }
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="date"],
-  input[type="number"],
-  input[type="tel"],
-  textarea,
-  .select,
-  .daterange-input {
-    color: #9CA3AF;
-  }
+	@import "dark";
 }
+*/
