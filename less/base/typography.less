@@ -29,7 +29,12 @@
      font-size: 177px;
 }
 // Font Sizes
-p,li {                             font-size:16px;      font-size:1em;}
+body, p,li {
+  font-size:16px;
+  font-size:1em;
+  line-height: 24px;
+  line-height: 1.5em;
+}
 
 h1 when (@minor-second = true){    font-size:22.13px;   font-size:1.383em;}
 h1 when (@major-second = true){    font-size:28.83px;   font-size:1.802em;}
@@ -101,26 +106,7 @@ h6 when (@golden-ratio = true){    font-size:9.89px;    font-size:.618em;}
      margin-bottom: 20px;
 }
 /*===================================================== Links & Paragraph styles ======================================================*/
- p {
-     .main-font;
-     font-weight: 400;
-     font-size: 16px;
-     font-size: 1rem;
-     margin-bottom: 13px;
-     line-height: 1.625em;
-}
- p.lead {
-     font-size: 20px;
-     font-size: 1.25rem;
-     margin-bottom: 18px;
-}
- @media only screen and (max-width: 768px) {
-     p {
-         font-size: 17.6px;
-         font-size: 1.1rem;
-         line-height: 1.625em;
-    }
-}
+
  a {
      color: @link;
      text-decoration: none;
@@ -128,27 +114,11 @@ h6 when (@golden-ratio = true){    font-size:9.89px;    font-size:.618em;}
      line-height: inherit;
      transition: .2s linear all;
 }
- a:hover {
+
+a:hover {
      color: @hover;
 }
- .-italic {
-     font-style: italic;
-}
- .-light {
-     font-weight: 300;
-}
- .-roman {
-     font-weight: 400;
-}
- .-medium {
-     font-weight: 500;
-}
- .-bold {
-     font-weight: 700;
-}
- .-heavy {
-     font-weight: 800;
-}
+
 /*===================================================== Lists ======================================================*/
  ul, ol {
      margin-bottom: 0.273em;

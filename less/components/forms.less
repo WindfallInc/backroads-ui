@@ -5,6 +5,7 @@ input[type="date"],
 input[type="number"],
 input[type="phone"],
 textarea,
+select,
 .select,
 .daterange-input {
 	display: block;
@@ -192,24 +193,24 @@ label.switch {
 	.-inline-block;
 }
 
-.select-style, .select-wrap {
+.select, .select-style, .select-wrap {
 	position: relative;
 	.-block;
 
     &:after {
     	display: flex;
-		position: absolute;
-		align-items: center;
-		justify-content: center;
-		right: 10px;
-		top: 0;
-		bottom: 0;
-		.-icon;
-		content: "\f123";
-		font-size: 20px;
-		color: @light;
-		pointer-events: none;
-		.-transition;
+			position: absolute;
+			align-items: center;
+			justify-content: center;
+			right: 10px;
+			top: 0;
+			bottom: 0;
+			.-icon;
+			content: "\f123";
+			font-size: 20px;
+			color: @light;
+			pointer-events: none;
+			.-transition;
     }
 
     &:hover {
