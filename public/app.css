@@ -2420,6 +2420,59 @@ img {
   display: inline-block;
   vertical-align: middle;
 }
+.auto-fit {
+  display: flex;
+  align-items: center;
+  margin: auto;
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(1) {
+  /* -or- li:only-child { */
+  width: 100%;
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(2),
+.auto-fit .auto-fit-item:first-child:nth-last-child(2) ~ .auto-fit-item {
+  width: calc(100%/2);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(3),
+.auto-fit .auto-fit-item:first-child:nth-last-child(3) ~ .auto-fit-item {
+  width: calc(100%/3);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(4),
+.auto-fit .auto-fit-item:first-child:nth-last-child(4) ~ .auto-fit-item {
+  width: calc(100%/4);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(5),
+.auto-fit .auto-fit-item:first-child:nth-last-child(5) ~ .auto-fit-item {
+  width: calc(100%/5);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(6),
+.auto-fit .auto-fit-item:first-child:nth-last-child(6) ~ .auto-fit-item {
+  width: calc(100%/6);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(7),
+.auto-fit .auto-fit-item:first-child:nth-last-child(7) ~ .auto-fit-item {
+  width: calc(100%/7);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(8),
+.auto-fit .auto-fit-item:first-child:nth-last-child(8) ~ .auto-fit-item {
+  width: calc(100%/8);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(9),
+.auto-fit .auto-fit-item:first-child:nth-last-child(9) ~ .auto-fit-item {
+  width: calc(100%/9);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(10),
+.auto-fit .auto-fit-item:first-child:nth-last-child(10) ~ .auto-fit-item {
+  width: calc(100%/10);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(11),
+.auto-fit .auto-fit-item:first-child:nth-last-child(11) ~ .auto-fit-item {
+  width: calc(100%/11);
+}
+.auto-fit .auto-fit-item:first-child:nth-last-child(12),
+.auto-fit .auto-fit-item:first-child:nth-last-child(12) ~ .auto-fit-item {
+  width: calc(100%/12);
+}
 /* Mobile */
 @media only screen and (max-width: 767px) {
   body {
