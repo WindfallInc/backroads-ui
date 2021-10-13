@@ -18,8 +18,8 @@ table {
 
 table.-striped {
 	tr {
-		background: @gray-000;
-		.-gray;
+		background: @light;
+		.-dark;
 
 		&:nth-of-type(odd) {
 			.-white-bg;
@@ -27,7 +27,7 @@ table.-striped {
 	}
 
 	thead tr {
-		background-color: @gray-000 !important;
+		background-color: @light !important;
 	}
 }
 
@@ -47,18 +47,18 @@ thead {
 
 	td, th {
 		padding: 5px 10px;
-		color: @gray;
+		color: @black;
 		.-size-75;
 		.-weight-medium;
 		.-caps;
 	}
 
 	tr {
-		background-color: @gray-000 !important;
+		background-color: @light !important;
 	}
 
 	th {
-		color: @gray;
+		color: @dark;
 		.-smaller;
 		.-space-1;
 		.-caps;
@@ -68,7 +68,7 @@ thead {
 
 .-label {
 	.-weight-medium;
-	color: @gray-900;
+	color: @black;
 }
 
 
@@ -123,4 +123,3 @@ only screen and (max-width: 760px),
 	}
 
 }
-
