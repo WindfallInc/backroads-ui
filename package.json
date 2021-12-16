@@ -1,0 +1,30 @@
+{
+  "name": "orca",
+  "version": "1.0.0",
+  "description": "Windfall CSS Framework",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npm run development",
+    "development": "npx mix",
+    "watch": "npx mix watch",
+    "watch-poll": "npx mix watch -- --watch-options-poll=1000",
+    "hot": "npx mix watch --hot",
+    "prod": "npm run production",
+    "production": "npx mix --production"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WindfallInc/Orca.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/WindfallInc/Orca/issues"
+  },
+  "homepage": "https://github.com/WindfallInc/Orca#readme",
+  "devDependencies": {
+    "laravel-mix": "^6.0.39",
+    "less": "^4.1.2",
+    "less-loader": "^10.2.0"
+  }
+}
