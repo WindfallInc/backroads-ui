@@ -1,0 +1,22 @@
+{
+  "name": "orca",
+  "version": "1.0.0",
+  "description": "Windfall CSS Framework",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WindfallInc/Orca.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/WindfallInc/Orca/issues"
+  },
+  "homepage": "https://github.com/WindfallInc/Orca#readme",
+  "dependencies": {
+    "webpack": "^5.65.0"
+  }
+}
