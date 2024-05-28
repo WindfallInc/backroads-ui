@@ -1,7 +1,18 @@
+@link: @primary;
+@hover: @accent;
+
+.tan {
+    color: @link;
+}
+
+p {
+    .-padding-bottom;
+}
+
 /* Typography */
  h1, h2, h3, h4, h5, h6 {
      .main-font;
-     font-weight: 300;
+     font-weight: 700;
      color: #444444;
      text-rendering: optimizeLegibility;
      padding-top: 0.273em;
@@ -34,61 +45,21 @@ body, p,li {
   font-size:1em;
   line-height: 24px;
   line-height: 1.5em;
+  color: dimgray;
 }
 
-h1 when (@minor-second = true){    font-size:22.13px;   font-size:1.383em;}
-h1 when (@major-second = true){    font-size:28.83px;   font-size:1.802em;}
-h1 when (@minor-third = true){     font-size:39.81px;   font-size:2.488em;}
-h1 when (@major-third = true){     font-size:48.83px;   font-size:3.052em;}
-h1 when (@perfect-fourth = true){  font-size:67.34px;   font-size:4.209em;}
-h1 when (@augmented-fourth = true){font-size:90.44px;   font-size:5.653em;}
-h1 when (@perect-fifth = true){    font-size:121.50px;  font-size:7.594em;}
-h1 when (@golden-ratio = true){    font-size:177.42px;  font-size:11.089em;}
+h1 {font-size:22.13px; font-size:1.383em;}
 
-h2 when (@minor-second = true){    font-size:20.74px;   font-size:1.296em;}
-h2 when (@major-second = true){    font-size:25.63px;   font-size:1.602em;}
-h2 when (@minor-third = true){     font-size:33.18px;   font-size:2.074em;}
-h2 when (@major-third = true){     font-size:39.06px;   font-size:2.441em;}
-h2 when (@perfect-fourth = true){  font-size:50.52px;   font-size:3.157em;}
-h2 when (@augmented-fourth = true){font-size:63.96px;   font-size:3.998em;}
-h2 when (@perect-fifth = true){    font-size:81px;      font-size:5.063em;}
-h2 when (@golden-ratio = true){    font-size:109.66px;  font-size:6.854em;}
+h2 {font-size:20.74px; font-size:1.296em;}
 
-h3 when (@minor-second = true){    font-size:19.44px;   font-size:1.215em;}
-h3 when (@major-second = true){    font-size:22.78px;   font-size:1.424em;}
-h3 when (@minor-third = true){     font-size:27.65px;   font-size:1.728em;}
-h3 when (@major-third = true){     font-size:31.25px;   font-size:1.953em;}
-h3 when (@perfect-fourth = true){  font-size:37.90px;   font-size:2.369em;}
-h3 when (@augmented-fourth = true){font-size:45.23px;   font-size:2.827em;}
-h3 when (@perect-fifth = true){    font-size:54px;      font-size:3.375em;}
-h3 when (@golden-ratio = true){    font-size:67.77px;   font-size:4.236em;}
+h3 {font-size:19.44px; font-size:1.215em;}
 
-h4 when (@minor-second = true){    font-size:18.22px;   font-size:1.138em;}
-h4 when (@major-second = true){    font-size:20.25px;   font-size:1.266em;}
-h4 when (@minor-third = true){     font-size:23.04px;   font-size:1.44em;}
-h4 when (@major-third = true){     font-size:25px;      font-size:1.563em;}
-h4 when (@perfect-fourth = true){  font-size:28.43px;   font-size:1.777em;}
-h4 when (@augmented-fourth = true){font-size:31.99px;   font-size:1.999em;}
-h4 when (@perect-fifth = true){    font-size:36px;      font-size:2.25em;}
-h4 when (@golden-ratio = true){    font-size:41.89px;   font-size:2.618em;}
+h4 {font-size:18.22px; font-size:1.138em;}
 
-h5 when (@minor-second = true){    font-size:17.07px;   font-size:1.067em;}
-h5 when (@major-second = true){    font-size:18px;      font-size:1.125em;}
-h5 when (@minor-third = true){     font-size:19.20px;   font-size:1.2em;}
-h5 when (@major-third = true){     font-size:20px;      font-size:1.25em;}
-h5 when (@perfect-fourth = true){  font-size:21.33px;   font-size:1.333em;}
-h5 when (@augmented-fourth = true){font-size:22.62px;   font-size:1.414em;}
-h5 when (@perect-fifth = true){    font-size:24px;      font-size:1.5em;}
-h5 when (@golden-ratio = true){    font-size:25.89px;   font-size:1.618em;}
+h5 {font-size:17.07px; font-size:1.067em;}
 
-h6 when (@minor-second = true){    font-size:15px;      font-size:0.937em;}
-h6 when (@major-second = true){    font-size:14.22px;   font-size:0.889em;}
-h6 when (@minor-third = true){     font-size:13.33px;   font-size:0.833em;}
-h6 when (@major-third = true){     font-size:12.80px;   font-size:0.8em;}
-h6 when (@perfect-fourth = true){  font-size:12px;      font-size:.75em;}
-h6 when (@augmented-fourth = true){font-size:11.32px;   font-size:.707em;}
-h6 when (@perect-fifth = true){    font-size:10.67px;   font-size:.667em;}
-h6 when (@golden-ratio = true){    font-size:9.89px;    font-size:.618em;}
+h6 {font-size:15px; font-size:0.937em;}
+
 
  @media only screen and (max-width: 767px) {
      h1 {
@@ -100,11 +71,7 @@ h6 when (@golden-ratio = true){    font-size:9.89px;    font-size:.618em;}
          font-size: 2.25rem;
     }
 }
- .subhead {
-     color: #777;
-     font-weight: normal;
-     margin-bottom: 20px;
-}
+
 /*===================================================== Links & Paragraph styles ======================================================*/
 
  a {

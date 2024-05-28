@@ -5,10 +5,15 @@ button, .button {
 	color: @primary;
 	.-transition;
 
-	&:hover {
+	&:hover,&.active {
 		background: @primary;
 		color: white;
 	}
+}
+
+.active .button, .active button {
+	background: @primary;
+	color: white;
 }
 
 .-inverse {

@@ -1,6 +1,5 @@
 @import "options";
 @import "base";
-@import "shades";
 @import "modifiers";
 
 /* Plugins */
@@ -12,15 +11,16 @@
 @import "plugins/cards";
 @import "plugins/animations";
 @import "plugins/gutenberg";
-@import "plugins/dynamic";
+@import "plugins/grid";
+@import "plugins/navigation";
 
 /* Custom Styles */
 @import "style";
 
 /* Mobile Styles */
-@media (max-width: 1024px) {
-	@import "mobile";
-}
+/* Breakpoints in file */
+@import "mobile";
+
 
 /* Uncomment to enable Dark Mode styles
 @media (prefers-color-scheme: dark) {

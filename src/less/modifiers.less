@@ -15,6 +15,10 @@
 	color: @white;
 }
 
+.-black {
+	color: @black;
+}
+
 .-primary {
 	color: @primary;
 }
@@ -65,6 +69,20 @@
 
 .-primary-bg-hover:hover {
 	background: @primary;
+}
+
+.-gradient-fade-up {
+    background: linear-gradient(180deg,#fff 0,#f0f0f0);
+}
+
+.-primary-grad-bg {
+    .-primary-bg;
+    background: linear-gradient(180deg, @accent 0%, @primary 100%);
+}
+
+.-light-grad-bg {
+    .-light-bg;
+    background: linear-gradient(180deg, @white 0%, @light 100%);
 }
 
 /* ------------------ NOTIFIERS -------------------- */
@@ -170,7 +188,7 @@ hr.clearfix {
 }
 
 .-wide {
-	max-width: 1800px;
+	max-width: 90vw;
 }
 
 .-centering {
@@ -205,31 +223,31 @@ hr.clearfix {
 }
 
 .-thin, .-weight-thin, .-weight-100 {
-	font-weight: 100;
+	font-variation-settings:'wght' 100;
 }
 
 .-weight-light, .-weight-300 {
-	font-weight: 300;
+	font-variation-settings:'wght' 200;
 }
 
 .-weight-regular, .-weight-400 {
-	font-weight: 400;
+	font-variation-settings:'wght' 400;
 }
 
 .-weight-medium, .-weight-500 {
-	font-weight: 500;
+	font-variation-settings:'wght' 500;
 }
 
 .-weight-600 {
-	font-weight: 600;
+	font-variation-settings:'wght' 600;
 }
 
 .-bold, .-weight-bold, .-weight-700 {
-	font-weight: 700;
+	font-variation-settings:'wght' 700;
 }
 
 .-weight-black, .-weight-900 {
-	font-weight: 900;
+	font-variation-settings:'wght' 900;
 }
 
 .-mini {
@@ -269,7 +287,6 @@ hr.clearfix {
 .-huge {
 	font-size: 80px;
 }
-
 .-size-25 {
 	font-size: .25em;
 }
@@ -326,6 +343,23 @@ hr.clearfix {
 	font-size: 3em;
 }
 
+.-size-25,
+.-size-50,
+.-size-75,
+.-size-80,
+.-size-90,
+.-size-100,
+.-size-125,
+.-size-150,
+.-size-175,
+.-size-200,
+.-size-225,
+.-size-250,
+.-size-275,
+.-size-300 {
+	line-height: 110%;
+}
+
 .-space-1 {
 	letter-spacing: 1px;
 }
@@ -350,6 +384,51 @@ span.-center {
 
 .-align-right {
 	text-align: right;
+}
+
+/* ------------------ POSITION -------------------- */
+
+
+.-absolute-all {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.-absolute-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+}
+
+.-absolute-bottom {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.-absolute-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.-absolute-left {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* ------------------ ELEMENT STYLES -------------------- */
@@ -476,6 +555,36 @@ hr.clearfix {
 .-padding-vertical {
 	padding-top: 20px;
 	padding-bottom: 20px;
+}
+
+.-padding-50 {
+	padding: 50px;
+}
+
+.-padding-top-50 {
+	padding-top: 50px;
+}
+
+.-padding-right-50 {
+	padding-right: 50px;
+}
+
+.-padding-bottom-50 {
+	padding-bottom: 50px;
+}
+
+.-padding-left-50 {
+	padding-left: 50px;
+}
+
+.-padding-horizontal-50 {
+	padding-right: 50px;
+	padding-left: 50px;
+}
+
+.-padding-vertical-50 {
+	padding-top: 50px;
+	padding-bottom: 50px;
 }
 
 .-padding-10 {
@@ -732,7 +841,7 @@ hr.clearfix {
 	}
 }
 
--space-x-10 {
+.-space-x-10 {
 	* {
 		margin-right: 5px;
 		margin-left: 5px;
@@ -747,7 +856,7 @@ hr.clearfix {
 	}
 }
 
--space-x-5 {
+.-space-x-5 {
 	* {
 		margin-right: 2.5px;
 		margin-left: 2.5px;
@@ -923,6 +1032,21 @@ hr.clearfix {
 	transform: rotate(360deg);
 }
 
+/* ------------------ WIDTH -------------------- */
+
+.row.-wide {
+    max-width: 90vw;
+}
+
+
+.-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+}
 /* ------------------ ACCESSIBILITY -------------------- */
 .-sr-only {
 	position: absolute;
@@ -947,4 +1071,9 @@ hr.clearfix {
 
 .-no-desktop, .-hidden-desktop, .-only-mobile, .-no-desktop-flex, .-hidden-desktop-flex, .-only-mobile-flex {
 	display: none;
+}
+
+.-disc {
+	list-style: disc outside;
+	margin-left: 25px;
 }

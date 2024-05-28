@@ -6,22 +6,23 @@
 // Ionicons
 @import url('//code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css');
 .icon, .-icon {
-	font-family: 'Ionicons';
+  font-family: 'Ionicons';
 }
 
 // Pull in Colors Here
 @import "colors";
+@import "shades";
 
 // Required Color Variables Here
+@primary: @purple;
+@accent: @purple-800;
 
 @light: @gray-100;
 @dark: @gray-700;
 @black: black;
 @white: white;
-@primary: @purple;
-@accent: @purple-000;
-@link: @purple;
-@hover: @purple-800;
+@link: @primary;
+@hover: @accent;
 @warning: @yellow;
 @danger: @red;
 @success: @green;
@@ -32,15 +33,15 @@
 
 // Fonts
 .main-font, .-main-font {
-	font-family: 'Nunito', sans-serif;
+  font-family: 'Nunito', sans-serif;
 }
 
 .serif, .-serif {
-	font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', serif;
 }
 
 body {
-	.-main-font;
+  .-main-font;
 }
 
 // set to true to choose font ratio
