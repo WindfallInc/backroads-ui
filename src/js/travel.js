@@ -11,7 +11,7 @@ function readSaved() {
 }
 
 function registerSavedPlaces(Alpine) {
-  Alpine.store('brSavedPlaces', {
+  Alpine.store('savedPlaces', {
     ids: [],
     init() {
       this.ids = readSaved();
@@ -35,7 +35,7 @@ function registerSavedPlaces(Alpine) {
 export function registerTravel(Alpine) {
   registerSavedPlaces(Alpine);
 
-  Alpine.data('brGallery', () => ({
+  Alpine.data('gallery', () => ({
     photos: [],
     current: 0,
     opener: null,
@@ -62,14 +62,14 @@ export function registerTravel(Alpine) {
     }
   }));
 
-  Alpine.data('brMarkerList', () => ({
+  Alpine.data('markerList', () => ({
     selected: '',
     expanded: true,
     init() { this.selected = this.$root.dataset.initial || ''; },
     choose(place) { this.selected = place; }
   }));
 
-  Alpine.data('brDirectoryFeedback', () => ({
+  Alpine.data('directoryFeedback', () => ({
     state: 'results',
     messages: {
       results: '12 places near Fort Benton.',

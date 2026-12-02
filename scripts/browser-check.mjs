@@ -124,7 +124,7 @@ async function checkPilotViews(page, goto) {
       const summary = page.locator(`summary[aria-label="${label}"]`);
       await summary.click();
       await page.locator(`details[open] > summary[aria-label="${label}"]`).waitFor();
-      await page.waitForFunction(() => document.querySelectorAll('details[data-br-panel][open]').length === 1);
+      await page.waitForFunction(() => document.querySelectorAll('details.nav-item[open]').length === 1);
     }
     await goto(page, 'previews/pilot-directory-results.html');
     await page.getByRole('button', { name: 'Map', exact: true }).click();
@@ -135,7 +135,7 @@ async function checkPilotViews(page, goto) {
     await goto(page, 'previews/pilot-events-search.html');
     const toggle = page.locator('[x-ref="filtersToggle"]');
     const expanded = width >= 720;
-    await page.locator('.catalog[data-br-enhanced]').waitFor();
+    await page.locator('.catalog[data-enhanced]').waitFor();
     assert.equal(await toggle.getAttribute('aria-expanded'), String(expanded));
     if (!expanded) {
       await toggle.click();
@@ -239,8 +239,20 @@ try {
   await page.getByRole('tab', { name: 'Map', selected: true }).waitFor();
 
   await goto(page, 'previews/controls-stepper.html');
+  await page.evaluate(() => document.addEventListener('step-change', event => {
+    document.body.dataset.stepValue = event.detail.value;
+  }, { once: true }));
   await page.getByRole('button', { name: /increase/i }).click();
   await page.waitForFunction(() => document.querySelector('output')?.textContent === '2');
+  assert.equal(await page.locator('body').getAttribute('data-step-value'), '2');
+
+  await goto(page, 'previews/travel-saved-place.html');
+  await page.getByRole('button', { name: /Save .*to trip/i, pressed: false }).click();
+  await page.getByRole('button', { name: /Save .*to trip/i, pressed: true }).waitFor();
+  await page.reload();
+  await page.getByRole('button', { name: /Save .*to trip/i, pressed: true }).waitFor();
+  await page.getByRole('button', { name: 'Remove Symes Hot Springs' }).click();
+  await page.getByRole('button', { name: /Save .*to trip/i, pressed: false }).waitFor();
 
   await goto(page, 'previews/controls-search-suggestions.html');
   const combo = page.getByRole('combobox');
@@ -256,10 +268,10 @@ try {
   const field = catalog.locator('[x-model="keyword"]');
   await field.fill('zzzzzz');
   await catalog.locator('form').first().evaluate(el => el.requestSubmit());
-  await page.waitForFunction(() => !document.querySelector('[data-unit="event"] [data-br-result]:not([hidden])'));
+  await page.waitForFunction(() => !document.querySelector('[data-unit="event"] .catalog-results > .module-grid > li:not([hidden])'));
   const clear = catalog.getByRole('button', { name: /clear|reset/i }).first();
   await clear.click();
-  assert.ok(await catalog.locator('[data-br-result]:not([hidden])').count() > 0);
+  assert.ok(await catalog.locator('.catalog-results > .module-grid > li:not([hidden])').count() > 0);
 
   await checkButtonVariants(page, goto);
   await checkToasts(page, goto);
@@ -297,9 +309,9 @@ try {
     }
     await p.close();
   }));
-  await page.close();
-  console.log('Tested modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
   if (issues.length) throw new Error([...new Set(issues)].join('\n'));
+  console.log('Tested modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
+  await context.close();
 } finally {
   server.close();
   server.closeAllConnections();

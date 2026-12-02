@@ -1,4 +1,13 @@
+import { readFile, readdir } from 'node:fs/promises';
 import { Parser } from 'htmlparser2';
+
+const behaviorDir = new URL('../../src/js/', import.meta.url);
+const sources = await Promise.all((await readdir(behaviorDir)).filter(file => file.endsWith('.js'))
+    .map(file => readFile(new URL(file, behaviorDir), 'utf8')));
+const registrations = [...sources.join('\n').matchAll(/\bAlpine\.(data|store)\(\s*['"]([\w]+)['"]/g)];
+const registered = kind => new Set(registrations.filter(([,type]) => type === kind).map(([, ,name]) => name));
+const providersByName = registered('data');
+const storesByName = registered('store');
 
 export function describeMarkup(html) {
     const classes = new Map();
@@ -10,8 +19,12 @@ export function describeMarkup(html) {
             elements.add(tag);
         }
         if (Object.keys(attributes).some(name => name.startsWith('x-') || name.startsWith('@'))) usesAlpine = true;
-        for (const hit of Object.values(attributes).flatMap(value => [...value.matchAll(/(?:^|\$store\.)(br[A-Z]\w*)(?:\b|\()/g)])) {
-            providers.add(hit[1]);
+        const provider = /^\s*(\w+)/.exec(attributes['x-data'] || '')?.[1];
+        if (providersByName.has(provider)) providers.add(provider);
+        for (const value of Object.values(attributes)) {
+            for (const [,store] of value.matchAll(/\$store\.(\w+)/g)) {
+                if (storesByName.has(store)) providers.add('$store.' + store);
+            }
         }
         const tokens = (attributes.class || '').trim().split(/\s+/);
         const base = tokens.find(token => /^[a-z][\w-]*$/.test(token) && token !== 'active');

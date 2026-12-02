@@ -70,7 +70,7 @@ const asAttribute = (value) => JSON.stringify(value).replace(/&/g, '&amp;').repl
 
 function toastExample(tone) {
   const trigger = tone === 'removed' ? 'Remove this stop' : 'Save this stop';
-  return `<div class="stack" role="group" aria-label="${tone} toast" x-data="brTripToast('${tone}')">
+  return `<div class="stack" role="group" aria-label="${tone} toast" x-data="tripToast('${tone}')">
   <button class="button -secondary" type="button" x-ref="trigger" :aria-pressed="saved" @click="show('${tone}')">${trigger}</button>
   <div class="-sr-only" role="status" x-text="announcement"></div>
   <div class="toast -${tone}" :class="{ '-saved': tone === 'saved', '-removed': tone === 'removed', '-error': tone === 'error' }" x-show="tone" x-cloak>
@@ -247,19 +247,19 @@ export const controls = [
   <li aria-current="page">Fishing</li>
 </ol></nav>`, '.listing-path { .crumbs(); }', 'On small screens only the parent link is displayed. The current page uses aria-current="page" in the full trail.'),
   guide('Section tabs', action, 'Switch between sections of an itinerary while keeping the rest of the page in place.',
-    `<div class="tabs" x-data="brTabs()" x-id="['tab','panel']">
+    `<div class="tabs" x-data="tabs()" x-id="['tab','panel']">
   <div role="tablist" aria-label="Itinerary sections" x-ref="list" @keydown="move($event)">
     ${tabs.map((tab,i)=>`<button type="button" class="tab" role="tab" :id="$id('tab', ${i+1})" :aria-controls="$id('panel', ${i+1})" :aria-selected="active === ${i}" :tabindex="active === ${i} ? 0 : -1" @click="active = ${i}">${tab}</button>`).join('\n    ')}
   </div>
   ${['Follow the Missouri River through central Montana.', 'Start at the Fort Benton riverfront.', 'The first stop is on Front Street in Fort Benton.'].map((t,i)=>`<div role="tabpanel" tabindex="0" :id="$id('panel', ${i+1})" :aria-labelledby="$id('tab', ${i+1})" x-show="active === ${i}"${i ? ' x-cloak' : ''}>${t}</div>`).join('\n  ')}
 </div>`, '.itinerary-tab { .tab(); }', 'The active tab is the only one in the Tab sequence. Left and Right cycle through tabs. Home and End jump to the first and last tabs. Use normal links for navigation to another page.'),
   guide('Tooltip', overlays, 'Offer short supplemental help on hover, focus or tap.',
-    `<div class="control-row -padding-top-50 -padding-bottom-50">${[false, true].map(below => `<span class="tip${below ? ' -below' : ''}" x-data="brTooltip()" x-id="['hint']" @mouseenter="enter()" @mouseleave="hovered = false" @click.outside="dismissed = true" @keydown.escape.window="if (shown) dismissed = true">
+    `<div class="control-row -padding-top-50 -padding-bottom-50">${[false, true].map(below => `<span class="tip${below ? ' -below' : ''}" x-data="tooltip()" x-id="['hint']" @mouseenter="enter()" @mouseleave="hovered = false" @click.outside="dismissed = true" @keydown.escape.window="if (shown) dismissed = true">
   <button type="button" class="icon-button" aria-label="${below ? 'About removing stops' : 'About saved stops'}" :aria-describedby="$id('hint')" @focus="focus()" @blur="focused = false" @click="focus()">${icon('help')}</button>
   <span role="tooltip" class="tip-body" :id="$id('hint')" x-cloak x-show="shown">${below ? 'Remove this stop from your trip.' : 'Save this stop to your trip.'}</span>
 </span>`).join('\n')}</div>`, '.help-trigger { .icon-button(); }', 'The pointer can move onto the tooltip. Escape dismisses it while focus stays on the trigger. Essential instructions belong in visible page content.'),
   guide('Modal', overlays, 'Name and save a trip inside a focused dialog.',
-    `<div class="stack" x-data="brDialog()" x-id="['dialog-title']">
+    `<div class="stack" x-data="dialog()" x-id="['dialog-title']">
   <button class="button -primary -white" type="button" @click="open($el)">Save your trip</button>
   <dialog class="dialog" x-ref="dialog" :aria-labelledby="$id('dialog-title')" @close="restore()">
     <form class="stack" method="dialog" @submit="$refs.saved.textContent = 'Saved ' + $refs.trip.value + '.'">
@@ -270,7 +270,7 @@ export const controls = [
     </form>
   </dialog><p class="hint" x-ref="saved" role="status"></p>
 </div>
-<div class="stack" x-data="brDialog()" x-id="['remove-title']">
+<div class="stack" x-data="dialog()" x-id="['remove-title']">
   <button class="button -secondary" type="button" @click="open($el)">Remove a stop</button>
   <dialog class="dialog" x-ref="dialog" :aria-labelledby="$id('remove-title')" @close="restore()">
     <form class="stack" method="dialog" @submit="$refs.result.textContent = 'Stop removed from your trip.'">
@@ -281,7 +281,7 @@ export const controls = [
   </dialog><p class="hint" x-ref="result" role="status"></p>
 </div>`, '.trip-dialog { .dialog(); }', 'showModal() contains keyboard focus and makes the surrounding page inert. Escape or Cancel restores the trigger. Connect the form to Pilot to persist this example’s trip name.'),
   guide('Mobile filter sheet', overlays, 'Stage changes locally and apply them together.',
-    `<div class="stack" x-data="brDialog()" x-id="['sheet-title']">
+    `<div class="stack" x-data="dialog()" x-id="['sheet-title']">
   <div class="stack" x-data="{ selected: [], draft: [] }">
     <button type="button" class="button -primary -white" @click="draft = [...selected]; open($el)">Filter places</button>
     <dialog class="dialog -sheet" x-ref="dialog" :aria-labelledby="$id('sheet-title')" @close="restore()">
@@ -298,7 +298,7 @@ export const controls = [
     seasons([['sun','In the sun'],['snow','In the snow']],'Travel mode','sun',true), '.climate-selector { .segments(); }',
     'Use native radio selection and preserve the visitor’s section when changing seasonal destinations in Pilot. Confirm the new mode with a visible label.'),
   guide('Stepper', forms, 'Increase or decrease an integer within a published range.',
-    `<fieldset class="group" x-data="brStepper(1, 1, 14)"><legend>Days on the road</legend>
+    `<fieldset class="group" x-data="stepper(1, 1, 14)"><legend>Days on the road</legend>
   <div class="stepper"><button type="button" class="icon-button -decrease" aria-label="Decrease days on the road" :disabled="value <= min" @click="change(-1)"><img class="control-icon" src="assets/controls/subtract-active.svg" alt=""></button>
   <output aria-live="polite" aria-atomic="true" x-text="value">1</output><input type="hidden" name="days" :value="value">
   <button type="button" class="icon-button -increase" aria-label="Increase days on the road" :disabled="value >= max" @click="change(1)"><img class="control-icon" src="assets/controls/add.svg" alt=""></button></div>
@@ -306,10 +306,10 @@ export const controls = [
 <fieldset class="group" disabled><legend>Days on this fixed itinerary</legend>
   <div class="stepper"><button class="icon-button" type="button" aria-label="Subtract one fixed day">${icon('subtract')}</button>
   <output>3</output><button class="icon-button" type="button" aria-label="Add one fixed day">${icon('add-disabled')}</button></div>
-</fieldset>`, '.day-step { .icon-button(); }', 'Buttons disable at the configured bounds. Read br-step-change.detail.value to update other components. A labeled native number field also works when visitors need to enter large counts.'),
+</fieldset>`, '.day-step { .icon-button(); }', 'Buttons disable at the configured bounds. Read step-change.detail.value to update other components. A labeled native number field also works when visitors need to enter large counts.'),
   guide('Search suggestions', forms, 'Offer matching places and stories as visitors type.',
     `<form class="stack suggestions" role="search" aria-label="Suggested destinations" method="get" action="${searchUrl}"
-    x-data="brSuggestions(${asAttribute(suggested)})" x-id="['matches','option','query']" @submit="close()"
+    x-data="suggestions(${asAttribute(suggested)})" x-id="['matches','option','query']" @submit="close()"
     @focusout="if (!$el.contains($event.relatedTarget)) close()" @click.outside="close()">
   <div class="field"><label class="-sr-only" :for="$id('query')">Search destinations</label>
     <span class="search-box">${icon('suggest')}

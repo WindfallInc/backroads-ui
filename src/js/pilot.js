@@ -33,7 +33,7 @@ function navigation() {
     mobileOpen: false,
     observer: null,
     init() {
-      this.$el.setAttribute('data-br-enhanced', '');
+      this.$el.setAttribute('data-enhanced', '');
       const menu = this.$el.querySelector('.nav-links');
       const search = menu.querySelector('.nav-utility.-search');
       const more = menu.querySelector('.nav-utility.-more');
@@ -54,13 +54,13 @@ function navigation() {
     },
     opened(event) {
       const details = event.target;
-      if (!details.matches('details[data-br-panel]') || !details.open) return;
-      for (const sibling of this.$el.querySelectorAll('details[data-br-panel][open]')) {
+      if (!details.matches('details.nav-item') || !details.open) return;
+      for (const sibling of this.$el.querySelectorAll('details.nav-item[open]')) {
         if (sibling !== details) sibling.open = false;
       }
     },
     close(restore = true) {
-      const panel = this.$el.querySelector('details[data-br-panel][open]');
+      const panel = this.$el.querySelector('details.nav-item[open]');
       if (panel) {
         panel.open = false;
         if (restore) panel.querySelector('summary').focus();
@@ -87,8 +87,8 @@ function catalog() {
       this.unit = this.$el.dataset.unit || 'result';
       this.today = this.$el.dataset.today || currentMontanaDay();
       this.pageSize = Math.max(1, Number(this.$el.dataset.pageSize) || 6);
-      this.entries = [...this.$el.querySelectorAll('[data-br-result]')];
-      this.$el.setAttribute('data-br-enhanced', '');
+      this.entries = [...this.$el.querySelectorAll('.catalog-results > .module-grid > li')];
+      this.$el.setAttribute('data-enhanced', '');
       this.panel = this.$el.getBoundingClientRect().width >= 720;
       this.apply(false);
     },
@@ -192,7 +192,7 @@ function newsletter() {
 }
 
 export function registerPilot(Alpine) {
-  Alpine.data('brNavigation', navigation);
-  Alpine.data('brCatalog', catalog);
-  Alpine.data('brNewsletter', newsletter);
+  Alpine.data('navigation', navigation);
+  Alpine.data('catalog', catalog);
+  Alpine.data('newsletter', newsletter);
 }

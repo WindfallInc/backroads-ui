@@ -163,7 +163,7 @@ export function gallery({photos: entries, title = 'Photo gallery'}) {
   const thumbs = items.map((item,index) => `<a data-photo href="${escape(safeUrl(item.src))}" data-alt="${escape(item.alt)}" data-caption="${escape(item.caption)}" aria-label="Show photo ${index+1}${item.caption ? ', ' + escape(item.caption) : ''}" :aria-current="current === ${index} ? 'true' : null" @click.prevent="select(${index})">${image(item.src,'','gallery-thumbnail')}</a>`).join('\n    ');
   const nav = items.length > 1 ? `<button class="button -secondary" type="button" @click="select(current - 1)">Previous photo</button>
       <button class="button -secondary" type="button" @click="select(current + 1)">Next photo</button>` : '';
-  return `<section class="gallery" aria-label="${escape(title)}" x-data="brGallery">
+  return `<section class="gallery" aria-label="${escape(title)}" x-data="gallery">
   <figure>
     <img class="inset-media" src="${escape(first.src)}" alt="${escape(first.alt)}" :src="active.src || ${escape(JSON.stringify(first.src))}" :alt="active.alt">
     <figcaption><span x-text="active.caption">${escape(first.caption)}</span> <span role="status" x-text="position">Photo 1 of ${items.length}</span></figcaption>
@@ -312,25 +312,25 @@ guide('3:1211','Itinerary stop',itinerary,'Show a numbered stop with a text alte
   '<div class="panel -stop -compact -instate-light-bg"><span class="stop-number">3</span>Augusta</div>'),selector('stop-number','.-inline-flex();\n  .-rounded-full();'),'Keep stops in route order. A compact or text-only entry can omit the map link.');
 guide('3:1297','Itinerary day',itinerary,'Group the stops for one day under a keyboard-operable disclosure.',examples(itineraryDay({day:1,title:'Helena to Augusta',description:'Start in Helena and follow the Missouri north to Tower Rock before turning west.',stops:[{title:'Helena',href:VISIT+'/cities-towns/helena'},{title:'Tower Rock State Park',href:links.tower}]}),
   itineraryDay({day:2,title:'Choteau to Fort Benton',stops:[{title:'Fort Benton',href:links.town}],open:false})),selector('day-content','.travel-stack(1rem);'),'Enter and Space expand the native summary. Set the open attribute on the initial day. The ordered list remains usable without a map.');
-guide('3:1309','Map marker',itinerary,'Expose map selections as named buttons with the same destinations in a text list.',`<section class="panel" x-data="brMarkerList" x-id="['br-cluster']" data-initial="Fort Benton" aria-label="Select a place">
+guide('3:1309','Map marker',itinerary,'Expose map selections as named buttons with the same destinations in a text list.',`<section class="panel" x-data="markerList" x-id="['map-cluster']" data-initial="Fort Benton" aria-label="Select a place">
   <div class="map-controls">
     <button type="button" class="button -marker" aria-label="1. Fort Benton" :aria-pressed="selected === 'Fort Benton'" @click="choose('Fort Benton')">1</button>
     <button type="button" class="button -marker" aria-label="2. Sluice Boxes" :aria-pressed="selected === 'Sluice Boxes'" @click="choose('Sluice Boxes')">2</button>
-    <button type="button" class="button -marker -cluster" aria-label="2 places in this cluster" :aria-controls="$id('br-cluster')" :aria-expanded="expanded" @click="expanded = !expanded">2</button>
+    <button type="button" class="button -marker -cluster" aria-label="2 places in this cluster" :aria-controls="$id('map-cluster')" :aria-expanded="expanded" @click="expanded = !expanded">2</button>
   </div>
   <p role="status" x-text="'Selected place: ' + selected">Selected place: Fort Benton</p>
-  <ul :id="$id('br-cluster')" x-show="expanded"><li>${link('1. Fort Benton',links.town)}</li><li>${link('2. Sluice Boxes State Park',links.park)}</li></ul>
+  <ul :id="$id('map-cluster')" x-show="expanded"><li>${link('1. Fort Benton',links.town)}</li><li>${link('2. Sluice Boxes State Park',links.park)}</li></ul>
 </section>`,selector('marker-controls','.-inline-flex();\n  flex-wrap: wrap;\n  gap: .5rem;'),'Give each marker a place name. For a cluster, use a button named with the number of places and reveal its list. Do not require dragging the map to reach a place.');
 guide('3:1330','Saved place',itinerary,'Save a business in the current browser and keep multiple instances in sync.',`<div x-data x-cloak>
-  <button type="button" class="button -saved" :aria-pressed="$store.brSavedPlaces.has('symes-481')" @click="$store.brSavedPlaces.toggle('symes-481')">Save <span class="-sr-only">Symes Hot Springs Hotel</span>to trip</button>
-  <article class="card -saved-entry" x-show="$store.brSavedPlaces.has('symes-481')">
+  <button type="button" class="button -saved" :aria-pressed="$store.savedPlaces.has('symes-481')" @click="$store.savedPlaces.toggle('symes-481')">Save <span class="-sr-only">Symes Hot Springs Hotel</span>to trip</button>
+  <article class="card -saved-entry" x-show="$store.savedPlaces.has('symes-481')">
     ${image(photos.symes,'','card-image')}
     <div><strong>Symes Hot Springs</strong><p>Hot Springs</p></div>
-    <button type="button" class="button -saved" aria-label="Remove Symes Hot Springs" @click="$store.brSavedPlaces.toggle('symes-481'); $root.querySelector('button').focus()">×</button>
+    <button type="button" class="button -saved" aria-label="Remove Symes Hot Springs" @click="$store.savedPlaces.toggle('symes-481'); $root.querySelector('button').focus()">×</button>
   </article>
-  <span role="status" x-text="$store.brSavedPlaces.has('symes-481') ? 'Saved to this trip.' : ''"></span>
+  <span role="status" x-text="$store.savedPlaces.has('symes-481') ? 'Saved to this trip.' : ''"></span>
 </div>`,selector('saved-action','.travel-action();'),'Use an immutable listing ID. The toggle keeps the same accessible name in both states. Offer a Remove button with the listing name in a saved-place list. Storage is local to the visitor’s browser.');
-guide('3:1360','Directory feedback',place,'Announce results, loading, an empty selection or a service error.',`<section class="stack" x-data="brDirectoryFeedback">
+guide('3:1360','Directory feedback',place,'Announce results, loading, an empty selection or a service error.',`<section class="stack" x-data="directoryFeedback">
   <label>Preview directory state
     <select x-model="state"><option value="results">Results</option><option value="empty">No results</option><option value="loading">Loading</option><option value="error">Error</option></select>
   </label>

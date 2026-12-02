@@ -5,5 +5,5 @@ body.doc-preview-body {background:#fff;}
 @media (max-width:420px) {#doc-specimen {padding:.75rem;}}
 .doc-specimen-width {inline-size:100%;margin-inline:auto;}
 
-.doc-utility-preview { font: 400 1rem/1.5 var(--br-font-sans); color: #111827; }
+.doc-utility-preview { font: 400 1rem/1.5 var(--font-sans); color: #111827; }
 .doc-utility-preview img { max-inline-size: 100%; }

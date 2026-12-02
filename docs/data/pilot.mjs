@@ -183,7 +183,7 @@ export function renderMegaMenu(key = 'things') {
 }
 
 export function renderHeader({ openMenu = '' } = {}) {
-  const panel = (label, summary, content, klass = '') => `<details data-br-panel class="nav-item ${klass}"${label === openMenu ? ' open' : ''}><summary aria-label="${escape(label)}">${summary}</summary>${content}</details>`;
+  const panel = (label, summary, content, klass = '') => `<details class="nav-item ${klass}"${label === openMenu ? ' open' : ''}><summary aria-label="${escape(label)}">${summary}</summary>${content}</details>`;
   const panels = navigationGroups.map(group => {
     const items = group.key === 'things' ? [...group.featured, ['Events', mt+'/events']]
       : group.key === 'stories' ? group.featured : group.aside;
@@ -192,7 +192,7 @@ export function renderHeader({ openMenu = '' } = {}) {
     return panel(group.title, escape(group.title), renderMegaMenu(group.key)+mobile);
   }).join('\n');
   const search = `<form class="nav-search" role="search" action="${mt}/search" method="get"><label>Search Visit Montana <input type="search" name="keyword" required></label><button class="button -pilot" type="submit">Search</button></form>`;
-  return `<header class="site-header" x-data="brNavigation"${openMenu ? ' x-init="mobileOpen = true"' : ''} @toggle.capture="opened($event)" @keydown.escape.stop="close()" @click.outside="dismiss()" @focusout="if (!$el.contains($event.relatedTarget)) dismiss()" x-id="['primary-nav']">
+  return `<header class="site-header" x-data="navigation"${openMenu ? ' x-init="mobileOpen = true"' : ''} @toggle.capture="opened($event)" @keydown.escape.stop="close()" @click.outside="dismiss()" @focusout="if (!$el.contains($event.relatedTarget)) dismiss()" x-id="['primary-nav']">
   <div class="nav" :data-menu-open="mobileOpen ? 'true' : 'false'">
     <a class="nav-home" href="${mt}/" aria-label="Visit Montana home">${picture(mt+'/images/logo.svg', '', true)}</a>
     <button type="button" class="nav-toggle" x-ref="menu" :aria-controls="$id('primary-nav')" :aria-expanded="mobileOpen" @click="toggleMobile()">${icon('menu')}<span>Menu</span></button>
@@ -274,7 +274,7 @@ export function renderNewsletter(options = {}) {
   const {eyebrow='The Montana newsletter',title='News from the road',description='Get Montana stories, local events and trip ideas in your inbox.',button='Sign up'} = options;
   const action = url(options.action || '');
   const csrf = options.csrf ? `<input type="hidden" name="_token" value="${escape(options.csrf)}">` : '';
-  return `<section class="newsletter" x-data="brNewsletter" x-id="['name-error','email-error']"><div><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}<p>${escape(description)}</p></div>
+  return `<section class="newsletter" x-data="newsletter" x-id="['name-error','email-error']"><div><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}<p>${escape(description)}</p></div>
   <form ${action ? `action="${action}" method="post"` : 'data-demo method="dialog"'} @submit.prevent="submit($event)">
     ${csrf}<div class="pilot-fields"><label>Name <input name="name" autocomplete="name" placeholder="Your name" required :aria-invalid="!!errors.name" :aria-describedby="errors.name ? $id('name-error') : null" @input="if (errors.name) validate($event.target)"><span class="catalog-error" :id="$id('name-error')" x-text="errors.name"></span></label><label>Email address <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required :aria-invalid="!!errors.email" :aria-describedby="errors.email ? $id('email-error') : null" @input="if (errors.email) validate($event.target)"><span class="catalog-error" :id="$id('email-error')" x-text="errors.email"></span></label></div>
     <button class="button -primary -white -with-icon" type="submit" :disabled="busy">${escape(button)} ${icon('arrow')}</button>
@@ -349,7 +349,7 @@ function record(item, isEvent) {
   const categoryKey = Object.hasOwn(eventCategories, item.category) ? item.category
     : Object.keys(eventCategories).find(key => eventCategories[key] === item.category) || 'default';
   const card = isEvent ? renderEventCard({...item, category:categoryKey, categoryLabel:item.categoryLabel || eventCategories[categoryKey]}) : directoryCard({...item, address:item.address || item.city,categories:item.categories || [item.category].filter(Boolean)});
-  return `<li data-br-result ${attrs}>${isEvent ? card : `<div x-show="view === 'grid'">${card}</div>${panel}`}</li>`;
+  return `<li ${attrs}>${isEvent ? card : `<div x-show="view === 'grid'">${card}</div>${panel}`}</li>`;
 }
 
 function townFilters() {
@@ -366,7 +366,7 @@ function catalogView({items, pageSize, showFilters, today, isEvent, mapBounds, t
   const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(safeBounds.join(','))+'&layer=mapnik';
   const mapView = isEvent || town ? '' : `<div class="catalog-view needs-alpine" role="group" aria-label="Directory view"><button class="button -pilot" type="button" :aria-pressed="view === 'grid'" @click="view = 'grid'">Grid</button><button class="button -pilot" type="button" :aria-pressed="view === 'map'" @click="view = 'map'">Map</button></div>`;
   const embed = isEvent || town ? '' : `<template x-if="view === 'map' && matches.length"><div class="catalog-map"><iframe title="Directory area map" loading="lazy" src="${url(mapSrc)}"></iframe><p>Open an individual result on the map using the list below.</p></div></template>`;
-  return `<section class="catalog ${isEvent ? '-events' : ''}" aria-label="${label}" x-data="brCatalog" data-unit="${unit}" data-page-size="${Math.max(1, Number(pageSize) || 6)}"${today ? ` data-today="${escape(today)}"` : ''}>
+  return `<section class="catalog ${isEvent ? '-events' : ''}" aria-label="${label}" x-data="catalog" data-unit="${unit}" data-page-size="${Math.max(1, Number(pageSize) || 6)}"${today ? ` data-today="${escape(today)}"` : ''}>
   ${showFilters ? (town ? townFilters() : catalogFilters(items,isEvent)) : ''}
   <div class="catalog-results"${previewFilters ? ' x-cloak x-show="announcement"' : ''}>
     <div class="catalog-heading"><h3 x-text="countText()">${items.length} ${unit}${items.length===1?'':'s'}</h3>${mapView}</div>
@@ -412,7 +412,7 @@ export const pilot = [
   moduleEntry('campaign-hero','Campaign hero','3:1600','.feature.-campaign','An editorial headline and call to action beside a full-bleed photograph.','Choose an h1 for the main page title or h2 for a campaign module. Supply meaningful alt text when the image communicates extra information.',renderCampaignHero()),
   moduleEntry('editorial-highlight','Editorial highlight','3:1623','.feature.-highlight','A photo and a story from a Montana community, with one direct action.','Use the headline for the story and the action label for the destination. Preserve the reading order when the panel stacks.',renderEditorialHighlight()),
   moduleEntry('story-collection','Story collection','3:1734','.story-collection','A short collection of linked stories drawn from the Pilot editorial feed.','Every tile has one link with a descriptive title. Use empty image alt text when the neighboring text supplies the full link purpose.',renderStoryCollection()),
-  moduleEntry('directory-filters','Directory filters','3:1788','.catalog-filters','Search the Hot Springs directory by keyword, type and region.','The filter and results modules share a brCatalog root. Search applies the selected criteria and announces the count. Clear restores the original records.',renderDirectory({previewFilters:true})),
+  moduleEntry('directory-filters','Directory filters','3:1788','.catalog-filters','Search the Hot Springs directory by keyword, type and region.','The filter and results modules share a catalog root. Search applies the selected criteria and announces the count. Clear restores the original records.',renderDirectory({previewFilters:true})),
   moduleEntry('directory-results','Directory results','3:1991','.catalog-results','A result count, directory cards, a map with linked text alternatives and a load-more control.','Provide the area bounds and each verified coordinate or address from Pilot. Results remain readable without JavaScript. New rows receive focus after Load more.',renderDirectory({showFilters:false})),
   moduleEntry('events-search','Events search','3:2042','.catalog.-events','Featured events, three date presets and an inline filter panel above the current calendar card pattern.','Filter by keyword, city, category or inclusive date range. The example calendar is anchored to Dec. 2, 2026. New Pilot records default to the current Montana date.',renderEvents({previewFilters:true})),
   moduleEntry('newsletter-signup','Newsletter signup','3:2089','.newsletter','A labeled signup form with native validation and an announced response.','The docs validate locally. For a real signup supply your same-origin action and CSRF token. The endpoint must return success only after processing the request.',renderNewsletter()),

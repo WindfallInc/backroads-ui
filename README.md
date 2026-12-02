@@ -65,6 +65,8 @@ Use the same modifiers when composing a named block in LESS.
 
 The primary entry point keeps Orca’s options, base, modifiers, plugins, custom styles and responsive layers. Each component has a LESS file in `src/less/plugins/`, imported by `app.less`. Start with its base class and add modifiers, for example `button -primary -white -with-icon`, `card -travel -row`, or `toast -error`. The Toast component replaces Orca’s Alerts. Stateful behavior lives in `src/js/`. Reusable HTML examples live in `docs/data/`. See the [Orca style guide](docs/orca-style-guide.md) for naming conventions.
 
+When updating a consuming template, copy the current Alpine provider names and markup from the component reference. Use `step-change` and `suggestion` for event listeners, and `--font-sans`, `--font-serif`, or `--font-mono` for CSS font overrides. The `savedPlaces` store uses the existing browser storage key.
+
 ## Verify and release
 
 ```sh

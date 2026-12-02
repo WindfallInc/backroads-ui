@@ -87,13 +87,13 @@ export function handbook({section, table, code}) {
             section('Choose a primitive or a role',table(['Token','Use it when'],[
                 ['<code>@big-sky-blue-500</code>','You need a specific brand shade. See the <a href="../utilities/colors.html">color matrix</a>.'],
                 ['<code>@primary</code> or <code>@paper</code>','A component should follow a project theme role. Backroads resolves these aliases in <code>options.less</code>.'],
-                ['<code>--br-font-sans</code> or <code>--br-font-serif</code>','A host that supplies licensed webfonts needs to change the default font stack.']
+                ['<code>--font-sans</code> or <code>--font-serif</code>','A host that supplies licensed webfonts needs to change the default font stack.']
             ]))+
             section('Set font stacks at the host',
                 '<p>Define your licensed <code>@font-face</code> sources in the host and override the CSS variables after Backroads. Fallback fonts keep the page readable before the fonts arrive. The <a href="../guides/color.html#typography">type specimens</a> show the design scale.</p>'+
                 code('CSS',`:root {
-  --br-font-sans: "Montana Sans Variable", Arial, sans-serif;
-  --br-font-serif: "Montana Serif Variable", Georgia, serif;
+  --font-sans: "Montana Sans Variable", Arial, sans-serif;
+  --font-serif: "Montana Serif Variable", Georgia, serif;
 }`))+
             section('Rebuild after changing LESS',
                 '<p>For brand or alias changes in the fork, edit the LESS sources and run <code>npm run build</code>. Test both stylesheets and the component examples that rely on the changed tokens.</p>')
@@ -121,21 +121,21 @@ export function handbook({section, table, code}) {
             section('Register one runtime',
                 '<p>Use the standalone bundle, or register Backroads on the consuming app’s Alpine instance. See <a href="./installation.html#register-with-an-existing-alpine-app">registration and imports</a>. Preserve required <code>x-ref</code> values and give repeated IDs local scope with <code>x-id</code>.</p>')+
             section('Controls',table(['Provider','Contract'],[
-                ['<code>brDialog()</code>','Keep <code>x-ref="dialog"</code>. Call <code>open(trigger)</code> with the initiating control and restore focus on the native close event. See <a href="../components/controls-modal.html">Modal</a>.'],
-                ['<code>brTabs(initial)</code>','Use a zero-based index, a tablist with <code>x-ref="list"</code>, and real tab controls. Arrow keys and Home/End change the active tab. See <a href="../components/controls-section-tabs.html">Section tabs</a>.'],
-                ['<code>brStepper(initial, min, max, step)</code>','Values are clamped to the allowed range. The <code>br-step-change</code> event carries <code>detail.value</code>. See <a href="../components/controls-stepper.html">Stepper</a>.'],
-                ['<code>brTooltip()</code>','Use a labelled trigger and a tooltip referenced by <code>aria-describedby</code>. Keep the example’s focus, hover, and Escape bindings.'],
-                ['<code>brSuggestions(items)</code>','Pass records with <code>label</code> and optional <code>href</code>. Selection dispatches <code>br-suggestion</code> with <code>detail.item</code>. The example navigates to valid HTTP(S) destinations.'],
-                ['<code>brTripToast(initialTone)</code>','The demo supports <code>saved</code>, <code>removed</code>, and <code>error</code>. It demonstrates Undo and Retry. Connect real mutations and retry results to your service.']
+                ['<code>dialog()</code>','Keep <code>x-ref="dialog"</code>. Call <code>open(trigger)</code> with the initiating control and restore focus on the native close event. See <a href="../components/controls-modal.html">Modal</a>.'],
+                ['<code>tabs(initial)</code>','Use a zero-based index, a tablist with <code>x-ref="list"</code>, and real tab controls. Arrow keys and Home/End change the active tab. See <a href="../components/controls-section-tabs.html">Section tabs</a>.'],
+                ['<code>stepper(initial, min, max, step)</code>','Values are clamped to the allowed range. The <code>step-change</code> event carries <code>detail.value</code>. See <a href="../components/controls-stepper.html">Stepper</a>.'],
+                ['<code>tooltip()</code>','Use a labelled trigger and a tooltip referenced by <code>aria-describedby</code>. Keep the example’s focus, hover, and Escape bindings.'],
+                ['<code>suggestions(items)</code>','Pass records with <code>label</code> and optional <code>href</code>. Selection dispatches <code>suggestion</code> with <code>detail.item</code>. The example navigates to valid HTTP(S) destinations.'],
+                ['<code>tripToast(initialTone)</code>','The demo supports <code>saved</code>, <code>removed</code>, and <code>error</code>. It demonstrates Undo and Retry. Connect real mutations and retry results to your service.']
             ]))+
             section('Travel and Pilot',table(['Provider','Contract'],[
-                ['<code>brGallery()</code>','Thumbnail links with <code>data-photo</code> supply a URL plus optional alt text and caption. Keep the viewer and close references. The original links remain useful without script.'],
-                ['<code>brMarkerList()</code>','Use <code>data-initial</code> for the starting label. Selecting a marker changes the local selection.'],
-                ['<code>$store.brSavedPlaces</code>','Use stable string IDs with <code>has(id)</code> and <code>toggle(id)</code>. Saved state is browser-local. It is not a signed-in account or server data store.'],
-                ['<code>brDirectoryFeedback()</code>','Demonstrates results, loading, empty, and error states using example messages. Drive production feedback from actual results.'],
-                ['<code>brNavigation</code>','Use the site header markup and its native disclosures. Preserve the menu trigger reference for narrow navigation and focus restoration.'],
-                ['<code>brCatalog</code>','Filters rendered records carrying <code>data-br-result</code>. <code>data-page-size</code> controls local batching. Use the directory and event examples to copy the relevant record attributes.'],
-                ['<code>brNewsletter</code>','Submit a same-origin form with <code>name</code> and <code>email</code>. Demo forms use <code>data-demo</code>; production requires an endpoint that returns success only after signup.']
+                ['<code>gallery()</code>','Thumbnail links with <code>data-photo</code> supply a URL plus optional alt text and caption. Keep the viewer and close references. The original links remain useful without script.'],
+                ['<code>markerList()</code>','Use <code>data-initial</code> for the starting label. Selecting a marker changes the local selection.'],
+                ['<code>$store.savedPlaces</code>','Use stable string IDs with <code>has(id)</code> and <code>toggle(id)</code>. Saved state is browser-local. It is not a signed-in account or server data store.'],
+                ['<code>directoryFeedback()</code>','Demonstrates results, loading, empty, and error states using example messages. Drive production feedback from actual results.'],
+                ['<code>navigation</code>','Use the site header markup and its native disclosures. Preserve the menu trigger reference for narrow navigation and focus restoration.'],
+                ['<code>catalog</code>','Filters the direct list items in the catalog result grid. <code>data-page-size</code> controls local batching. Use the directory and event examples to copy the relevant record attributes.'],
+                ['<code>newsletter</code>','Submit a same-origin form with <code>name</code> and <code>email</code>. Demo forms use <code>data-demo</code>; production requires an endpoint that returns success only after signup.']
             ]))
         },
         {id:'troubleshooting',category:'Getting started',title:'Troubleshooting',description:'Identify common installation, asset, responsive, and Alpine issues.',content:

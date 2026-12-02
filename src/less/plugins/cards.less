@@ -60,13 +60,13 @@
   .-object-cover();
   inline-size: 100%;
   aspect-ratio: 304 / 180;
-  border-radius: var(--br-media-radius, 0px);
+  border-radius: var(--media-radius, 0px);
 }
 .card-body { .travel-stack(.55rem); padding: .9rem .75rem .65rem; }
 
 .card.-travel, .card.-directory, .card.-vertical {
   .travel-stack(0);
-  --br-media-radius: 11px;
+  --media-radius: 11px;
   border-radius: 20px;
   padding: 8px;
 }
@@ -96,8 +96,8 @@
   isolation: isolate;
   justify-content: flex-end;
   inline-size: 100%;
-  max-inline-size: var(--br-full-card-width, 20rem);
-  min-block-size: var(--br-full-card-height, 28.75rem);
+  max-inline-size: var(--full-card-width, 20rem);
+  min-block-size: var(--full-card-height, 28.75rem);
   padding: clamp(1.25rem, 4%, 2rem);
   overflow: hidden;
   border: none;
@@ -137,14 +137,14 @@
   .card-title { display: block; font-size: 1.3125rem; padding: 1rem; }
 }
 .card.-vertical {
-  --br-media-radius: 7px;
+  --media-radius: 7px;
   padding: 12px;
   gap: .875rem;
   img { aspect-ratio: 16 / 9; }
 }
 
 .card.-directory {
-  --br-media-radius: 7px;
+  --media-radius: 7px;
   border-radius: 16px;
   .card-body { gap: .65rem; padding: .9rem .65rem .65rem; }
   address { font-style: normal; white-space: pre-line; }
@@ -167,8 +167,8 @@
 }
 
 .event-surface(@first; @last) {
-  --br-event-first: @first;
-  --br-event-last: @last;
+  --event-first: @first;
+  --event-last: @last;
 }
 
 .card.-event {
@@ -181,7 +181,7 @@
   min-block-size: 13.7rem;
   color: @white;
   background-color: @sapphire-green-900;
-  background-image: linear-gradient(166deg, rgba(0,0,0,.24), rgba(0,0,0,.33) 45%, rgba(0,0,0,.48)), linear-gradient(150deg, var(--br-event-first), var(--br-event-last));
+  background-image: linear-gradient(166deg, rgba(0,0,0,.24), rgba(0,0,0,.33) 45%, rgba(0,0,0,.48)), linear-gradient(150deg, var(--event-first), var(--event-last));
 
   &:visited, &:hover { color: @white; }
   &.-compact { min-block-size: auto; gap: 1rem; }

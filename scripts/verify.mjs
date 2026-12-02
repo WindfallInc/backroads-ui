@@ -14,6 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
 const origin = 'https://backroads.example';
 const base = '/design-system/';
+const retiredPrefix = /\bbr(?:-[\w-]+|[A-Z]\w*)\b/;
 const all = [...controls, ...travel, ...pilot];
 const manifest = JSON.parse(await readFile(path.join(root, 'docs/data/figma.json'), 'utf8'));
 const ids = new Set(all.map(item => item.figma));
@@ -42,6 +43,10 @@ for (const item of utilities) {
 const css = await readFile(path.join(dist, 'css/app.css'), 'utf8');
 assert.ok(!css.includes('construction-orange-550'));
 const utilityCss = await readFile(path.join(dist, 'css/utilities.css'), 'utf8');
+const bundledJs = await readFile(path.join(dist, 'js/backroads.js'), 'utf8');
+for (const [file, contents] of [['app.css', css], ['utilities.css', utilityCss], ['backroads.js', bundledJs]]) {
+  assert.doesNotMatch(contents, retiredPrefix, 'Retired prefix in ' + file);
+}
 assert.ok(utilityCss.includes('.-flex-center') && utilityCss.includes('.-big-sky-blue'));
 assert.ok(!/(?:^|[},])\.button(?:[,{.:])/.test(utilityCss), 'The standalone utility CSS should exclude component rules');
 const utilityRecipes = utilities.filter(item => item.less);
@@ -77,11 +82,13 @@ for (const match of css.matchAll(/url\(\s*["']?([^"'()\s]*assets\/[^"'()\s]+)/g)
 const documents = new Map();
 for (const filename of [...inventory].filter(n => n.endsWith('.html'))) {
   const html = await readFile(path.join(dist, filename), 'utf8');
+  const prefixed = html.match(retiredPrefix);
+  if (prefixed) errors.push(filename + ' uses a retired prefix: ' + prefixed[0]);
   const anchors = new Set(), links = [];
   const parser = new Parser({ onopentag(tag, attrs) {
     if (attrs.class && (filename.startsWith('previews/') || filename.startsWith('examples/'))) {
       for (const name of attrs.class.split(/\s+/)) {
-        if (name === 'alert' || name.startsWith('br-') || /^[a-z][\w-]*--[a-z]/.test(name)) {
+        if (name === 'alert' || /^[a-z][\w-]*--[a-z]/.test(name)) {
           errors.push(filename + ' uses a retired component class: ' + name);
         }
       }

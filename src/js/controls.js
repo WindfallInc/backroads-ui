@@ -6,7 +6,7 @@ export const tripToastMessages = {
 
 // Register before Alpine.start(). Every instance owns its own interaction state.
 export function registerControls(Alpine) {
-  Alpine.data('brTripToast', initialTone => ({
+  Alpine.data('tripToast', initialTone => ({
     tone: initialTone,
     saved: initialTone === 'saved',
     announcement: '',
@@ -30,7 +30,7 @@ export function registerControls(Alpine) {
     }
   }));
 
-  Alpine.data('brDialog', () => ({
+  Alpine.data('dialog', () => ({
     opener: null,
     open(trigger) {
       this.opener = trigger;
@@ -44,7 +44,7 @@ export function registerControls(Alpine) {
     }
   }));
 
-  Alpine.data('brTabs', (initial = 0) => ({
+  Alpine.data('tabs', (initial = 0) => ({
     active: initial,
     get triggers() { return [...this.$refs.list.querySelectorAll('[role="tab"]')]; },
     move(event) {
@@ -64,22 +64,22 @@ export function registerControls(Alpine) {
     }
   }));
 
-  Alpine.data('brStepper', (initial = 1, min = 1, max = 14, step = 1) => ({
+  Alpine.data('stepper', (initial = 1, min = 1, max = 14, step = 1) => ({
     value: initial, min, max, step,
     change(direction) {
       this.value = Math.max(this.min, Math.min(this.max, this.value + direction * this.step));
-      this.$dispatch('br-step-change', { value: this.value });
+      this.$dispatch('step-change', { value: this.value });
     }
   }));
 
-  Alpine.data('brTooltip', () => ({
+  Alpine.data('tooltip', () => ({
     hovered: false, focused: false, dismissed: false,
     get shown() { return !this.dismissed && (this.hovered || this.focused); },
     enter() { this.hovered = true; this.dismissed = false; },
     focus() { this.focused = true; this.dismissed = false; }
   }));
 
-  Alpine.data('brSuggestions', (items = []) => ({
+  Alpine.data('suggestions', (items = []) => ({
     query: '', open: false, active: -1, items,
     get matches() {
       const term = this.query.toLocaleLowerCase().trim();
@@ -107,7 +107,7 @@ export function registerControls(Alpine) {
       if (!item) return;
       this.query = item.label;
       this.close();
-      this.$dispatch('br-suggestion', { item });
+      this.$dispatch('suggestion', { item });
       if (item.href) {
         const target = new URL(item.href, window.location.href);
         if (target.protocol === 'http:' || target.protocol === 'https:') window.location.assign(target.href);
