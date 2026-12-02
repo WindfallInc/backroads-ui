@@ -2,6 +2,8 @@ import { mkdir, writeFile, copyFile, cp, access, readFile, rm } from 'node:fs/pr
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { color, colorLabel, colorMatrix, colorUtilitySample, palette } from './data/color-reference.mjs';
+
 import { controls } from './data/controls.mjs';
 import { travel } from './data/travel.mjs';
 import { pilot } from './data/pilot.mjs';
@@ -37,6 +39,7 @@ const listify = (data, key) => {
     return result;
 };
 const utilityGroups = listify(utilities, 'group');
+const colorsPage = 'utilities/colors.html';
 const utilityPage = name => `utilities/${slug(name)}.html`;
 const utilityEntries = new Map();
 for (const [group, items] of utilityGroups) {
@@ -69,23 +72,6 @@ function code(label, value, { open = true } = {}) {
 function links(items, root, active) {
     return items.map(({ title, url }) => `<a href="${e(root + url)}"${active === url ? ' aria-current="page"' : ''}>${e(title)}</a>`).join('');
 }
-const paletteSource = await readFile(path.resolve(here,'../src/less/colors.less'),'utf8');
-const palette = [...paletteSource.matchAll(/^@([a-z-]+)-(\d{3}):\s*(#[\da-f]{6})\s*;/gmi)].map(([,family,shade,value])=>({family,shade,value}));
-const optionsSource = await readFile(path.resolve(here,'../src/less/options.less'),'utf8');
-const colorTokens = new Map([...(`${paletteSource}\n${optionsSource}`).matchAll(/^@([\w-]+):\s*(#[\da-f]{3}(?:[\da-f]{3})?|@[\w-]+)\s*;/gmi)]
-    .map(([,name,value]) => [name,value]));
-function color(name) {
-    const visited = new Set();
-    let token = name;
-    while (!visited.has(token)) {
-        visited.add(token);
-        const value = colorTokens.get(token);
-        if (!value) break;
-        if (value.startsWith('#')) return value;
-        token = value.slice(1);
-    }
-    throw new Error('Unresolved documentation color: @' + name);
-}
 const inventory = JSON.parse(await readFile(path.join(here,'data/figma.json'),'utf8'));
 const guides = makeGuides({ code, e, figma, palette, color });
 function propertyTable(item) {
@@ -104,7 +90,7 @@ function propertyTable(item) {
 }
 const navGroups = [
     { title: 'Guides', items: guides.map(g => ({title:g.title, url:guidePath(g)})) },
-    { title: 'CSS utilities', url:'utilities/index.html', items:[...utilityGroups.keys()].map(name=>({title:name,url:utilityPage(name)})) },
+    { title: 'CSS utilities', url:'utilities/index.html', items:[{title:'Colors',url:colorsPage}, ...[...utilityGroups.keys()].map(name=>({title:name,url:utilityPage(name)}))] },
     ...groups.map(g => ({title:g.title, url:`collections/${g.id}.html`, items:g.items.map(i=>({title:i.title, url:componentPath(g,i)}))})),
     { title: 'Page examples', url:'patterns/index.html', items:pages.map(i=>({title:i.title,url:patternPath(i)})) }
 ];
@@ -182,7 +168,7 @@ function home() {
         {title:'Installation',description:'Add the compiled files or register components with an existing Alpine app.',url:'guides/installation.html'},
         {title:'CSS utilities',description:'Look up a modifier, copy its class or call it from a LESS block.',url:'utilities/index.html'},
         {title:'Pilot integration',description:'Map content fields, asset URLs and repeatable blocks to template markup.',url:'guides/pilot.html'},
-        {title:'Color and type',description:'See the color roles, shade ramps, and typography scale.',url:'guides/color.html'}
+        {title:'Colors',description:'Compare swatches and find the Orca classes for each shade.',url:colorsPage}
     ];
     const total = groups.reduce((n,g)=>n+g.items.length,0);
     const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">Visit Montana design system</p><h1>Backroads UI</h1><p class="doc-lead">Components, CSS utilities, and page patterns for VisitMT.com. Built with Orca, LESS, and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./components/index.html">Browse components</a><a class="doc-text-link" href="./guides/installation.html">Install Backroads UI</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
@@ -251,14 +237,30 @@ for (const g of groups) {
     }
 }
 const utilIndex='utilities/index.html';
-const utilityList=[...utilityEntries].map(([name,items])=>({title:name,description:items.length+' listed utilities and class families',url:utilityPage(name)}));
+const utilityList=[
+    {title:'Colors',description:'Compare and copy the full Backroads palette.',url:colorsPage},
+    ...[...utilityEntries].map(([name,items])=>({title:name,description:items.length+' listed utilities and class families',url:utilityPage(name)}))
+];
 await emit(utilIndex,doc(utilIndex,'CSS utilities','Each entry includes a class for markup and a LESS example for component authors.',`<div class="doc-callout"><h2>Use a class or compose a component</h2><p>Use <code>css/utilities.css</code> for a standalone utility layer or <code>css/app.css</code> for the complete component system. Apply <code>-padding-20</code> to one element. To give a named block the same spacing, call <code>.-padding-20();</code> in its LESS rule. Keep state selectors and responsive rules in the scopes shown in each entry.</p></div>${itemCards(utilityList,'../',i=>i.url)}`,'Utilities'));
 index('CSS utilities',utilIndex,'Utilities','modifiers LESS mixins');
+const paletteLinks = family => '../' + utilityPage(colorLabel(family) + ' shades');
+const colorPageContent = colorMatrix(palette, e, paletteLinks) + `
+<section class="doc-section doc-prose">
+  <h2>Use color utilities</h2>
+  <p>Use the shade name for text and add <code>-bg</code> for a background. For example, <code>-sapphire-green-700</code> sets the text color and <code>-sapphire-green-700-bg</code> fills the background. The unnumbered brand names use shade 500.</p>
+  ${code('HTML', '<p class="-sapphire-green-700">Open year-round</p>\n<p class="-sapphire-green-700-bg -white">Open year-round</p>')}
+  <p><a href="./brand-colors.html">Brand color utilities</a> · <a href="./theme-colors.html">Theme color utilities</a> · <a href="../guides/color.html">Color roles and typography</a></p>
+</section>`;
+await emit(colorsPage,doc(colorsPage,'Colors','Compare the Backroads palette by family, from shade 000 to 900.',colorPageContent,'CSS utilities'));
+index('Colors',colorsPage,'CSS utilities','palette hex swatches shades background text color');
+
 for(const [name,items] of utilityEntries){
     const url=utilityPage(name);
-    const quick=`<nav aria-label="On this page" class="doc-anchors">${items.map(i=>`<a href="#${i.anchor}">${e(i.name)}</a>`).join('')}</nav>`;
-    const entries=items.map(i=>`<article class="doc-utility" id="${i.anchor}"><h2>${e(i.name)}</h2><p>${e(i.description)}</p>${i.html?code('HTML',i.html,{open:false}):''}${i.less?code('LESS',i.less,{open:false}):''}</article>`).join('');
-    await emit(url,doc(url,name,'Orca utility classes and LESS mixins for '+name.toLowerCase()+'.',quick+entries,'CSS utilities'));
+    const isColorGroup=items.some(item=>item.swatch);
+    const quick=`<nav aria-label="On this page" class="doc-anchors${isColorGroup ? ' -colors' : ''}">${items.map(i=>`<a href="#${i.anchor}">${i.swatch ? colorUtilitySample(i.swatch,e) : ''}<span>${e(i.shade || i.name)}</span></a>`).join('')}</nav>`;
+    const paletteLink=isColorGroup ? `<p class="doc-palette-back"><a href="./colors.html">See the full color palette</a></p>` : '';
+    const entries=items.map(i=>`<article class="doc-utility" id="${i.anchor}"><h2>${i.swatch ? colorUtilitySample(i.swatch,e) : ''}${e(i.name)}</h2><p>${e(i.description)}</p>${i.html?code('HTML',i.html,{open:false}):''}${i.less?code('LESS',i.less,{open:false}):''}</article>`).join('');
+    await emit(url,doc(url,name,'Orca utility classes and LESS mixins for '+name.toLowerCase()+'.',paletteLink+quick+entries,'CSS utilities'));
     index(name,url,'Utility group');
     for(const i of items)index(i.name,url+'#'+i.anchor,'CSS utilities · '+name,i.description);
 }

@@ -56,15 +56,3 @@ export function foundationSamples(color, e) {
   <p class="doc-font-note">The specimens use the project’s fallback fonts when licensed Montana webfonts are unavailable. The labels show the Figma sizes and line heights.</p>
 </section>`;
 }
-
-export function paletteRows(palette, e) {
-    const groups = new Map();
-    for (const { family, shade, value } of palette) {
-        if (!groups.has(family)) groups.set(family, []);
-        groups.get(family).push({shade,value});
-    }
-    return [...groups].map(([family, shades]) => {
-        const label = family.split('-').map(word => word[0].toUpperCase()+word.slice(1)).join(' ');
-        return `<h3>${e(label)}</h3><ul class="doc-swatches -shades" role="list">${shades.map(({shade,value})=>swatch(shade,value,e)).join('')}</ul>`;
-    }).join('');
-}

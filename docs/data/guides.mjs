@@ -1,4 +1,5 @@
-import { foundationSamples, paletteRows } from './foundations.mjs';
+import { colorMatrix } from './color-reference.mjs';
+import { foundationSamples } from './foundations.mjs';
 
 // Editorial guidance for people integrating the shipped framework.
 export const gridMarkup = `<div class="row:grid -gap-100">
@@ -72,9 +73,9 @@ Alpine.start();`))+
 </div>`))
         },
         {id:'color',title:'Color and type',description:'Montana Serif leads the story. Montana Sans handles the work of planning a trip.',appearance:'foundations',keywords:'typography type scale swatches shades nested corners',content:
-            `<nav class="doc-foundation-links" aria-label="Foundations references"><a href="../guides/accessibility.html">WCAG 2.2 AA guide</a><a href="${f('77-4648')}">Color and focus</a><a href="${f('5-26')}">View in Figma</a></nav>`+
+            `<nav class="doc-foundation-links" aria-label="Foundations references"><a href="#brand-palette">All shades</a><a href="#typography">Typography</a><a href="../guides/accessibility.html">WCAG 2.2 AA guide</a><a href="${f('77-4648')}">Color and focus</a><a href="${f('5-26')}">View in Figma</a></nav>`+
             foundationSamples(color,e)+
-            section('Brand palette','<p>Use the family name and shade to form a LESS token, for example <code>@sapphire-green-700</code>. Each unqualified family name uses its 500 shade.</p>'+paletteRows(palette,e),'brand-palette')+
+            section('Brand palette',colorMatrix(palette,e,family => `../utilities/${family}-shades.html`),'brand-palette')+
             section('Readability on real surfaces','<p>Normal text needs a 4.5:1 contrast ratio against its background. Large text uses 3:1. Required control boundaries and visual states generally use 3:1 against adjacent colors. Choose pairs based on their measured contrast. A palette shade alone cannot establish a pass.</p>'+code('LESS',`.event-category {
   background: @treasure-state-gold-500;
   color: @gray-900;

@@ -3,10 +3,10 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import less from 'less';
+import { color, colorLabel, palette } from './color-reference.mjs';
 
 const directory = fileURLToPath(new URL('../../src/less/', import.meta.url));
 const source = await readFile(new URL('../../src/less/modifiers.less', import.meta.url), 'utf8');
-const colors = await readFile(new URL('../../src/less/colors.less', import.meta.url), 'utf8');
 const tree = await less.parse(source);
 const sectionLabels = {
   'BASIC COLORS': 'Theme colors',
@@ -48,7 +48,7 @@ const { css } = await less.render(
 // A simple declaration list supplies the exact value for ordinary modifiers.
 // Conditional and multi-rule modifiers have explicit usage descriptions below.
 const declarations = new Map();
-for (const match of css.matchAll(/\.entry-(\d+)\s*\{([^{}]+)\}/g)) {
+for (const match of css.matchAll(/\.entry-(\d+)(?::hover)?\s*\{([^{}]+)\}/g)) {
   const index = Number(match[1]);
   if (!declarations.has(index)) {
     const items = match[2].trim().split(';').map(x => x.trim()).filter(Boolean);
@@ -120,7 +120,10 @@ function exampleElement(name, group) {
 }
 export const utilities = pairs.map(([name, group], index) => ({
   group, name, description: explain(name, index, group), html: exampleElement(name, group),
-  less: `.visit-summary {\n  ${name}();\n}`
+  less: `.visit-summary {\n  ${name}();\n}`,
+  swatch: group === 'Theme colors'
+    ? declarations.get(index)?.findLast(value => /^(?:background|color):/.test(value))?.replace(/^[^:]+:\s*/, '')
+    : undefined
 }));
 
 function luminance(hex) {
@@ -132,23 +135,23 @@ function ratio(a, b) {
   const [darker, lighter] = [luminance(a), luminance(b)].sort((a, b) => a - b);
   return (lighter + .05) / (darker + .05);
 }
-const label = name => name.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
 const aliases = { 'big-sky-blue':'blue', 'sapphire-green':'green', huckleberry:'purple', 'canyon-red':'red', 'construction-orange':'orange', 'treasure-state-gold':'yellow' };
-for (const [,family,shade,hex] of colors.matchAll(/^@([a-z-]+)-(\d{3}): #([\da-f]{6});/gm)) {
+for (const { family, shade, value } of palette) {
+  const hex = value.slice(1);
   const alias = aliases[family];
   const name = family + '-' + shade;
   const pair = ['white','gray-900','black'].map((color, index) => ({color, contrast: ratio(hex, ['ffffff','111827','000000'][index])}))
     .find(pair => pair.contrast >= 4.5);
   const shorthand = alias ? ` Short forms: -${alias}-${shade} and -${alias}-${shade}-bg.` : '';
   utilities.push({
-    group: label(family) + ' shades', name: '.-' + name,
+    group: colorLabel(family) + ' shades', name: '.-' + name, shade, swatch: value,
     description: `#${hex.toUpperCase()} sets the text color. Add -bg for a solid background. On this background -${pair.color} text measures ${pair.contrast.toFixed(2)}:1.` + shorthand,
     html: `<p class="-${name}-bg -${pair.color}">Hot Springs, Montana</p>`,
     less: `.visit-summary {\n  .-${name}-bg();\n  .-${pair.color}();\n}`
   });
   if (shade === '500') {
     utilities.push({
-      group: 'Brand colors', name: '.-' + family,
+      group: 'Brand colors', name: '.-' + family, swatch: value,
       description: `The @${family} color is the 500 shade, #${hex.toUpperCase()}.${alias ? ' The short alias is -'+alias+'.' : ''} Add -bg to either supported name to set the background.`,
       html: `<p class="-${family}-bg -${pair.color}">Hot Springs, Montana</p>`,
       less: `.visit-summary {\n  .-${family}-bg();\n  .-${pair.color}();\n}`
@@ -156,7 +159,7 @@ for (const [,family,shade,hex] of colors.matchAll(/^@([a-z-]+)-(\d{3}): #([\da-f
   }
 }
 utilities.push(
-  {group:'Brand colors',name:'.-instate-light-bg',description:'Sets the in-state campaign paper background to #FAF6F0.',html:'<section class="-instate-light-bg -padding">Plan your weekend</section>',less:'.visit-summary { .-instate-light-bg(); }'},
+  {group:'Brand colors',name:'.-instate-light-bg',swatch:color('instate-light-bg'),description:'Sets the in-state campaign paper background.',html:'<section class="-instate-light-bg -padding">Plan your weekend</section>',less:'.visit-summary { .-instate-light-bg(); }'},
   {group:'Borders and corners',name:'.nested-radius()',description:'Subtract the total inset, including borders and padding, from the outer radius. The result stops at zero. A 20px corner with an 8px inset gives a 12px inner corner.',html:'<div class="photo-frame"><img src="pool.jpg" alt="Steam rising from the pool"></div>',less:'.photo-frame { padding: 8px; border-radius: 20px; }\n.photo-frame img { .nested-radius(20px; 8px); }'},
   {group:'Accessibility',name:'.focus-ring()',description:'Sets a 2px Camas Blue outline with a 2px white separator. Pass a color, width and offset to customize it. In forced colors the outline follows the system highlight.',html:'<a class="trip-link" href="/things-to-do">Things To Do</a>',less:'.trip-link:focus-visible { .focus-ring(@camas-blue; 2px; 2px); }'},
   {group:'Accessibility',name:'.skip-link',description:'The main-content link appears when focused. Place it first in DOM order and give its target a programmatic focus destination.',html:'<a class="skip-link" href="#main">Skip to main content</a>\n<main id="main" tabindex="-1">...</main>',less:'.site-skip:not(:focus) { .-sr-only(); }\n.site-skip:focus-visible { .focus-ring(); }'},

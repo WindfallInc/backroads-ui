@@ -1,6 +1,19 @@
 /* Documentation-only behaviors. Load this before the distribution's Alpine bundle. */
 document.addEventListener('alpine:init', () => {
     const entries = window.BackroadsDocsIndex || [];
+    async function copyText(node) {
+        try {
+            await navigator.clipboard.writeText(node.textContent);
+            return true;
+        } catch {
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try { return document.execCommand('copy'); } catch { return false; }
+        }
+    }
     window.Alpine.data('docsShell', () => ({
         query: '',
         root: './',
@@ -22,7 +35,7 @@ document.addEventListener('alpine:init', () => {
         get matchingEntries() {
             const words = this.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
             if (!words.length) {
-                return entries.filter(e => ['Installation','Component index','CSS utilities','Orca grid','Page examples','Accessibility'].includes(e.title));
+                return entries.filter(e => ['Installation','Component index','CSS utilities','Colors','Orca grid','Page examples','Accessibility'].includes(e.title));
             }
             return entries.filter(entry => {
                 const text = [entry.title,entry.section,entry.keywords].join(' ').toLowerCase();
@@ -58,23 +71,24 @@ document.addEventListener('alpine:init', () => {
     window.Alpine.data('copyCode', () => ({
         message:'Copy', announcement:'', timer:null,
         async copy() {
-            const node = this.$refs.code;
-            let success = false;
-            try {
-                await navigator.clipboard.writeText(node.textContent);
-                success = true;
-            } catch {
-                const selection = window.getSelection();
-                const range = document.createRange();
-                range.selectNodeContents(node);
-                selection.removeAllRanges();
-                selection.addRange(range);
-                try { success = document.execCommand('copy'); } catch {}
-            }
+            const success = await copyText(this.$refs.code);
             this.message = success ? 'Copied' : 'Selected';
             this.announcement = success ? 'Code copied.' : 'Code selected. Use your keyboard copy command.';
             clearTimeout(this.timer);
             this.timer = setTimeout(() => { this.message = 'Copy'; this.announcement=''; },2400);
+        },
+        destroy() { clearTimeout(this.timer); }
+    }));
+    window.Alpine.data('copySwatches', () => ({
+        copied: null, announcement: '', timer: null,
+        async copy(button) {
+            const value = button.querySelector('.doc-palette-hex');
+            this.announcement = '';
+            const success = await copyText(value);
+            this.copied = success ? button : null;
+            this.announcement = success ? `${value.textContent} copied.` : `${value.textContent} selected. Use your keyboard copy command.`;
+            clearTimeout(this.timer);
+            this.timer = setTimeout(() => { this.copied = null; this.announcement = ''; }, 2400);
         },
         destroy() { clearTimeout(this.timer); }
     }));

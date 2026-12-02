@@ -1,0 +1,109 @@
+.doc-palette {
+  container-type: inline-size;
+  --palette-columns: minmax(7.5rem, 1.6fr) repeat(var(--palette-shades), minmax(0, 1fr));
+  margin: 1.35rem 0;
+}
+
+.doc-enhanced .doc-palette-instructions {
+  display: block;
+  margin-bottom: 1.25rem;
+  color: @muted;
+  font-size: .93rem;
+}
+
+.doc-palette-labels,.doc-palette-row {
+  display: grid;
+  grid-template-columns: var(--palette-columns);
+  align-items: center;
+  gap: .4rem;
+}
+
+.doc-palette-labels {
+  padding: 0 0 .5rem;
+  color: @muted;
+  font: 400 .75rem/1.35 @mono;
+  text-align: center;
+
+  span:first-child { text-align: left; }
+}
+
+.doc-palette-row {
+  padding: .65rem 0;
+  border-top: 1px solid @line-warm;
+
+  .doc-palette-family {
+    margin: 0;
+    padding-inline-end: .3rem;
+    font: 650 .88rem/1.35 @sans;
+  }
+}
+
+.doc-color-sample {
+  display: block;
+  min-width: 0;
+  border: 1px solid rgba(17,24,39,.18);
+  border-radius: .35rem;
+  background: var(--swatch);
+  forced-color-adjust: none;
+}
+
+.doc-palette-swatch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .28rem;
+  min-width: 0;
+  padding: .1rem;
+  border: 0;
+  background: transparent;
+  color: @muted;
+  font: 400 .625rem/1.35 @mono;
+  text-align: center;
+
+  &:disabled { cursor: default; }
+  &:hover:not(:disabled) .doc-color-sample { box-shadow: 0 0 0 1px @navy; }
+  .doc-color-sample { height: 2.45rem; }
+  .doc-palette-hex,.doc-palette-done { grid-column: 1; grid-row: 2; }
+  .doc-palette-done,.doc-palette-shade { display: none; }
+  &.-copied .doc-palette-hex { opacity: 0; }
+  &.-copied .doc-palette-done { display: block; color: @pine; }
+}
+
+.doc-palette-back { margin-bottom: .9rem; }
+
+.doc-anchors.-colors a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+.doc-anchors.-colors,.doc-utility h2 {
+  .doc-color-sample { width: 1.45rem; height: 1.45rem; flex: none; }
+}
+
+.doc-utility h2:has(.doc-color-sample) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .65rem;
+}
+
+@container (max-width: 49rem) {
+  .doc-palette-labels { display: none; }
+  .doc-palette-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.3rem), 1fr));
+
+    .doc-palette-family { grid-column: 1 / -1; margin-bottom: .35rem; }
+  }
+  .doc-palette-swatch {
+    .doc-palette-shade { display: block; }
+    .doc-palette-hex,.doc-palette-done { grid-row: 3; }
+  }
+}
+
+@container (min-width: 16rem) and (max-width: 31rem) {
+  .doc-palette-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

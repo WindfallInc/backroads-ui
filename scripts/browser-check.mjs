@@ -192,6 +192,17 @@ try {
   await copy.click();
   await page.getByRole('button', { name: /^(Copied|Selected)$/ }).waitFor();
 
+  await goto(page, 'utilities/colors.html');
+  const blue = page.getByRole('button', { name: /^Copy Big Sky Blue 500 #122E60$/ });
+  assert.equal(await styleValue(blue.locator('.doc-color-sample')), 'rgb(18, 46, 96)');
+  await blue.press('Enter');
+  await page.getByText('#122E60 copied.', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Big Sky Blue', exact: true }).click();
+  const shadeLinks = page.getByRole('navigation', { name: 'On this page' });
+  await shadeLinks.getByRole('link', { name: '500', exact: true }).click();
+  assert.equal(new URL(page.url()).hash, '#big-sky-blue-500');
+  assert.equal(await styleValue(page.locator('#big-sky-blue-500 h2 .doc-color-sample')), 'rgb(18, 46, 96)');
+
   await goto(page, 'previews/controls-modal.html');
   const trigger = page.getByRole('button', { name: 'Save your trip' });
   await trigger.click();
@@ -235,7 +246,7 @@ try {
 
   const previews = await readdir(new URL('../dist/previews/', import.meta.url));
   const pages = await readdir(new URL('../dist/examples/', import.meta.url));
-  const names = ['index.html', 'guides/installation.html', 'utilities/index.html', 'components/index.html', 'components/controls-modal.html',
+  const names = ['index.html', 'guides/installation.html', 'utilities/index.html', 'utilities/colors.html', 'components/index.html', 'components/controls-modal.html',
     ...previews.filter(x => x.endsWith('.html')).map(x => 'previews/' + x), ...pages.filter(x => x.endsWith('.html')).map(x => 'examples/' + x)];
   async function checkView(p, name, width, audit) {
     await p.setViewportSize({ width, height: 800 });
