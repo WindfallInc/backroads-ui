@@ -1,4 +1,4 @@
-// Public business directory snapshot on Dec. 2, 2026. Each record links to its Visit Montana listing.
+// Public business directory snapshot on Dec. 2, 2026. Each record links to its VisitMT listing.
 import { media } from './page-media.mjs';
 
 export const activityListings = [

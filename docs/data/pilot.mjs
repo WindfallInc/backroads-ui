@@ -191,12 +191,12 @@ export function renderHeader({ openMenu = '' } = {}) {
     const mobile = `<div class="nav-mobile-panel">${links([...items,[all[group.key],group.href]])}</div>`;
     return panel(group.title, escape(group.title), renderMegaMenu(group.key)+mobile);
   }).join('\n');
-  const search = `<form class="nav-search" role="search" action="${mt}/search" method="get"><label>Search Visit Montana <input type="search" name="keyword" required></label><button class="button -pilot" type="submit">Search</button></form>`;
+  const search = `<form class="nav-search" role="search" action="${mt}/search" method="get"><label>Search VisitMT <input type="search" name="keyword" required></label><button class="button -pilot" type="submit">Search</button></form>`;
   return `<header class="site-header" x-data="navigation"${openMenu ? ' x-init="mobileOpen = true"' : ''} @toggle.capture="opened($event)" @keydown.escape.stop="close()" @click.outside="dismiss()" @focusout="if (!$el.contains($event.relatedTarget)) dismiss()" x-id="['primary-nav']">
   <div class="nav" :data-menu-open="mobileOpen ? 'true' : 'false'">
-    <a class="nav-home" href="${mt}/" aria-label="Visit Montana home">${picture(mt+'/images/logo.svg', '', true)}</a>
+    <a class="nav-home" href="${mt}/" aria-label="VisitMT home">${picture(mt+'/images/logo.svg', '', true)}</a>
     <button type="button" class="nav-toggle" x-ref="menu" :aria-controls="$id('primary-nav')" :aria-expanded="mobileOpen" @click="toggleMobile()">${icon('menu')}<span>Menu</span></button>
-    <nav class="nav-links" aria-label="Visit Montana primary" :id="$id('primary-nav')">
+    <nav class="nav-links" aria-label="VisitMT primary" :id="$id('primary-nav')">
       <a class="nav-resident" href="${mt}/montana">Montanans</a>
       ${panels}
       ${panel('Search',icon('search')+'<span class="nav-compact-label">Search</span>',search,'nav-utility -search')}
@@ -214,11 +214,11 @@ export function renderFooter() {
   return `<footer class="site-footer">
   <div aria-hidden="true" class="site-footer-horizon">${picture(mt+'/images/accent-left.svg')}${picture(mt+'/images/accent-right.svg')}</div>
   <div class="site-footer-body">
-    <a class="site-footer-logo" href="${mt}/">${picture(mt+'/images/montana-logo-horizontal-black.svg','Visit Montana home')}</a>
+    <a class="site-footer-logo" href="${mt}/">${picture(mt+'/images/montana-logo-horizontal-black.svg','VisitMT home')}</a>
     <div class="site-footer-identity">${link(['Contact Us',mt+'/contact-us'])}${link(['(800) 847-4868','tel:8008474868'])}
-      <nav aria-label="Visit Montana social media"><ul class="pilot-links">${socials.map(([label, href])=>`<li><a href="${url(href)}" aria-label="${label}">${icon(label)}</a></li>`).join('')}</ul></nav>
+      <nav aria-label="VisitMT social media"><ul class="pilot-links">${socials.map(([label, href])=>`<li><a href="${url(href)}" aria-label="${label}">${icon(label)}</a></li>`).join('')}</ul></nav>
     </div>
-    <nav aria-label="Visit Montana footer" class="site-footer-groups">${columns.map(column=>`<div>${column.map(i=>group(footerGroups[i])).join('')}</div>`).join('')}</nav>
+    <nav aria-label="VisitMT footer" class="site-footer-groups">${columns.map(column=>`<div>${column.map(i=>group(footerGroups[i])).join('')}</div>`).join('')}</nav>
   </div>
   <nav class="site-footer-legal" aria-label="Legal and public information">${links(footerLegal)}</nav>
 </footer>`;
@@ -406,9 +406,9 @@ const moduleEntry = (id,title,figma,selector,description,usage,html,less) => ({
   less:less || recipes[id] || `.trip-page ${selector} {\n  .-margin-bottom();\n}`
 });
 export const pilot = [
-  moduleEntry('site-header','Site header','3:1465','.site-header','The current Visit Montana masthead with a resident link, four primary disclosures, search and More.','Pair with the page skip link and main landmark. The compact menu follows container width. Escape closes the open panel and restores focus.',renderHeader()),
+  moduleEntry('site-header','Site header','3:1465','.site-header','The current VisitMT masthead with a resident link, four primary disclosures, search and More.','Pair with the page skip link and main landmark. The compact menu follows container width. Escape closes the open panel and restores focus.',renderHeader()),
   moduleEntry('mega-menu','Mega menu','3:1514','.mega','An editorial navigation panel with linked photo tiles and current calendar destinations.','The header supplies the native details disclosure. Render its panel with Things To Do, Where To Stay, Plan Your Trip or Montana Stories.',renderHeader({ openMenu: 'Things To Do' })),
-  moduleEntry('site-footer','Site footer','3:1577','.site-footer','Public Visit Montana sections, visitor resources, contact, social and legal links.','Use one footer landmark at the end of the page. The directory stacks into a single column at narrow widths.',renderFooter()),
+  moduleEntry('site-footer','Site footer','3:1577','.site-footer','Public VisitMT sections, visitor resources, contact, social and legal links.','Use one footer landmark at the end of the page. The directory stacks into a single column at narrow widths.',renderFooter()),
   moduleEntry('campaign-hero','Campaign hero','3:1600','.feature.-campaign','An editorial headline and call to action beside a full-bleed photograph.','Choose an h1 for the main page title or h2 for a campaign module. Supply meaningful alt text when the image communicates extra information.',renderCampaignHero()),
   moduleEntry('editorial-highlight','Editorial highlight','3:1623','.feature.-highlight','A photo and a story from a Montana community, with one direct action.','Use the headline for the story and the action label for the destination. Preserve the reading order when the panel stacks.',renderEditorialHighlight()),
   moduleEntry('story-collection','Story collection','3:1734','.story-collection','A short collection of linked stories drawn from the Pilot editorial feed.','Every tile has one link with a descriptive title. Use empty image alt text when the neighboring text supplies the full link purpose.',renderStoryCollection()),
@@ -417,5 +417,5 @@ export const pilot = [
   moduleEntry('events-search','Events search','3:2042','.catalog.-events','Featured events, three date presets and an inline filter panel above the current calendar card pattern.','Filter by keyword, city, category or inclusive date range. The example calendar is anchored to Dec. 2, 2026. New Pilot records default to the current Montana date.',renderEvents({previewFilters:true})),
   moduleEntry('newsletter-signup','Newsletter signup','3:2089','.newsletter','A labeled signup form with native validation and an announced response.','The docs validate locally. For a real signup supply your same-origin action and CSRF token. The endpoint must return success only after processing the request.',renderNewsletter()),
   moduleEntry('editorial-introduction','Editorial introduction','3:2112','.editorial-intro','A section title, a short introduction and a related destination link.','Set the heading level to fit the page hierarchy. Use an action label that names the destination.',renderEditorialIntro()),
-  moduleEntry('quick-contact-bar','Quick contact bar','35:4428','.quick-contact','Guidebook, phone and contact actions for the edge of a Visit Montana page.','For a persistent dock, place the scrollable main and the bar in a dock-layout wrapper. At short heights the document flows normally. Verify focus and zoom at 320 CSS pixels.',renderContact(),'.visitor-help {\n  .-flex-center();\n  .-padding-horizontal();\n}')
+  moduleEntry('quick-contact-bar','Quick contact bar','35:4428','.quick-contact','Guidebook, phone and contact actions for the edge of a VisitMT page.','For a persistent dock, place the scrollable main and the bar in a dock-layout wrapper. At short heights the document flows normally. Verify focus and zoom at 320 CSS pixels.',renderContact(),'.visitor-help {\n  .-flex-center();\n  .-padding-horizontal();\n}')
 ];

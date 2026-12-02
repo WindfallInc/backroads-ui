@@ -126,10 +126,10 @@ function exampleElement(name, group) {
     return `<div class="${cls}"><span>Trail</span><span>Parking</span></div>`;
   }
   if (cls === '-disc') return '<ul class="-disc"><li>Hot Springs</li></ul>';
-  if (cls === '-white' || cls === '-light') return `<p class="${cls} -big-sky-blue-bg">Visit Montana</p>`;
+  if (cls === '-white' || cls === '-light') return `<p class="${cls} -big-sky-blue-bg">VisitMT</p>`;
   if (cls === '-primary-bg' || cls === '-dark-bg' || cls === '-primary-grad-bg' ||
       ['-success-bg', '-danger-bg', '-warning-bg'].includes(cls)) {
-    return `<p class="${cls} -white">Visit Montana</p>`;
+    return `<p class="${cls} -white">VisitMT</p>`;
   }
   if (name === '.-sr-only') return '<button type="button">Save<span class="-sr-only"> this itinerary</span></button>';
   if (group === 'Feedback and focus' || cls.endsWith('-hover') || cls === '-pointer') return `<button type="button" class="${cls}">Save trip</button>`;

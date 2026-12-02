@@ -161,7 +161,7 @@ function listing() {
 }
 
 export const pages = [
-  page('home','Visit Montana home','A campaign hero, local stories, rodeo feature and newsletter in the statewide site shell.','3:2314',home()),
+  page('home','VisitMT home','A campaign hero, local stories, rodeo feature and newsletter in the statewide site shell.','3:2314',home()),
   page('things-to-do','Things To Do','A photo mosaic, searchable activity directory, trip ideas and related activities.','3:2644',things()),
   page('central-montana-itinerary','Three days in Central Montana','A route locator, practical travel information and a day-by-day itinerary.','3:2955',itinerary()),
   page('makoshika-state-park','Makoshika State Park','A place detail with a map, a text alternative and practical park information.','3:3258',park()),

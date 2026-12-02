@@ -2,7 +2,7 @@
   "name": "@windfall/backroads-ui",
   "version": "1.0.0",
   "private": true,
-  "description": "Visit Montana's utility CSS and component library, built on Orca with LESS and Alpine.js.",
+  "description": "VisitMT's utility CSS and component library, built on Orca with LESS and Alpine.js.",
   "style": "dist/css/app.css",
   "module": "src/js/register.js",
   "exports": {

@@ -1,4 +1,4 @@
-// Published Visit Montana image URLs used by the page fixtures. Photography stays on its source host.
+// Published VisitMT image URLs used by the page fixtures. Photography stays on its source host.
 export const media = {
   "things01": "https://a-us.storyblok.com/f/1022578/4256x2832/530507f749/columbia-falls-to-two-medicine.jpeg/m/600x600/filters:quality(90):focal()",
   "things02": "https://a-us.storyblok.com/f/1022578/3648x2736/e2d2f96167/highlinetrail.jpeg/m/600x600/filters:quality(90):focal()",

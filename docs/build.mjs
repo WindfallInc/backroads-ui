@@ -23,7 +23,7 @@ const figma = 'https://www.figma.com/design/LO0OKk3wyADhBLi4y05B2K/Backroads-UI'
 const groups = [
     { title: 'Controls and forms', id: 'controls', description: 'Inputs, actions, feedback and accessible interaction patterns.', items: controls },
     { title: 'Travel components', id: 'travel', description: 'Cards, itineraries, maps and information for travelers.', items: travel },
-    { title: 'Pilot modules', id: 'pilot', description: 'Page sections for Visit Montana navigation, discovery and publishing.', items: pilot }
+    { title: 'Pilot modules', id: 'pilot', description: 'Page sections for VisitMT navigation, discovery and publishing.', items: pilot }
 ];
 const componentPath = (group, item) => `components/${group.id}-${item.id}.html`;
 const examplePath = item => `examples/${item.id}.html`;
@@ -154,10 +154,10 @@ function doc(file, title, description, contents, section = '', { isHome = false,
     return head(title, description, root) + `
 <body class="doc-body" x-data="docsShell" data-docs-root="${root}">
 <a class="doc-skip" href="#main-content">Skip to content</a>
-<header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">Visit Montana</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch"><span aria-hidden="true" class="doc-search-glyph"></span> Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repoSource}">GitHub</a></div></div></header>
+<header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">VisitMT</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch"><span aria-hidden="true" class="doc-search-glyph"></span> Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repoSource}">GitHub</a></div></div></header>
 <div class="doc-layout"><aside class="doc-rail"><details class="doc-mobile-nav"><summary>Documentation menu</summary>${nav}</details><div class="doc-desktop-nav">${nav}</div></aside>
 <main class="doc-main${isHome?' doc-home':''}${appearance ? ' doc-' + e(appearance) : ''}" id="main-content" tabindex="-1">${isHome?'':`<div class="doc-crumb"><a href="${root}index.html">Backroads UI</a><span aria-hidden="true">/</span><span>${e(section||'Guide')}</span></div><header class="doc-heading"><h1>${e(title)}</h1></header>`}${contents}</main></div>
-<footer class="doc-footer"><span>Backroads UI · Visit Montana</span><a href="${repoSource}">Source on GitHub</a><a href="${figma}">Design library</a></footer>${search()}</body></html>`;
+<footer class="doc-footer"><span>Backroads UI · VisitMT</span><a href="${repoSource}">Source on GitHub</a><a href="${figma}">Design library</a></footer>${search()}</body></html>`;
 }
 async function emit(file, html) {
     const target = path.join(dist,file);
@@ -242,7 +242,7 @@ function home() {
         {title:'Colors',description:'Compare swatches and find the Orca classes for each shade.',url:colorsPage}
     ];
     const total = groups.reduce((n,g)=>n+g.items.length,0);
-    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">Visit Montana design system</p><h1>Backroads UI</h1><p class="doc-lead">Components, CSS utilities, and page patterns for VisitMT.com. Built with Orca, LESS, and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./components/index.html">Browse components</a><a class="doc-text-link" href="./guides/installation.html">Install Backroads UI</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
+    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">VisitMT design system</p><h1>Backroads UI</h1><p class="doc-lead">Components, CSS utilities, and page patterns for VisitMT.com. Built with Orca, LESS, and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./components/index.html">Browse components</a><a class="doc-text-link" href="./guides/installation.html">Install Backroads UI</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
     const library = groups.map(g=>({title:g.title,description:g.description,count:g.items.length,url:'collections/'+g.id+'.html'}));
     const featuredPages = pages.filter(i=>['things-to-do','events','symes-hot-springs'].includes(i.id));
     return hero + `
@@ -266,7 +266,7 @@ const extraAssets = path.join(here,'static');
 try { await access(extraAssets); await cp(extraAssets,dist,{recursive:true}); } catch (err) { if (err.code!=='ENOENT') throw err; }
 await emit('previews/orca-grid.html',head('Orca grid','A responsive itinerary and visitor information grid.','../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="Orca grid example">${gridMarkup}</main></body></html>`);
 await emit('examples/first-page.html',firstPageMarkup.replace(/="\.\/(css|js)\//g,'="../$1/'));
-await emit('index.html',doc('index.html','Overview','The Visit Montana design system built with Orca, LESS and Alpine.js.',home(),'',{isHome:true}));
+await emit('index.html',doc('index.html','Overview','The VisitMT design system built with Orca, LESS and Alpine.js.',home(),'',{isHome:true}));
 index('Overview','index.html','Backroads UI','installation introduction design system');
 for (const group of guideGroups) {
     for (const [i,g] of group.items.entries()) {
@@ -368,7 +368,7 @@ function editorialDate(iso) {
     return months[date.getUTCMonth()] + ' ' + date.getUTCDate() + ', ' + date.getUTCFullYear();
 }
 const patternIndex='patterns/index.html';
-await emit(patternIndex,doc(patternIndex,'Page examples','Seven responsive Visit Montana templates with full markup and standalone previews.',itemCards(pages,'../',patternPath),'Page examples'));
+await emit(patternIndex,doc(patternIndex,'Page examples','Seven responsive VisitMT templates with full markup and standalone previews.',itemCards(pages,'../',patternPath),'Page examples'));
 index('Page examples',patternIndex,'Patterns');
 for(const item of pages) {
     const url=patternPath(item), example=examplePath(item);
