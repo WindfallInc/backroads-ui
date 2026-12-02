@@ -1,182 +1,150 @@
-/* ---- COLOR VARIABLES ---- */
-/* ------------------ GRAYS -------------------- */
+// Backroads brand palette. Each number is an approved Figma primitive.
 
-@gray-000: #F9FAFB;
-@gray-100: #F3F4F6;
-@gray-200: #E5E7EB;
-@gray-300: #D1D5DB;
-@gray-400: #9CA3AF;
-@gray-500: #6B7280;
-@gray-600: #4B5563;
+@gray-000: #f9fafb;
+@gray-100: #f3f4f6;
+@gray-200: #e5e7eb;
+@gray-300: #d1d5db;
+@gray-400: #9ca3af;
+@gray-500: #6b7280;
+@gray-600: #4b5563;
 @gray-700: #374151;
-@gray-800: #1F2937;
+@gray-800: #1f2937;
 @gray-900: #111827;
-
 @gray: @gray-500;
+.-gray { color: @gray; }
+.-gray-bg { background: @gray; }
 
-/* ------------------ REDS -------------------- */
+@big-sky-blue-000: #e8ebf0;
+@big-sky-blue-100: #d0d6e0;
+@big-sky-blue-200: #a1acc0;
+@big-sky-blue-300: #7182a0;
+@big-sky-blue-400: #425880;
+@big-sky-blue-500: #122e60;
+@big-sky-blue-600: #0f254d;
+@big-sky-blue-700: #0d2144;
+@big-sky-blue-800: #0a1a35;
+@big-sky-blue-900: #081327;
+@big-sky-blue: @big-sky-blue-500;
+@blue: @big-sky-blue;
+.-big-sky-blue, .-blue { color: @big-sky-blue; }
+.-big-sky-blue-bg, .-blue-bg { background: @big-sky-blue; }
 
-@red-000: #FEF2F2;
-@red-100: #FEE2E2;
-@red-200: #FECACA;
-@red-300: #FCA5A5;
-@red-400: #F87171;
-@red-500: #EF4444;
-@red-600: #DC2626;
-@red-700: #B91C1C;
-@red-800: #991B1B;
-@red-900: #7F1D1D;
+@camas-blue-000: #ecf2f8;
+@camas-blue-100: #d8e5f0;
+@camas-blue-200: #b1cae1;
+@camas-blue-300: #89afd1;
+@camas-blue-400: #6294c2;
+@camas-blue-500: #3a79b2;
+@camas-blue-600: #2f618f;
+@camas-blue-700: #29557d;
+@camas-blue-800: #204362;
+@camas-blue-900: #183148;
+@camas-blue: @camas-blue-500;
+.-camas-blue { color: @camas-blue; }
+.-camas-blue-bg { background: @camas-blue; }
 
-@red: @red-500;
+@timberline-green-000: #e8ecee;
+@timberline-green-100: #d0d9dc;
+@timberline-green-200: #a0b3b9;
+@timberline-green-300: #708d96;
+@timberline-green-400: #406773;
+@timberline-green-500: #10414f;
+@timberline-green-600: #0d3440;
+@timberline-green-700: #0c2e38;
+@timberline-green-800: #09242c;
+@timberline-green-900: #071a20;
+@timberline-green: @timberline-green-500;
+.-timberline-green { color: @timberline-green; }
+.-timberline-green-bg { background: @timberline-green; }
 
-/* ------------------ YELLOWS -------------------- */
+@sapphire-green-000: #e7efed;
+@sapphire-green-100: #cedfdb;
+@sapphire-green-200: #9cbeb7;
+@sapphire-green-300: #6a9d93;
+@sapphire-green-400: #387c6f;
+@sapphire-green-500: #065b4b;
+@sapphire-green-600: #05493c;
+@sapphire-green-700: #054035;
+@sapphire-green-800: #04332a;
+@sapphire-green-900: #03251e;
+@sapphire-green: @sapphire-green-500;
+@green: @sapphire-green;
+.-sapphire-green, .-green { color: @sapphire-green; }
+.-sapphire-green-bg, .-green-bg { background: @sapphire-green; }
 
-@yellow-000: #FFFBEB;
-@yellow-100: #FEF3C7;
-@yellow-200: #FDE68A;
-@yellow-300: #FCD34D;
-@yellow-400: #FBBF24;
-@yellow-500: #F59E0B;
-@yellow-600: #D97706;
-@yellow-700: #B45309;
-@yellow-800: #92400E;
-@yellow-900: #78350F;
+@huckleberry-000: #f0e7ec;
+@huckleberry-100: #e0cfd9;
+@huckleberry-200: #c19eb2;
+@huckleberry-300: #a26d8b;
+@huckleberry-400: #833c64;
+@huckleberry-500: #640b3d;
+@huckleberry-600: #500931;
+@huckleberry-700: #46082b;
+@huckleberry-800: #370722;
+@huckleberry-900: #280519;
+@huckleberry: @huckleberry-500;
+@purple: @huckleberry;
+.-huckleberry, .-purple { color: @huckleberry; }
+.-huckleberry-bg, .-purple-bg { background: @huckleberry; }
 
-@yellow: @yellow-500;
+@canyon-red-000: #f6e6e9;
+@canyon-red-100: #ecccd3;
+@canyon-red-200: #d999a6;
+@canyon-red-300: #c6667a;
+@canyon-red-400: #b3334d;
+@canyon-red-500: #a00020;
+@canyon-red-600: #80001a;
+@canyon-red-700: #700017;
+@canyon-red-800: #580012;
+@canyon-red-900: #40000d;
+@canyon-red: @canyon-red-500;
+@red: @canyon-red;
+.-canyon-red, .-red { color: @canyon-red; }
+.-canyon-red-bg, .-red-bg { background: @canyon-red; }
 
-/* ------------------ GREEMS -------------------- */
+@construction-orange-000: #fcedea;
+@construction-orange-100: #f9dbd4;
+@construction-orange-200: #f3b6a8;
+@construction-orange-300: #ed917c;
+@construction-orange-400: #e76c50;
+@construction-orange-500: #e04724;
+@construction-orange-600: #b4391d;
+@construction-orange-700: #9d321a;
+@construction-orange-800: #7c2814;
+@construction-orange-900: #5a1d0f;
+@construction-orange: @construction-orange-500;
+@orange: @construction-orange;
+.-construction-orange, .-orange { color: @construction-orange; }
+.-construction-orange-bg, .-orange-bg { background: @construction-orange; }
 
-@green-000: #ECFDF5;
-@green-100: #D1FAE5;
-@green-200: #A7F3D0;
-@green-300: #6EE7B7;
-@green-400: #34D399;
-@green-500: #10B981;
-@green-600: #059669;
-@green-700: #047857;
-@green-800: #065F46;
-@green-900: #064E3B;
+@larch-gold-000: #fcf4e8;
+@larch-gold-100: #f8e9d0;
+@larch-gold-200: #f0d3a0;
+@larch-gold-300: #e8bd70;
+@larch-gold-400: #e0a740;
+@larch-gold-500: #d89010;
+@larch-gold-600: #ad740d;
+@larch-gold-700: #98650c;
+@larch-gold-800: #775009;
+@larch-gold-900: #573a07;
+@larch-gold: @larch-gold-500;
+.-larch-gold { color: @larch-gold; }
+.-larch-gold-bg { background: @larch-gold; }
 
-@green: @green-500;
+@treasure-state-gold-000: #fef7e6;
+@treasure-state-gold-100: #fdeecd;
+@treasure-state-gold-200: #fbdc9b;
+@treasure-state-gold-300: #f9ca68;
+@treasure-state-gold-400: #f7b836;
+@treasure-state-gold-500: #f5a603;
+@treasure-state-gold-600: #c48503;
+@treasure-state-gold-700: #ac7503;
+@treasure-state-gold-800: #875c02;
+@treasure-state-gold-900: #624302;
+@treasure-state-gold: @treasure-state-gold-500;
+@yellow: @treasure-state-gold;
+.-treasure-state-gold, .-yellow { color: @treasure-state-gold; }
+.-treasure-state-gold-bg, .-yellow-bg { background: @treasure-state-gold; }
 
-/* ------------------ BLUES -------------------- */
-
-@blue-000: #EFF6FF;
-@blue-100: #DBEAFE;
-@blue-200: #BFDBFE;
-@blue-300: #93C5FD;
-@blue-400: #60A5FA;
-@blue-500: #3B82F6;
-@blue-600: #2563EB;
-@blue-700: #1D4ED8;
-@blue-800: #1E40AF;
-@blue-900: #1E3A8A;
-
-@blue: @blue-500;
-
-/* ------------------ PURPLES -------------------- */
-
-@purple-000: #EEF2FF;
-@purple-100: #E0E7FF;
-@purple-200: #C7D2FE;
-@purple-300: #A5B4FC;
-@purple-400: #818CF8;
-@purple-500: #6366F1;
-@purple-600: #4F46E5;
-@purple-700: #4338CA;
-@purple-800: #3730A3;
-@purple-900: #312E81;
-
-@purple: @purple-500;
-
-/* ------------------ Teals -------------------- */
-
-
-@teal-000: #f4faf9;
-@teal-100: #e9f5f3;
-@teal-200: #c7e6e0;
-@teal-300: #a5d7cd;
-@teal-400: #62b9a8;
-@teal-500: #1f9b82;
-@teal-600: #1c8c75;
-@teal-700: #177462;
-@teal-800: #135d4e;
-@teal-900: #0f4c40;
-
-@teal: @teal-500;
-
-/* ------------------ PINKS -------------------- */
-
-@pink-000: #FDF2F8;
-@pink-100: #FCE7F3;
-@pink-200: #FBCFE8;
-@pink-300: #F9A8D4;
-@pink-400: #F472B6;
-@pink-500: #EC4899;
-@pink-600: #DB2777;
-@pink-700: #BE185D;
-@pink-800: #9D174D;
-@pink-900: #831843;
-
-@pink: @pink-500;
-
-
-/* ---- COLOR CLASSES ---- */
-
-/* ------------------ COLORS -------------------- */
-.-gray {
-	color: @gray;
-}
-
-.-red {
-	color: @red;
-}
-
-.-yellow {
-	color: @yellow;
-}
-
-.-green {
-	color: @green;
-}
-
-.-blue {
-	color: @blue;
-}
-
-.-purple {
-	color: @purple;
-}
-
-.-pink {
-	color: @pink;
-}
-
-/* ------------------ BACKGROUND COLORS -------------------- */
-.-gray-bg {
-	background-color: @gray;
-}
-
-.-red-bg {
-	background-color: @red;
-}
-
-.-yellow-bg {
-	background-color: @yellow;
-}
-
-.-green-bg {
-	background-color: @green;
-}
-
-.-blue-bg {
-	background-color: @blue;
-}
-
-.-purple-bg {
-	background-color: @purple;
-}
-
-.-pink-bg {
-	background-color: @pink;
-}
+@instate-light-bg: #faf6f0;
+.-instate-light-bg { background: @instate-light-bg; }

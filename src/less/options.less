@@ -1,55 +1,46 @@
-// Pull in any fonts or icon libraries
-
-// Windfall Fonts
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-// Ionicons
-@import url('//code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css');
-.icon, .-icon {
-  font-family: 'Ionicons';
-}
-
-// Pull in Colors Here
 @import "colors";
 @import "shades";
 
-// Required Color Variables Here
-@primary: @purple;
-@accent: @purple-800;
+// Figma roles. Primitives stay available for fields that allow a named shade.
+@ink: @gray-900;
+@paper: @instate-light-bg;
+@line: @gray-300;
+@muted: @gray-600;
+@rust: @construction-orange-700;
+@blush: @construction-orange-000;
+@pine: @timberline-green-500;
+@sky: @big-sky-blue-500;
+@gold: @larch-gold-500;
+@mist: @gray-100;
+@forest: @sapphire-green-500;
+@plum: @huckleberry-500;
 
+// Orca theme contract. Primary uses a darker orange for text and inverse buttons.
+@primary: @rust;
+@accent: @construction-orange-800;
 @light: @gray-100;
-@dark: @gray-700;
-@black: black;
-@white: white;
-@link: @primary;
-@hover: @accent;
-@warning: @yellow;
-@danger: @red;
-@success: @green;
+@dark: @gray-800;
+@black: #000;
+@white: #fff;
+@link: @big-sky-blue;
+@hover: @rust;
+@warning: @larch-gold-800;
+@danger: @canyon-red;
+@success: @sapphire-green;
+@border-radius: 20px;
+@desktop: ~"(width > 1024px)";
+@mobile: ~"(max-width: 1024px)";
 
-// Device Settings
-@desktop: '(min-width: 1024px)';
-@mobile: '(max-width: 1024px)';
-
-// Fonts
-.main-font, .-main-font {
-  font-family: 'Nunito', sans-serif;
+// Hosts with licensed webfonts can supply the two CSS family tokens.
+@font-sans: "Montana Sans Variable", "Passenger Sans Regular", Arial, sans-serif;
+@font-serif: "Montana Serif Variable", "Bookmark Regular", Georgia, serif;
+@font-mono: "IBM Plex Mono", Consolas, monospace;
+:root {
+  --br-font-sans: @font-sans;
+  --br-font-serif: @font-serif;
+  --br-font-mono: @font-mono;
 }
-
-.serif, .-serif {
-  font-family: 'Playfair Display', serif;
-}
-
-body {
-  .-main-font;
-}
-
-// set to true to choose font ratio
-@minor-second: false;
-@major-second: false;
-@minor-third: true;
-@major-third: false;
-@perfect-fourth: false;
-@augmented-fourth: false;
-@perect-fifth: false;
-@golden-ratio: false;
+.main-font, .-main-font { font-family: var(--br-font-sans); }
+.serif, .-serif { font-family: var(--br-font-serif); }
+.-main-font-semibold { .-main-font(); font-weight: 600; }
+.icon, .-icon { font-family: "Ionicons", sans-serif; }

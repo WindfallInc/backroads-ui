@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import { access, readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Parser } from 'htmlparser2';
+import less from 'less';
+import { controls } from '../docs/data/controls.mjs';
+import { travel } from '../docs/data/travel.mjs';
+import { pilot } from '../docs/data/pilot.mjs';
+import { pages } from '../docs/data/pages.mjs';
+import { utilities } from '../docs/data/utilities.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = path.join(root, 'dist');
+const origin = 'https://backroads.example';
+const base = '/design-system/';
+const all = [...controls, ...travel, ...pilot];
+const manifest = JSON.parse(await readFile(path.join(root, 'docs/data/figma.json'), 'utf8'));
+const ids = new Set(all.map(item => item.figma));
+const errors = [];
+for (const design of manifest) {
+  if (!ids.has(design.figma)) errors.push('Missing Figma family ' + design.name + ' (' + design.figma + ')');
+}
+for (const [group, entries] of Object.entries({ controls, travel, pilot })) {
+  assert.equal(new Set(entries.map(i => i.id)).size, entries.length, 'Duplicate IDs in ' + group);
+  for (const item of entries) {
+    for (const prop of ['title', 'description', 'html', 'less', 'usage']) {
+      if (!item[prop]?.length) errors.push('Missing ' + prop + ' for ' + item.id);
+    }
+    for (const directory of ['components', 'previews']) {
+      await access(path.join(dist, directory, group + '-' + item.id + '.html'));
+    }
+  }
+}
+assert.equal(new Set(pages.map(p => p.id)).size, 7, 'Expected seven VisitMT page patterns');
+for (const page of pages) await access(path.join(dist, 'examples', page.id + '.html'));
+assert.ok(utilities.length > 0);
+
+const css = await readFile(path.join(dist, 'css/app.css'), 'utf8');
+assert.ok(!css.includes('construction-orange-550'));
+const fixture = ['@import (reference) "src/less/app.less";',
+  '.check-modifiers { .-flex-center(); .-padding-20(); .-rounded(); .focus-ring(); }',
+  '.check-corners { .nested-radius(24px; 8px); }',
+  ...all.map(i => '/* ' + i.id + ' */\n' + i.less),
+  ...utilities.map(i => '/* ' + i.name + ' */\n' + i.less)
+].join('\n');
+const sample = await less.render(fixture, { filename: path.join(root, 'backroads-doc-examples.less') });
+assert.match(sample.css, /border-radius:\s*16px/);
+
+async function files(rel = '') {
+  const contents = await readdir(path.join(dist, rel), { withFileTypes: true });
+  const tree = await Promise.all(contents.map(entry => {
+    const name = path.posix.join(rel, entry.name);
+    return entry.isDirectory() ? files(name) : [name];
+  }));
+  return tree.flat();
+}
+
+const inventory = new Set(await files());
+const documents = new Map();
+for (const filename of [...inventory].filter(n => n.endsWith('.html'))) {
+  const html = await readFile(path.join(dist, filename), 'utf8');
+  const anchors = new Set(), links = [];
+  const parser = new Parser({ onopentag(tag, attrs) {
+    if (attrs.id) {
+      if (anchors.has(attrs.id)) errors.push(filename + ' duplicate id ' + attrs.id);
+      anchors.add(attrs.id);
+    }
+    for (const key of ['src','href','poster']) {
+      const value = attrs[key];
+      if (!value || value.startsWith('data:') || value.startsWith('mailto:') || value.startsWith('tel:')) continue;
+      const target = new URL(value, origin + base + filename);
+      if (target.origin === origin) links.push({ value, target, tag });
+    }
+  } });
+  parser.end(html);
+  documents.set(filename, { anchors, links });
+}
+for (const [filename, { links }] of documents) {
+  for (const { target, value } of links) {
+    if (!target.pathname.startsWith(base)) { errors.push(filename + ' leaves the project base: ' + value); continue; }
+    const rel = decodeURIComponent(target.pathname.slice(base.length)).replace(/(^|\/)$/, '$1index.html');
+    if (!inventory.has(rel)) { errors.push(filename + ' missing ' + value); continue; }
+    const anchor = decodeURIComponent(target.hash.slice(1));
+    if (anchor && documents.has(rel) && !documents.get(rel).anchors.has(anchor)) errors.push(filename + ' missing anchor ' + value);
+  }
+}
+if (errors.length) throw new Error([...new Set(errors)].join('\n'));
+console.log(all.length + ' component records, ' + manifest.length + ' Figma families, ' + utilities.length +
+  ' utility references and ' + pages.length + ' page patterns. Compiled all component LESS examples and verified links across ' + documents.size + ' HTML files.');

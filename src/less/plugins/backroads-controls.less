@@ -1,0 +1,245 @@
+// Backroads controls. Import through app.less to use the Orca modifier and color layers.
+.br-control-type() {
+  .-main-font;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.br-control-focus() {
+  .focus-ring(@camas-blue, 2px, 2px);
+  box-shadow: 0 0 0 2px @white;
+}
+.br-pill() {
+  .-inline-flex;
+  .-rounded-full;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+.br-btn, .br-icon-button, .br-chip, .br-page, .br-tab, .br-plain-button {
+  .br-control-type();
+  .-pointer;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid transparent;
+  color: @gray-900;
+  background: transparent;
+  text-align: center;
+  text-decoration: none;
+}
+.br-btn {
+  .br-pill();
+  min-height: 3rem;
+  max-width: 100%;
+  padding: .5rem 1.25rem;
+  background: @gray-900;
+  border-color: @gray-900;
+  color: @white;
+  font-size: .875rem;
+  font-weight: 700;
+  &:visited { color: @white; }
+  &:hover { color: @white; background: @gray-700; border-color: @gray-700; }
+  &:active { color: @white; background: @black; }
+  &--secondary {
+    .-white-bg;
+    color: @gray-900; border-color: @gray-500;
+    &:visited, &:hover { color: @gray-900; }
+    &:hover { background: @gray-100; }
+  }
+  &--accent {
+    background: @construction-orange-700; border-color: @construction-orange-700;
+    &:hover { background: @construction-orange-800; border-color: @construction-orange-800; }
+    &:active { background: @construction-orange-900; border-color: @construction-orange-900; }
+  }
+  &--compact { min-height: 2.5rem; padding-inline: 1rem; }
+  &--roomy { min-height: 3.5rem; padding-inline: 1.5rem; }
+}
+.br-icon-button, .br-page {
+  .br-pill();
+  .-white-bg;
+  border-color: @gray-500;
+  min-width: 2.75rem; min-height: 2.75rem; padding: .375rem;
+  &:hover { background: @gray-100; color: @gray-900; }
+}
+.br-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.br-link, .br-plain-button {
+  .-inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-height: 1.5rem;
+  padding: .125rem .25rem;
+  color: @big-sky-blue;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  font-weight: 700;
+  &:hover { color: @camas-blue-700; background: transparent; }
+}
+.br-link:visited { color: @huckleberry; }
+.br-badge, .br-chip {
+  .br-pill();
+  font-size: .9375rem;
+  line-height: 1.3;
+  min-height: 2rem;
+  padding: .25rem .75rem;
+  color: @gray-900;
+  background: @instate-light-bg;
+}
+.br-badge--season { background: @larch-gold-100; }
+.br-badge--location { background: @camas-blue-100; }
+.br-badge--notice { background: @canyon-red-100; }
+.br-chip {
+  .-white-bg;
+  min-height: 2.5rem;
+  border: 1px solid @gray-500; font-weight: 700;
+  &:hover { color: @gray-900; background: @gray-100; }
+  &[aria-pressed="true"] { color: @white; background: @gray-900; border-color: @gray-900; }
+  &[aria-pressed="true"]::before { content: ''; width: .65em; height: .32em; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+}
+.br-stack, .br-field, .br-group {
+  .-flex;
+  flex-direction: column; align-items: flex-start;
+  min-width: 0; gap: .5rem;
+}
+.br-field, .br-group { max-width: 100%; width: 20rem; margin: 0; border: 0; padding: 0; }
+.br-group legend, .br-label, label.br-label {
+  .br-control-type();
+  color: @gray-900;
+  font-weight: 700; font-size: .875rem; line-height: 1.35;
+  margin: 0; padding: 0;
+}
+.br-field small, .br-hint { color: @gray-600; font-size: .9375rem; line-height: 1.4; }
+.br-field .br-error { color: @canyon-red; font-size: .9375rem; }
+.br-field input.br-input, .br-field select.br-input, .br-field textarea.br-input {
+  .br-control-type();
+  .-white-bg;
+  display: block; width: 100%; min-width: 0; min-height: 3rem; padding: .625rem .75rem;
+  margin: 0; box-sizing: border-box;
+  border: 1px solid @gray-500; border-radius: .5rem; color: @gray-900; box-shadow: none;
+  &::placeholder { color: @gray-600; opacity: 1; }
+  &[aria-invalid="true"] { border: 2px solid @canyon-red; }
+  &:focus-visible { .br-control-focus(); }
+}
+.br-field select.br-input {
+  appearance: none;
+  padding-inline-end: 2.75rem;
+  background: @white url('../assets/controls/chevron.svg') right .875rem center / 1rem 1rem no-repeat;
+}
+.br-field textarea.br-input { resize: vertical; min-height: 6.5rem; }
+.br-field .br-search-box {
+  .-relative; width: 100%;
+  input.br-input { padding-inline-start: 2.5rem; }
+  > .br-icon { position: absolute; inset-inline-start: .75rem; inset-block-start: .875rem; pointer-events: none; }
+}
+.br-row { .-inline-flex; align-items: center; flex-wrap: wrap; gap: .625rem; max-width: 100%; }
+.br-check {
+  .br-control-type(); .-inline-flex; .-pointer;
+  align-items: center; gap: .625rem; min-height: 2.75rem; color: @gray-900;
+  input[type="checkbox"], input[type="radio"] {
+    .-relative;
+    appearance: auto; -webkit-appearance: auto;
+    width: 1.25rem; height: 1.25rem; border: 0; padding: 0; margin: 0;
+    box-shadow: none; accent-color: @big-sky-blue; background: transparent;
+    &::after { content: none; }
+    &:focus-visible { .br-control-focus(); }
+  }
+  input[type="checkbox"][role="switch"] {
+    appearance: none; -webkit-appearance: none;
+    display: inline-block; width: 2.75rem; height: 1.5rem; border-radius: 1rem;
+    border: 1px solid @gray-600; background: @white;
+    &::after { content: ''; position: absolute; inset: .1875rem auto auto .1875rem; width: 1rem; height: 1rem; border: none; border-radius: 50%; background: @gray-600; }
+    &:checked { background: @big-sky-blue; border-color: @big-sky-blue; }
+    &:checked::after { inset-inline-start: 1.375rem; background: @white; }
+  }
+}
+.br-segments {
+  .-inline-flex; flex-wrap: wrap; border-radius: .75rem; padding: .25rem; background: @gray-100;
+  label { .br-control-type(); .-relative; .-pointer; margin: 0; flex: 1 0 auto; }
+  input { .-sr-only; }
+  span { .-flex-center; gap: .25rem; min-height: 2.25rem; padding: .25rem .75rem; border-radius: .5rem; color: @gray-900; font-size: .9375rem; }
+  input:checked + span { background: @gray-900; color: @white; text-decoration: underline; }
+  input:focus-visible + span { .br-control-focus(); }
+  &--mode {
+    background: @instate-light-bg; border: 1px solid @gray-300; border-radius: 1.5rem;
+    span { min-height: 2.5rem; border-radius: 1.25rem; }
+    input:checked + span { color: @gray-900; background: @larch-gold; }
+    input[value="snow"]:checked + span { background: @camas-blue-100; }
+  }
+}
+.br-alert, .br-toast {
+  .-flex; .-white; align-items: flex-start; gap: .75rem; padding: 1rem; border-radius: .75rem;
+  width: fit-content; max-width: 100%; box-sizing: border-box; background: @big-sky-blue;
+  p { margin: .25rem 0 0; font-size: .9375rem; line-height: 1.4; color: inherit; }
+  strong { color: inherit; }
+}
+.br-alert--success { background: @sapphire-green; }
+.br-alert--caution { background: @larch-gold-100; color: @gray-900; }
+.br-alert--error { background: @canyon-red; }
+.br-toast { align-items: center; background: @gray-900; }
+.br-toast .br-plain-button { color: @white; }
+.br-disclosure {
+  .-white-bg;
+  border: 1px solid @gray-500; border-radius: .5rem; max-width: 100%; width: 21.5rem;
+  > summary { .-flex; .-pointer; justify-content: space-between; align-items: center; gap: .75rem; padding: 1rem; min-height: 2.75rem; font-weight: 700; list-style: none; }
+  > summary::-webkit-details-marker { display: none; }
+  > summary::after { content: ''; width: 18px; height: 18px; flex: 0 0 18px; background: url('../assets/controls/open.svg') center no-repeat; }
+  &[open] > summary::after { background-image: url('../assets/controls/subtract.svg'); }
+  > :where(div,p) { padding: 0 1rem 1rem; margin: 0; }
+}
+.br-pagination { .-inline-flex; flex-wrap: wrap; gap: .25rem; }
+.br-page { min-width: 2.5rem; min-height: 2.5rem; }
+.br-page[aria-current="page"] { color: @white; background: @gray-900; text-decoration: underline; }
+.br-progress { display: block; width: 18rem; max-width: 100%; height: .75rem; accent-color: @sapphire-green; }
+.br-skeleton { .-flex; align-items: center; gap: .75rem; padding: .75rem; background: @white; border: 1px solid @gray-300; border-radius: .75rem; width: min(19.5rem,100%); }
+.br-skeleton__image, .br-skeleton__line { display: block; background: @gray-200; border-radius: .375rem; }
+.br-skeleton__image { width: 3rem; height: 3rem; }
+.br-skeleton__lines { display: grid; gap: .5rem; flex: 1; }
+.br-skeleton__line { height: .625rem; &:last-child { width: 65%; } }
+.br-crumbs { .-inline-flex; flex-wrap: wrap; align-items: center; gap: .375rem; margin: 0; padding: 0; list-style: none; }
+.br-crumbs li { display: inline-flex; align-items: center; gap: .375rem; }
+.br-crumbs li + li::before { content: ''; width: 12px; height: 12px; background: url('../assets/controls/trail.svg') center/contain no-repeat; }
+@media (max-width: 35rem) { .br-crumbs li:not(:nth-last-child(2)) { display: none; } .br-crumbs li:nth-last-child(2)::before { transform: rotate(180deg); } }
+.br-tabs { max-width: 100%; }
+.br-tabs [role="tablist"] { .-flex; flex-wrap: wrap; gap: .125rem; border-bottom: 1px solid @gray-300; }
+.br-tab { min-height: 3rem; padding: .375rem .875rem; border-radius: 0; border-bottom: 3px solid transparent; }
+.br-tab:hover { background: @gray-100; color: @gray-900; }
+.br-tab[aria-selected="true"] { font-weight: 700; border-bottom-color: @gray-900; }
+.br-tabs [role="tabpanel"] { padding: .75rem .25rem; }
+.br-tip { .-relative; .-inline-block; }
+.br-tip__body {
+  position: absolute; z-index: 3; inset-inline-start: 0; bottom: 100%; width: max-content; max-width: min(13rem,75vw);
+  padding: .625rem; color: @white; background: @gray-900; border-radius: .5rem; font-size: .9375rem;
+}
+.br-tip--below .br-tip__body { bottom: auto; top: 100%; }
+.br-dialog__heading { .-flex; align-items: center; justify-content: space-between; width: 100%; gap: .75rem; }
+.br-dialog {
+  box-sizing: border-box; position: fixed; inset: 0; margin: auto; height: fit-content;
+  width: min(27rem, calc(100vw - 2rem)); max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto;
+  padding: clamp(1rem,4vw,1.75rem); border: 1px solid @gray-500; border-radius: 1rem; color: @gray-900; background: @white;
+  &::backdrop { background: fade(@gray-900,65%); }
+  &:not([open]) { display: none; }
+  h3 { margin: 0; color: @gray-900; }
+  .br-stack { gap: 1rem; }
+}
+@media (max-width: 40rem) {
+  .br-sheet { inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 100%; padding-bottom: max(1rem,env(safe-area-inset-bottom)); border-radius: 1rem 1rem 0 0; }
+}
+.br-suggestions { .-relative; max-width: 26rem; width: 100%; }
+.br-suggestions [role="listbox"] { max-height: 16rem; overflow: auto; border: 1px solid @gray-500; border-radius: .75rem; padding: .375rem; background: @white; }
+.br-suggestions [role="option"] { .-flex; .-pointer; align-items: center; gap: .5rem; min-height: 2.25rem; padding: .375rem .5rem; border-radius: .375rem; color: @gray-900; }
+.br-suggestions [role="option"][aria-selected="true"] { background: @camas-blue-100; text-decoration: underline; }
+.br-option-group { color: @gray-600; font-size: .875rem; }
+.br-resource { .-inline-flex; align-items: center; gap: .75rem; padding: .875rem; max-width: 100%; border: 1px solid @gray-500; border-radius: .625rem; text-decoration: none; color: @gray-900; }
+.br-resource strong { display: block; text-decoration: underline; }
+.br-resource small { display: block; color: @gray-600; font-size: .9375rem; }
+.br-resource > .br-icon:last-child { margin-inline-start: auto; }
+:is(.br-btn,.br-icon-button,.br-chip,.br-link,.br-page,.br-tab,.br-plain-button,.br-resource,.br-disclosure > summary,.br-tabs [role="tabpanel"]):focus-visible { .br-control-focus(); }
+:is(.br-btn,.br-icon-button,.br-chip,.br-page,.br-tab,.br-input):disabled { color: @gray-600; background: @gray-100; border-color: @gray-400; cursor: not-allowed; }
+[x-cloak] { display: none !important; }
+@media (forced-colors: active) {
+  .br-btn, .br-icon-button, .br-chip, .br-page, .br-tab { border: 1px solid ButtonText; }
+  .br-segments input:checked + span, .br-tab[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+  .br-check input[type="checkbox"][role="switch"] { appearance: auto; }
+}

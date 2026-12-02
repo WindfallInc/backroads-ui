@@ -1,0 +1,5 @@
+html,body.doc-preview-body {min-height:0;margin:0;}
+body.doc-preview-body {background:#fff;}
+#doc-specimen {display:flow-root;box-sizing:border-box;min-width:0;padding:clamp(.75rem,3vw,2rem);margin:0;}
+#doc-specimen img {max-width:100%;}
+@media (max-width:420px) {#doc-specimen {padding:.75rem;}}

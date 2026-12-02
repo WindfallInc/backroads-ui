@@ -1,334 +1,73 @@
+// Orca's CSS grid. A span describes a direct child of this grid only.
+@orca-span-names: one, two, three, four, five, six, seven, eight, nine, ten,
+                  eleven, twelve, thirteen, fourteen, fifteen, sixteen;
+
+// Resolve each possible span at compile time. Nested grids reset these inherited
+// values so a 7-track child and a 16-track parent can use the same class names.
+.grid-capacity(@tracks; @index: 1) when (@index <= length(@orca-span-names)) {
+  --orca-span-@{index}: min(@index, @tracks);
+  .grid-capacity(@tracks; (@index + 1));
+}
+
+.grid-spans(@prefix: ~""; @index: 1) when (@index <= length(@orca-span-names)) {
+  @name: extract(@orca-span-names, @index);
+  > .@{prefix}@{name} {
+    // Clamp to the active grid to avoid generating implicit tracks.
+    grid-column: span ~"var(--orca-span-@{index})";
+  }
+  .grid-spans(@prefix; (@index + 1));
+}
+
 .box-grid, .row\:grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-column-gap: .25em;
-    grid-row-gap: .25em;
-    margin: auto;
-    width: 100%;
-    max-width: 1500px;
+  --orca-tracks: 12;
+  .grid-capacity(12);
+  display: grid;
+  grid-template-columns: repeat(var(--orca-tracks), minmax(0, 1fr));
+  gap: .25em;
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
 
-    .-width-90 {
-        width: 90vw;
-    }
+  &.-narrow { max-width: 1200px; }
+  &.-wide { max-width: 1800px; }
+  &.-sixteen { --orca-tracks: 16; .grid-capacity(16); }
+  &.-ten { --orca-tracks: 10; .grid-capacity(10); }
+  &.-seven { --orca-tracks: 7; .grid-capacity(7); }
 
-    .row\:grid {
-        width: 100%;
-    }
+  &.-gap-0   { gap: 0; }
+  &.-gap-50  { gap: .5em; }
+  &.-gap-75  { gap: .75em; }
+  &.-gap-100 { gap: 1em; }
+  &.-gap-200 { gap: 2em; }
+  &.-gap-300 { gap: 3em; }
+  &.-gap-400 { gap: 4em; }
+  &.-gap-500 { gap: 5em; }
 
-    &.-narrow {
-        max-width: 1200px;
-    }
-
-    &.-wide {
-        max-width: 1800px;
-    }
-
-    &.-gap-0 {
-        grid-column-gap: 0;
-        grid-row-gap: 0;
-    }
-
-    &.-gap-50 {
-        grid-column-gap: .5em;
-        grid-row-gap: .5em;
-    }
-
-    &.-gap-75 {
-        grid-column-gap: .75em;
-        grid-row-gap: .75em;
-    }
-
-    &.-gap-100 {
-        grid-column-gap: 1em;
-        grid-row-gap: 1em;
-    }
-
-    &.-gap-200 {
-        grid-column-gap: 2em;
-        grid-row-gap: 2em;
-    }
-
-    &.-gap-300 {
-        grid-column-gap: 3em;
-        grid-row-gap: 3em;
-    }
-
-    &.-gap-400 {
-        grid-column-gap: 4em;
-        grid-row-gap: 4em;
-    }
-
-    &.-gap-500 {
-        grid-column-gap: 5em;
-        grid-row-gap: 5em;
-    }
-
-    &.-sixteen {
-        grid-template-columns: repeat(16, 1fr);
-    }
-
-    &.-ten {
-        grid-template-columns: repeat(10, 1fr);
-    }
-
-    &.-seven {
-        grid-template-columns: repeat(7, 1fr);
-    }
-
-    .column, .columns, .column:first-child, .columns:first-child {
-        all: unset;
-     }
-
-    .one {
-        grid-column: span 1;
-    }
-    .two {
-        grid-column: span 2;
-    }
-    .three {
-        grid-column: span 3;
-    }
-
-    .four {
-        grid-column: span 4;
-    }
-
-    .five {
-        grid-column: span 5;
-    }
-
-    .six {
-        grid-column: span 6;
-    }
-
-    .seven {
-        grid-column: span 7;
-    }
-
-    .eight {
-        grid-column: span 8;
-    }
-
-    .nine {
-        grid-column: span 9;
-    }
-
-    .ten {
-        grid-column: span 10;
-    }
-
-    .eleven {
-        grid-column: span 11;
-    }
-
-    .twelve {
-        grid-column: span 12;
-    }
-
-    .thirteen {
-        grid-column: span 9;
-    }
-
-    .fourteen {
-        grid-column: span 10;
-    }
-
-    .fifteen {
-        grid-column: span 11;
-    }
-
-    .sixteen {
-        grid-column: span 12;
-    }
+  > * { min-inline-size: 0; }
+  > .column, > .columns { float: none; width: auto; margin-inline: 0; }
+  > .-width-90 { width: 90vw; max-width: 100%; }
+  .grid-spans();
 }
 
 @media (max-width: 1820px) {
-    .box-grid, .row\:grid {
-        &.-wide {
-            .-padding-horizontal;
-        }
-    }
+  .box-grid.-wide, .row\:grid.-wide { .-padding-horizontal(); }
 }
-
 @media (max-width: 1220px) {
-    .box-grid, .row\:grid {
-        .-padding-horizontal;
-
-        &.-wide {
-            .-padding-horizontal;
-        }
-    }
+  .box-grid, .row\:grid { .-padding-horizontal(); }
 }
-
 @media (max-width: 1024px) {
-
-    .box-grid, .row\:grid {
-        padding: 0 20px;
-
-        &.-gap-0,
-        &.-gap-50,
-        &.-gap-75,
-        &.-gap-100,
-        &.-gap-200,
-        &.-gap-300,
-        &.-gap-400,
-        &.-gap-500 {
-            grid-column-gap: 0;
-            grid-row-gap: 0;
-        }
-
-        .one,
-        .two,
-        .three,
-        .four,
-        .five,
-        .six,
-        .seven,
-        .eight,
-        .nine,
-        .ten,
-        .eleven,
-        .twelve,
-        .thirteen,
-        .fourteen,
-        .fifteen,
-        .sixteen {
-            grid-column: span 12;
-        }
-
-        .md\: {
-            &one {
-                grid-column: span 1;
-            }
-            &two {
-                grid-column: span 2;
-            }
-            &three {
-                grid-column: span 3;
-            }
-
-            &four {
-                grid-column: span 4;
-            }
-
-            &five {
-                grid-column: span 5;
-            }
-
-            &six {
-                grid-column: span 6;
-            }
-
-            &seven {
-                grid-column: span 7;
-            }
-
-            &eight {
-                grid-column: span 8;
-            }
-
-            &nine {
-                grid-column: span 9;
-            }
-
-            &ten {
-                grid-column: span 10;
-            }
-
-            &eleven {
-                grid-column: span 11;
-            }
-
-            &twelve {
-                grid-column: span 12;
-            }
-
-            &thirteen {
-                grid-column: span 9;
-            }
-
-            &fourteen {
-                grid-column: span 10;
-            }
-
-            &fifteen {
-                grid-column: span 11;
-            }
-
-            &sixteen {
-                grid-column: span 12;
-            }
-        }
+  .box-grid, .row\:grid {
+    // Orca removes explicit gap modifiers in stacked layouts.
+    &[class*="-gap-"] { gap: 0; }
+    .stack-cells(@i: 1) when (@i <= length(@orca-span-names)) {
+      @name: extract(@orca-span-names, @i);
+      > .@{name} { grid-column: 1 / -1; }
+      .stack-cells((@i + 1));
     }
+    .stack-cells();
+    .grid-spans(~"md\:");
+  }
 }
-
-
 @media (max-width: 768px) {
-
-    .box-grid, .row\:grid {
-
-        .sm\: {
-            &one {
-                grid-column: span 1;
-            }
-            &two {
-                grid-column: span 2;
-            }
-            &three {
-                grid-column: span 3;
-            }
-
-            &four {
-                grid-column: span 4;
-            }
-
-            &five {
-                grid-column: span 5;
-            }
-
-            &six {
-                grid-column: span 6;
-            }
-
-            &seven {
-                grid-column: span 7;
-            }
-
-            &eight {
-                grid-column: span 8;
-            }
-
-            &nine {
-                grid-column: span 9;
-            }
-
-            &ten {
-                grid-column: span 10;
-            }
-
-            &eleven {
-                grid-column: span 11;
-            }
-
-            &twelve {
-                grid-column: span 12;
-            }
-
-            &thirteen {
-                grid-column: span 9;
-            }
-
-            &fourteen {
-                grid-column: span 10;
-            }
-
-            &fifteen {
-                grid-column: span 11;
-            }
-
-            &sixteen {
-                grid-column: span 12;
-            }
-        }
-    }
+  .box-grid, .row\:grid { .grid-spans(~"sm\:"); }
 }

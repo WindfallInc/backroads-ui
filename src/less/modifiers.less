@@ -39,37 +39,21 @@
 	background: @primary;
 }
 
-.-dark-hover:hover {
-	color: @dark;
-}
+.-dark-hover { &:hover { color: @dark; } }
 
-.-light-hover:hover {
-	color: @light;
-}
+.-light-hover { &:hover { color: @light; } }
 
-.-white-hover:hover {
-	color: @white;
-}
+.-white-hover { &:hover { color: @white; } }
 
-.-primary-hover:hover {
-	color: @primary;
-}
+.-primary-hover { &:hover { color: @primary; } }
 
-.-dark-bg-hover:hover {
-	background: @dark;
-}
+.-dark-bg-hover { &:hover { background: @dark; } }
 
-.-light-bg-hover:hover {
-	background: @light;
-}
+.-light-bg-hover { &:hover { background: @light; } }
 
-.-white-bg-hover:hover {
-	background: @white;
-}
+.-white-bg-hover { &:hover { background: @white; } }
 
-.-primary-bg-hover:hover {
-	background: @primary;
-}
+.-primary-bg-hover { &:hover { background: @primary; } }
 
 .-gradient-fade-up {
     background: linear-gradient(180deg,#fff 0,#f0f0f0);
@@ -86,74 +70,49 @@
 }
 
 /* ------------------ NOTIFIERS -------------------- */
-.-warning {
-	color: @warning;
-}
+.-warning { color: @warning; }
+.-danger { color: @danger; }
+.-success { color: @success; }
+.-warning-bg { background: @warning; }
+.-danger-bg { background: @danger; }
+.-success-bg { background: @success; }
 
-.-danger {
-	color: @danger;
+.state-border(@color; @opacity: 25%) {
+  border: 1px solid @color;
+  box-shadow: 0 0 0 4px fade(@color, @opacity);
 }
-
-.-success {
-	color: @success;
+// The inner white line stays visible over imagery. Forced colors use the outline.
+.focus-ring(@color: @camas-blue; @width: 2px; @offset: 2px) {
+  outline: @width solid @color;
+  outline-offset: @offset;
+  box-shadow: 0 0 0 @offset @white;
+  @media (forced-colors: active) { outline-color: Highlight; }
 }
-
-.-warning-bg {
-	background: @warning;
-}
-
-.-danger-bg {
-	background: @danger;
-}
-
-.-success-bg {
-	background: @success;
-}
-
-.-has-error, .-danger {
-	border: 1px solid @danger;
-	-webkit-box-shadow: 0px 0px 0px 4px fade(@danger, 25%);
-	-moz-box-shadow: 0px 0px 0px 4px fade(@danger, 25%);
-	box-shadow: 0px 0px 0px 4px fade(@danger, 25%);
-}
-
-.-focus, .-on-focus:focus {
-	outline: none;
-	border: 1px solid @primary;
-	box-shadow: 0px 0px 0px 4px fade(@primary, 25%);
-}
-
-.-hover, .-on-hover:hover {
-	border: 1px solid @light;
-	outline: none;
-	box-shadow: 0px 0px 0px 4px fade(@light, 50%);
-}
-
-.-success, .-on-hover-success:hover {
-	border: 1px solid @success;
-	outline: none;
-	box-shadow: 0px 0px 0px 4px fade(@success, 25%);
-}
-
-.-warning, .-on-hover-warning:hover {
-	border: 1px solid @warning;
-	outline: none;
-	box-shadow: 0px 0px 0px 4px fade(@warning, 25%);
-}
+.-has-error, .-danger { .state-border(@danger); }
+.-focus { border: 1px solid @camas-blue; .focus-ring(); }
+.-on-focus { &:focus { .-focus(); } }
+.-hover { .state-border(@primary; 50%); }
+.-on-hover { &:hover { .-hover(); } }
+.-success { .state-border(@success); }
+.-on-hover-success { &:hover { .state-border(@success); } }
+.-warning { .state-border(@warning); }
+.-on-hover-warning { &:hover { .state-border(@warning); } }
 
 /* ------------------ LAYOUT -------------------- */
 .-flex {
 	display: flex;
+	.column, .columns { margin: auto; }
 }
+
+.-just-flex { display: flex; }
+.-flex-top { display: flex; align-items: flex-start; }
+.-align-stretch { align-items: stretch; }
+.-align-end { align-content: flex-end; align-items: flex-end; }
 
 .-inline-flex {
 	display: inline-flex;
 }
 
-.-flex .columns,
-.-flex .column {
-	margin: auto;
-}
 
 .-flex-center {
 	display: flex;
@@ -166,14 +125,12 @@
 }
 
 .-sticky {
-    position: sticky;
-    top: 175px;
+  position: sticky;
+  top: 175px;
+  @media @mobile { position: static; }
 }
 
-hr.clearfix {
-	border: none;
-	opacity: 0;
-}
+hr.clearfix { border: none; opacity: 0; }
 
 .-relative {
 	position: relative;
@@ -192,7 +149,7 @@ hr.clearfix {
 }
 
 .-wide {
-	max-width: 90vw;
+	max-width: 2200px;
 }
 
 .-centering {
@@ -227,69 +184,70 @@ hr.clearfix {
 }
 
 .-thin, .-weight-thin, .-weight-100 {
-	font-variation-settings:'wght' 100;
+	font-weight: 100;
 }
 
 .-weight-light, .-weight-300 {
-	font-variation-settings:'wght' 200;
+	font-weight: 200;
 }
 
 .-weight-regular, .-weight-400 {
-	font-variation-settings:'wght' 400;
+	font-weight: 400;
 }
 
 .-weight-medium, .-weight-500 {
-	font-variation-settings:'wght' 500;
+	font-weight: 500;
 }
 
 .-weight-600 {
-	font-variation-settings:'wght' 600;
+	font-weight: 600;
 }
 
 .-bold, .-weight-bold, .-weight-700 {
-	font-variation-settings:'wght' 700;
+	.-main-font-semibold();
 }
 
 .-weight-black, .-weight-900 {
-	font-variation-settings:'wght' 900;
+	font-family: "Montana Sans Variable", "Passenger Sans Black", Arial, sans-serif;
+	font-weight: 900;
 }
 
-.-mini {
-	font-size: 11px;
+.-mini, p.-mini {
+	font-size: 0.6875rem;
 }
 
 .-small {
-	font-size: 13px;
+	font-size: 0.8125rem;
 }
 
 .-smaller {
-	font-size: 14px;
+	font-size: 0.875rem;
 }
 
 .-regular {
-	font-size: 16px;
-	line-height: 21px;
+	font-size: 1rem;
+	line-height: 1.3125rem;
 }
 
 .-medium {
-	font-size: 18px;
-	line-height: 25px;
+	font-size: 1.125rem;
+	line-height: 1.5625rem;
 }
 
 .-big {
-	font-size: 20px;
+	font-size: 1.25rem;
 }
 
 .-bigger {
-	font-size: 24px;
+	font-size: 1.5rem;
 }
 
 .-large {
-	font-size: 48px;
+	font-size: 3rem;
 }
 
 .-huge {
-	font-size: 80px;
+	font-size: 5rem;
 }
 .-size-25 {
 	font-size: .25em;
@@ -378,9 +336,7 @@ hr.clearfix {
 	text-align: center;
 }
 
-span.-center {
-	display: block;
-}
+.-center { span& { display: block; } }
 
 .-align-left {
 	text-align: left;
@@ -429,11 +385,6 @@ span.-center {
     left: 0;
 }
 
-.-flex-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 
 /* ------------------ ELEMENT STYLES -------------------- */
 .-transition {
@@ -475,19 +426,13 @@ span.-center {
 	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#4f000000', endColorstr='#00000000',GradientType=1 );
 }
 
-.-sticky {
-    position: sticky;
-    top: 175px;
-}
+
 
 .-blur {
 	backdrop-filter: blur(10px);
 }
 
-hr.clearfix {
-	border: none;
-	opacity: 0;
-}
+
 
 .-opacity-0 {
 	opacity: 0;
@@ -923,11 +868,8 @@ hr.clearfix {
 /* ------------------ EVENT MODIFIERS -------------------- */
 
 .-hidden {
-    display: none;
-}
-
-.-hidden.active {
-	display: block;
+  display: none;
+  &.active { display: block; }
 }
 
 .-pointer {
@@ -1015,6 +957,11 @@ hr.clearfix {
 	border-radius: 50%;
 }
 
+// Measure inset from the outer edge, including border and padding.
+.nested-radius(@outer-radius; @inset) {
+  border-radius: max(0px, (@outer-radius - @inset));
+}
+
 /* ------------------ TRANSFORMS -------------------- */
 .-rotate-45 {
 	transform: rotate(45deg);
@@ -1039,10 +986,11 @@ hr.clearfix {
 /* ------------------ WIDTH -------------------- */
 
 .row.-wide {
-    max-width: 90vw;
+    max-width: 2200px;
 }
 
 
+/* ------------------ OVERLAYS -------------------- */
 .-overlay {
     position: absolute;
     top: 0;
@@ -1066,17 +1014,22 @@ hr.clearfix {
 
 /* ------------------ RESPONSIVE -------------------- */
 .-no-mobile, .-hidden-mobile, .-only-desktop {
-	display: block;
+  display: block;
+  @media @mobile { display: none; }
 }
-
 .-no-mobile-flex, .-hidden-mobile-flex, .-only-desktop-flex {
-	display: flex;
+  display: flex;
+  @media @mobile { display: none; }
 }
-
-.-no-desktop, .-hidden-desktop, .-only-mobile, .-no-desktop-flex, .-hidden-desktop-flex, .-only-mobile-flex {
-	display: none;
+.-no-desktop, .-hidden-desktop, .-only-mobile {
+  display: none;
+  @media @mobile { display: block; }
 }
-
+.-no-desktop-flex, .-hidden-desktop-flex, .-only-mobile-flex {
+  display: none;
+  @media @mobile { display: flex; }
+}
+/* ------------------ LISTS -------------------- */
 .-disc {
 	list-style: disc outside;
 	margin-left: 25px;

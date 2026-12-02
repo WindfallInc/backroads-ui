@@ -1,29 +1,26 @@
+// Backroads follows Orca's options, base, modifiers, plugins, custom and mobile layers.
 @import "options";
 @import "base";
 @import "modifiers";
 
-/* Plugins */
 @import "plugins/flex";
-@import "plugins/forms";
-@import "plugins/tables";
-@import "plugins/buttons";
-@import "plugins/alerts";
-@import "plugins/cards";
-@import "plugins/animations";
-@import "plugins/gutenberg";
 @import "plugins/grid";
+// Preserve the optional Orca skins for existing templates without styling every
+// native form or button on a new Pilot page.
+.orca-legacy {
+  @import "plugins/forms";
+  @import "plugins/tables";
+  @import "plugins/buttons";
+  @import "plugins/alerts";
+  @import "plugins/cards";
+  @import "plugins/gutenberg";
+}
+@import "plugins/animations";
 @import "plugins/navigation";
-
-/* Custom Styles */
 @import "style";
-
-/* Mobile Styles */
-/* Breakpoints in file */
 @import "mobile";
 
-
-/* Uncomment to enable Dark Mode styles
-@media (prefers-color-scheme: dark) {
-	@import "plugins/dark";
-}
-*/
+@import "plugins/backroads-controls";
+@import "plugins/backroads-travel";
+@import "plugins/backroads-pilot";
+@import "plugins/backroads-pages";

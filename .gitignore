@@ -1,3 +1,17 @@
 node_modules
 **/.DS_Store
 *.codekit3
+
+# The website is built from docs/ and published by the Pages workflow.
+/dist/*
+!/dist/css/
+!/dist/js/
+!/dist/assets/
+/dist/css/*
+!/dist/css/app.css
+/dist/assets/*
+!/dist/assets/controls/
+!/dist/assets/travel/
+!/dist/assets/pilot/
+/test-results/
+/playwright-report/

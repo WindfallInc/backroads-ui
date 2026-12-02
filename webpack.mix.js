@@ -1,5 +1,7 @@
-let mix = require('laravel-mix');
+const mix = require('laravel-mix');
 
-mix.less('src/less/app.less', 'dist/css').sourceMaps(true, 'source-map');
-
-// mix.js('src/app.js', 'dist').setPublicPath('dist');
+mix.setPublicPath('dist')
+  .options({ processCssUrls: false })
+  .less('src/less/app.less', 'css/app.css')
+  .js('src/app.js', 'js/backroads.js')
+  .disableNotifications();

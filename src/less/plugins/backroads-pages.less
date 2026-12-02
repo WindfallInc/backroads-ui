@@ -1,0 +1,97 @@
+// Composition shared by the seven Pilot templates. Card, form and interaction styles belong to the component plugins.
+.br-example-body { margin: 0; }
+.br-page-scroll { min-inline-size: 0; }
+.br-example {
+  color: @gray-900;
+  background: @white;
+  overflow-wrap: anywhere;
+  :is(p, ul, ol, address) { line-height: 1.55; }
+  address { font-style: normal; }
+}
+.br-page-wrap {
+  box-sizing: border-box;
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.75rem);
+}
+.br-page-band {
+  .-block();
+  padding-block: clamp(1.75rem, 4.4vw, 4rem);
+  &--compact { padding-block: clamp(1.25rem, 2.8vw, 2.25rem); }
+  &--paper { .-instate-light-bg(); }
+}
+.br-page-band--paper + .br-page-band--paper { padding-block-start: 0; }
+.br-page-title, .br-page-heading {
+  margin: 0;
+  color: inherit;
+  font-family: var(--br-font-serif, Georgia, serif);
+  font-weight: 400;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.br-page-title { font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.br-page-heading { margin-block-end: 1rem; font-size: clamp(1.7rem, 3vw, 2.75rem); }
+.br-page-lead { max-inline-size: 64ch; margin-block: .9rem; font-size: clamp(1.0625rem, 1.55vw, 1.45rem); }
+.br-page-hero {
+  .-relative();
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-block-size: clamp(16rem, 33vw, 31rem);
+  background: @gray-900;
+  color: @white;
+  .br-page-wrap { inline-size: 100%; padding-block: clamp(1.5rem, 4vw, 4rem); }
+  img, &::after { .-absolute-all(); inline-size: 100%; block-size: 100%; }
+  img { .-object-cover(); z-index: -2; }
+  &::after { content: ''; z-index: -1; background: linear-gradient(to bottom, fade(@gray-900, 64%), fade(@gray-900, 82%)); }
+  p { margin: .5rem 0 0; font-size: clamp(1.1rem, 2vw, 1.5rem); color: @white; }
+}
+.br-page-mosaic {
+  display: grid;
+  grid-template-columns: repeat(8,minmax(0,1fr));
+  grid-template-rows: repeat(3,minmax(0,1fr));
+  gap: 3px;
+  height: clamp(15rem, 41.7vw, 40rem);
+  background: @white;
+  img { .-object-cover(); display: block; width: 100%; height: 100%; }
+  img:nth-child(1), img:nth-child(2), img:nth-child(4), img:nth-child(5), img:nth-child(6), img:nth-child(7) { grid-column: span 2; }
+  img:nth-child(3) { grid-area: 1 / 5 / 3 / 7; }
+  img:nth-child(8) { grid-column: span 3; }
+  img:nth-child(9) { grid-column: span 3; }
+  img:nth-child(10) { grid-column: span 2; }
+}
+.br-page-links {
+  .-just-flex(); flex-wrap: wrap; align-items: baseline;
+  gap: .5rem 1.25rem;
+  padding: 0; margin: .5rem 0; list-style: none;
+  a { .-inline-flex(); align-items: center; min-block-size: 2rem; color: @big-sky-blue; font-weight: 600; text-decoration: underline; text-underline-offset: .16em; }
+}
+.br-page-card-grid, .br-page-info-grid { display: grid; gap: clamp(.85rem, 2vw, 1.5rem); }
+.br-page-card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.br-page-card-grid--2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.br-page-card-grid--4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.br-page-split, .br-page-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1.5rem, 4vw, 3rem); }
+.br-page-split--directory { grid-template-columns: minmax(0,2.3fr) minmax(13rem,1fr); }
+.br-page-split--listing { grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); }
+.br-page-split > *, .br-page-info-grid > * { min-width: 0; }
+.br-page-info-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-block-start: 1.75rem; }
+.br-page-info-grid ul { padding-left: 1.3rem; list-style: disc; }
+.br-page-aside {
+  border-inline-start: 1px solid @gray-300; padding-inline-start: clamp(1rem, 2.8vw, 2rem);
+  h3 { margin-block: 1em .4em; }
+  .br-page-links { display: block; }
+}
+.br-page-days { display: grid; gap: .75rem; }
+@media (max-width: 52rem) {
+  .br-page-split, .br-page-info-grid { grid-template-columns: 1fr; }
+  .br-page-aside { border-inline-start: 0; border-block-start: 1px solid @gray-300; padding: 1rem 0 0; }
+  .br-page-card-grid--4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 38rem) {
+  .br-page-mosaic {
+    grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(6,minmax(0,1fr)); height: 21rem;
+    img:nth-child(n) { grid-area: auto; grid-column: span 2; }
+    img:nth-child(3), img:nth-child(8) { grid-row: span 2; }
+  }
+  .br-page-card-grid { grid-template-columns: 1fr; }
+}

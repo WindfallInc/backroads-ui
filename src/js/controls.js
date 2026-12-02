@@ -1,0 +1,93 @@
+// Register before Alpine.start(). Every instance owns its own interaction state.
+export function registerControls(Alpine) {
+  Alpine.data('brDialog', () => ({
+    opener: null,
+    open(trigger) {
+      this.opener = trigger;
+      if (!this.$refs.dialog.open) this.$refs.dialog.showModal();
+    },
+    close(value = '') {
+      if (this.$refs.dialog.open) this.$refs.dialog.close(value);
+    },
+    restore() {
+      if (this.opener?.isConnected) this.opener.focus();
+    }
+  }));
+
+  Alpine.data('brTabs', (initial = 0) => ({
+    active: initial,
+    get triggers() { return [...this.$refs.list.querySelectorAll('[role="tab"]')]; },
+    move(event) {
+      const last = this.triggers.length - 1;
+      if (last < 0) return;
+      const index = this.triggers.indexOf(event.target);
+      if (index < 0) return;
+      const positions = {
+        Home: 0, End: last,
+        ArrowRight: (index + 1) % (last + 1),
+        ArrowLeft: (index + last) % (last + 1)
+      };
+      if (!(event.key in positions)) return;
+      event.preventDefault();
+      this.active = positions[event.key];
+      this.triggers[this.active].focus();
+    }
+  }));
+
+  Alpine.data('brStepper', (initial = 1, min = 1, max = 14, step = 1) => ({
+    value: initial, min, max, step,
+    change(direction) {
+      this.value = Math.max(this.min, Math.min(this.max, this.value + direction * this.step));
+      this.$dispatch('br-step-change', { value: this.value });
+    }
+  }));
+
+  Alpine.data('brTooltip', () => ({
+    hovered: false, focused: false, dismissed: false,
+    get shown() { return !this.dismissed && (this.hovered || this.focused); },
+    enter() { this.hovered = true; this.dismissed = false; },
+    focus() { this.focused = true; this.dismissed = false; }
+  }));
+
+  Alpine.data('brSuggestions', (items = []) => ({
+    query: '', open: false, active: -1, items,
+    get matches() {
+      const term = this.query.toLocaleLowerCase().trim();
+      if (!term) return [];
+      return this.items.filter(item => item.label.toLocaleLowerCase().includes(term)).slice(0, 12);
+    },
+    update() { this.active = -1; this.open = this.query.trim().length > 0; },
+    close() { this.open = false; this.active = -1; },
+    escape(event) {
+      if (!this.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.close();
+    },
+    move(direction) {
+      if (!this.matches.length) return;
+      this.open = true;
+      if (this.active < 0) this.active = direction > 0 ? 0 : this.matches.length - 1;
+      else this.active = (this.active + direction + this.matches.length) % this.matches.length;
+      this.$nextTick(() => this.$root.querySelector('[role="option"][aria-selected="true"]')
+        ?.scrollIntoView({ block: 'nearest' }));
+    },
+    choose(index) {
+      const item = this.matches[index];
+      if (!item) return;
+      this.query = item.label;
+      this.close();
+      this.$dispatch('br-suggestion', { item });
+      if (item.href) {
+        const target = new URL(item.href, window.location.href);
+        if (target.protocol === 'http:' || target.protocol === 'https:') window.location.assign(target.href);
+      }
+    },
+    accept(event) {
+      if (this.open && this.active >= 0) {
+        event.preventDefault();
+        this.choose(this.active);
+      }
+    }
+  }));
+}
