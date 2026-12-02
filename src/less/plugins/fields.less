@@ -61,8 +61,17 @@ label.label {
 .field select.input {
   appearance: none;
   padding-inline-end: 2.75rem;
-  background: @white url("../../assets/controls/chevron.svg") right 0.875rem
-    center / 1rem 1rem no-repeat;
+  background-color: @white;
+  background-image: url("../../assets/controls/chevron.svg");
+  &,
+  &:disabled {
+    background-position: right 0.875rem center;
+    background-size: 1rem 1rem;
+    background-repeat: no-repeat;
+  }
+  &:disabled {
+    background-image: url("../../assets/controls/chevron-disabled.svg");
+  }
 }
 .field textarea.input {
   resize: vertical;
@@ -82,9 +91,6 @@ label.label {
   }
 }
 
-.field select.input:disabled {
-  background-image: url("../../assets/controls/chevron-disabled.svg");
-}
 .field .search-box input {
   padding-inline-end: 2.5rem;
 }
