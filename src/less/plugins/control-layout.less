@@ -1,0 +1,25 @@
+@import "../control-mixins";
+.control-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.stack {
+  .-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+.control-row {
+  .-inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  max-width: 100%;
+}
+
+.stack.-align-stretch {
+  .-align-stretch();
+}

@@ -1,0 +1,115 @@
+.site-footer {
+  background: @gray-100;
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+}
+.site-footer-horizon {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background: white;
+  img {
+    display: block;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  img:first-child {
+    width: 46%;
+    max-height: 3.25rem;
+  }
+  img:last-child {
+    width: 14%;
+    max-height: 2.6rem;
+  }
+}
+.site-footer-body {
+  position: relative;
+  padding: 2rem clamp(1.4rem, 3vw, 3rem) 1.8rem;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.875rem;
+    background: @ink;
+  }
+}
+.site-footer-logo {
+  display: inline-block;
+}
+.site-footer-logo img {
+  display: block;
+  width: clamp(12rem, 27cqi, 20rem);
+}
+.site-footer-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 3rem;
+  margin-block: 1rem 1.65rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  .pilot-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pilot-links a {
+    display: grid;
+    place-items: center;
+    min-width: 1.5rem;
+  }
+}
+.site-footer-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+.site-footer-group + .site-footer-group {
+  margin-top: 1rem;
+}
+.site-footer-heading {
+  .-main-font();
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.site-footer-legal {
+  padding: 0.8rem 1.4rem;
+  font-size: 0.8125rem;
+  color: white;
+  background: @ink;
+  .pilot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+}
+@container (max-width: 42rem) {
+  .site-footer-identity {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.6rem;
+  }
+  .site-footer-groups {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .site-footer-group + .site-footer-group {
+    margin-top: 0.75rem;
+  }
+  .site-footer-heading {
+    margin: 0;
+  }
+  .site-footer-group:has(.site-footer-heading a) .pilot-links {
+    display: none;
+  }
+  .site-footer-legal .pilot-links {
+    flex-direction: column;
+  }
+}

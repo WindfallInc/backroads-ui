@@ -1,0 +1,16 @@
+.map-controls { .travel-tools(); }
+.button.-marker {
+  min-width: 44px;
+  min-height: 44px;
+  .-rounded-full();
+  padding: .25rem;
+  gap: .1rem;
+  border-color: @timberline-green;
+
+  &[aria-pressed='true'] {
+    .selected-travel-action();
+    &::before { content: '✓' / ''; }
+  }
+
+  &.-cluster { border: 3px double @big-sky-blue; color: @big-sky-blue; background: @camas-blue-000; }
+}

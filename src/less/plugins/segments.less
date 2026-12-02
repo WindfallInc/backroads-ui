@@ -1,0 +1,61 @@
+.segments {
+  .-inline-flex;
+  width: min(19.75rem, 100%);
+  flex-wrap: wrap;
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  background: @gray-100;
+  label {
+    .control-type();
+    .-relative;
+    .-pointer;
+    margin: 0;
+    flex: 1 0 auto;
+  }
+  input {
+    .-sr-only;
+  }
+  span {
+    .-flex-center;
+    gap: 0.25rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    color: @gray-900;
+    font-size: 0.9375rem;
+  }
+  input:checked + span {
+    background: @gray-900;
+    color: @white;
+    text-decoration: underline;
+  }
+  input:focus-visible + span {
+    .control-focus();
+  }
+  &.-mode {
+    background: @instate-light-bg;
+    border: 1px solid @gray-300;
+    border-radius: 1.5rem;
+    span {
+      min-height: 2.5rem;
+      border-radius: 1.25rem;
+    }
+    input:checked + span {
+      color: @gray-900;
+      background: @larch-gold;
+    }
+    input[value="snow"]:checked + span {
+      background: @sky;
+      color: @white;
+      img {
+        content: url("../assets/controls/snow-selected.svg");
+      }
+    }
+  }
+}
+@media (forced-colors: active) {
+  .segments input:checked + span {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

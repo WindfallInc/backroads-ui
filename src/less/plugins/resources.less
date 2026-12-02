@@ -1,0 +1,41 @@
+.resource {
+  .-inline-flex();
+  align-items: center;
+  gap: 0.75rem;
+  width: min(25rem, 100%);
+  min-height: 4rem;
+  padding: 0.875rem;
+  border: 1px solid @line;
+  border-radius: 0.625rem;
+  background: @white;
+  color: @ink;
+  text-decoration: none;
+  .resource-mark {
+    .-flex-center();
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    background: @paper;
+  }
+  strong {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.0625rem;
+  }
+  small {
+    display: block;
+    color: @muted;
+    font-size: 0.9375rem;
+    line-height: 1.3125rem;
+    margin-top: 3px;
+  }
+  > .control-icon:last-child {
+    margin-inline-start: auto;
+  }
+  &:hover strong {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    .control-focus();
+  }
+}

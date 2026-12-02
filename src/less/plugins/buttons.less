@@ -1,199 +1,359 @@
-button, .button {
-	display: inline-block;
-	padding: 8px 8px 10px 8px;
-	border: 1px solid @primary;
-	color: @primary;
-	.-transition;
+// Clip the underline to the component, including when combined with -rounded.
+.button-underline(@color, @height: 1px) {
+  position: relative;
+  overflow: hidden;
 
-	&:hover,&.active {
-		background: @primary;
-		color: white;
-	}
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: @height;
+    background: @color;
+    pointer-events: none;
+  }
 }
 
-.active .button, .active button {
-	background: @primary;
-	color: white;
+.button {
+  .control-action();
+  .control-pill();
+  min-width: min(10.5rem, 100%);
+  min-height: 3rem;
+  max-width: 100%;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.0625rem;
+  font-weight: 700;
+  color: @ink;
+  border-color: @ink;
+
+  &.-primary {
+    color: @white;
+    background: @ink;
+    &:hover {
+      background: @pine;
+      border-color: @pine;
+    }
+    &:active {
+      background: @muted;
+      border-color: @muted;
+    }
+  }
+
+  &.-secondary {
+    color: @ink;
+    .-white-bg();
+    &:hover {
+      background: @paper;
+    }
+    &:active {
+      background: @mist;
+    }
+  }
+
+  &.-accent {
+    color: @white;
+    background: @construction-orange-700;
+    border-color: @construction-orange-700;
+    &:hover {
+      background: @construction-orange-800;
+      border-color: @construction-orange-800;
+    }
+    &:active {
+      background: @construction-orange-900;
+      border-color: @construction-orange-900;
+    }
+  }
+
+  &.-white {
+    .-white();
+  }
+  &.-compact {
+    min-width: min(9rem, 100%);
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+  }
+  &.-roomy {
+    min-width: min(12rem, 100%);
+    min-height: 3.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  &.-with-icon .arrow-left {
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("../assets/controls/previous.svg") center / contain no-repeat;
+  }
+
+  &:focus-visible {
+    border-color: @camas-blue;
+    .control-focus();
+  }
 }
 
-.-inverse {
-	border: 1px solid @primary;
-	background: @primary;
-	color: white;
-	.-transition;
+// Pilot form controls use a 44px pill and inherit the module's text size.
+.button.-pilot {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  border-color: @gray-600;
+  background: @white;
+  color: @gray-900;
 
-	&:hover {
-		background: white;
-		color: @primary;
-	}
+  &:hover {
+    background: @gray-100;
+    color: @gray-900;
+  }
+  &.-big-sky-blue-bg {
+    .-big-sky-blue-bg();
+    border-color: @big-sky-blue;
+
+    &:hover {
+      background: @big-sky-blue-700;
+      text-decoration: underline;
+    }
+  }
+  &.-white,
+  &.-white:visited,
+  &.-white:hover {
+    .-white();
+  }
 }
 
-.-colored {
-	border: 1px solid @primary;
-	background: @primary;
-	color: white;
-	.-transition;
-
-	&:hover {
-		border: 1px solid @hover;
-		background: @hover;
-	}
+.button:disabled,
+.button[aria-disabled="true"] {
+  .control-disabled();
+  border-color: @mist;
+  pointer-events: none;
+}
+.button.-secondary:disabled {
+  border-color: @line;
 }
 
-.-full-width {
-	display: block;
-	width: 100%;
+@media (forced-colors: active) {
+  .button {
+    border-color: ButtonText;
+  }
 }
 
-.-rounded {
-	border-radius: 5px;
+// Original Orca skins for templates using the legacy wrapper.
+.orca-legacy {
+  button,
+  .button {
+    display: inline-block;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 0;
+    font: inherit;
+    padding: 8px 8px 10px 8px;
+    border: 1px solid @primary;
+    color: @primary;
+    .-transition;
+
+    &:hover,
+    &.active {
+      background: @primary;
+      color: white;
+    }
+    &:focus-visible {
+      outline: 2px solid @primary;
+      outline-offset: 2px;
+    }
+  }
+
+  .active .button,
+  .active button {
+    background: @primary;
+    color: white;
+  }
+
+  .-inverse {
+    border: 1px solid @primary;
+    background: @primary;
+    color: white;
+
+    &:hover {
+      background: white;
+      color: @primary;
+    }
+  }
+
+  .-colored {
+    border: 1px solid @primary;
+    background: @primary;
+    color: white;
+
+    &:hover {
+      border: 1px solid @hover;
+      background: @hover;
+    }
+  }
+
+  .-with-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    i {
+      display: inline-block;
+    }
+
+    .arrow-left::before {
+      content: "←";
+      font-family: sans-serif;
+      font-style: normal;
+    }
+  }
+
+  .-minimal {
+    border: 1px solid transparent;
+
+    &:hover {
+      background: transparent;
+      color: @hover;
+      .button-underline(@hover);
+    }
+  }
+
+  .buttons {
+    display: inline-flex;
+    max-width: 100%;
+
+    .button + .button {
+      margin-left: -1px;
+    }
+
+    .button:focus-visible {
+      position: relative;
+      z-index: 1;
+    }
+
+    &.-pills {
+      .button:first-child {
+        .-rounded-left;
+      }
+      .button:last-child {
+        .-rounded-right;
+      }
+    }
+
+    &.-minimal {
+      .button-underline(@primary);
+
+      .button {
+        border: 2px solid transparent;
+
+        &:hover {
+          background: transparent;
+          color: @hover;
+          .button-underline(@hover, 2px);
+        }
+      }
+    }
+
+    &.-vertical {
+      display: flex;
+      flex-direction: column;
+
+      .button + .button {
+        margin: -1px 0 0;
+      }
+
+      .button:first-child {
+        .-rounded-top;
+      }
+      .button:last-child {
+        .-rounded-bottom;
+      }
+    }
+  }
+
+  .-button-primary {
+    border-color: @primary;
+    color: @accent;
+    background: @primary;
+
+    &:hover {
+      background: @primary;
+      .-focus;
+      .-white;
+    }
+  }
+
+  .-button-primary-soft {
+    border-color: @accent;
+    color: @primary;
+    background: @accent;
+
+    &:hover {
+      background: @accent;
+      border-color: @accent;
+      color: @primary;
+      .-focus;
+    }
+  }
+
+  .-button-warning {
+    border-color: @warning;
+    color: @white;
+    background: @warning;
+
+    &:hover {
+      background: @warning;
+      .-warning;
+      .-white;
+    }
+  }
+
+  .-button-danger {
+    border-color: @danger;
+    color: @white;
+    background: @danger;
+
+    &:hover {
+      background: @danger;
+      .-danger;
+      .-white;
+    }
+  }
+
+  .-button-success {
+    border-color: @success;
+    color: @white;
+    background: @success;
+
+    &:hover {
+      background: @success;
+      .-success;
+      .-white;
+    }
+  }
 }
 
-.-border-under {
-	border: none;
-	border-bottom: 1px solid @primary;
+.button.-border-under,
+.orca-legacy .-border-under {
+  border: none;
+  .button-underline(@primary);
 }
 
-.-shadow-hover:hover {
-	.-shadow;
+.button.-full-width,
+.orca-legacy .-full-width {
+  display: flex;
+  width: 100%;
 }
 
-.-with-icon {
-	padding: 8px 12px 12px 8px;
-
-	i {
-		display: inline-block;
-		padding-right: 8px;
-	}
+.button.-shadow-hover:hover,
+.orca-legacy .-shadow-hover:hover {
+  .-shadow;
 }
 
-.-minimal {
-	border: 1px solid transparent;
-
-	&:hover {
-		background: transparent;
-		color: @hover;
-		border-bottom: 1px solid @hover;
-	}
-}
-
-.buttons {
-	.button {
-		border: 1px solid @primary;
-		border-right: none;
-		margin-left: -5px;
-	}
-
-	.button:last-child {
-		border-right: 1px solid @primary;
-	}
-
-}
-
-.buttons.-pills {
-	.button:first-child {
-		border-radius: 5px 0 0 5px;
-	}
-
-	.button:last-child {
-		border-radius: 0 5px 5px 0;
-	}
-}
-
-.buttons.-minimal {
-	border-bottom: 1px solid @primary;
-
-	.button {
-		border: 2px solid transparent;
-
-		&:hover {
-			background: transparent;
-			color: @hover;
-			border-bottom: 2px solid @hover;
-		}
-	}
-}
-
-.buttons.-vertical {
-	.button {
-		display: block;
-		width: 100%;
-		border: 1px solid @primary;
-		border-bottom: none;
-	}
-
-	.button:first-child {
-		border-radius: 5px 5px 0 0;
-	}
-
-	.button:last-child {
-		border-radius: 0 0 5px 5px;
-		border-bottom: 1px solid @primary;
-	}
-}
-
-.-button-primary {
-	border-color: @primary;
-	color: @accent;
-	background: @primary;
-	.-transition;
-
-	&:hover {
-		background: @primary;
-		.-focus;
-		.-white;
-	}
-}
-
-.-button-primary-soft {
-	border-color: @accent;
-	color: @primary;
-	background: @accent;
-	.-transition;
-
-	&:hover {
-		background: @accent;
-		border-color: @accent;
-		color: @primary;
-		.-focus;
-	}
-}
-
-.-button-warning {
-	border-color: @warning;
-	color: @white;
-	background: @warning;
-	.-transition;
-
-	&:hover {
-		background: @warning;
-		.-warning;
-		.-white;
-	}
-}
-
-.-button-danger {
-	border-color: @danger;
-	color: @white;
-	background: @danger;
-	.-transition;
-
-	&:hover {
-		background: @danger;
-		.-danger;
-		.-white;
-	}
-}
-
-.-button-success {
-	border-color: @success;
-	color: @white;
-	background: @success;
-	.-transition;
-
-	&:hover {
-		background: @success;
-		.-success;
-		.-white;
-	}
+.button.-rounded,
+.orca-legacy button.-rounded {
+  .-rounded();
 }

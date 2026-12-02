@@ -1,0 +1,52 @@
+.check {
+  .control-type();
+  .-inline-flex();
+  .-pointer();
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: @ink;
+  input {
+    position: relative;
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid @muted;
+    border-radius: 0.25rem;
+    background: @white;
+    &:focus-visible {
+      .control-focus();
+    }
+    &:disabled {
+      border-color: @line;
+      background-color: @mist;
+    }
+  }
+  input[type="checkbox"]:checked,
+  input:indeterminate {
+    background: @pine url("../assets/controls/check-on.svg") center no-repeat;
+    border-color: @pine;
+  }
+  input[type="checkbox"]:indeterminate {
+    background-image: url("../assets/controls/check-mixed.svg");
+  }
+  input[type="radio"] {
+    border-radius: 50%;
+    &:checked {
+      border-color: @pine;
+      background: radial-gradient(circle at center, @pine 0 5px, @white 5px);
+    }
+  }
+  &:has(input:disabled) {
+    color: @muted;
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    input {
+      appearance: auto;
+    }
+  }
+}

@@ -150,12 +150,17 @@ function url(value, image = false) {
   } catch { return ''; }
 }
 const link = ([title, href]) => `<a href="${url(href)}">${escape(title)}</a>`;
-const links = rows => `<ul class="br-pilot-links">${rows.map(item => `<li>${link(item)}</li>`).join('\n')}</ul>`;
+const links = rows => `<ul class="pilot-links">${rows.map(item => `<li>${link(item)}</li>`).join('\n')}</ul>`;
 const picture = (src, alt = '', eager = false) => src ? `<img src="${url(src, true)}" alt="${escape(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">` : '';
 const moreLinks = [['Places to Go', mt + '/places-to-go'], ['Indian Country', mt + '/indian-country'],
   ['Seasons', mt + '/seasons'], ['Press Room', mt + '/press-room']];
 const icon = key => {
   const paths = {
+    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    Facebook: '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M13 21V11c0-3 1-5 4-5h1m-8 7h7" stroke="white" stroke-width="2"/>',
+    X: '<path d="M4 3h4l12 18h-4zM20 3 4 21"/>',
+    YouTube: '<rect x="1" y="4" width="22" height="16" rx="4" fill="currentColor" stroke="none"/><path d="m10 8 6 4-6 4z" fill="white" stroke="none"/>',
+    Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
     menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
     search: '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
     book: '<path d="M12 6c-3-2-7-2-10-1v14c4-1 8-1 10 1 2-2 6-2 10-1V5c-3-1-7-1-10 1zm0 0v14"/>',
@@ -168,55 +173,59 @@ const icon = key => {
 export function renderMegaMenu(key = 'things') {
   const group = navigationGroups.find(section => section.key === key) || navigationGroups[0];
   const aside = {things:'Montana Events',stay:'Lodging',plan:'Trip planning',stories:'More Stories'};
-  return `<div class="br-mega">
-  <a class="br-mega__title" href="${url(group.href)}">${escape(group.title)}</a>
-  <div class="br-mega__columns">
-    <div><p class="br-pilot-kicker">Featured</p><ul class="br-mega__tiles">${group.featured.map(([title,href,src]) => `<li><a href="${url(href)}">${picture(src)}<span>${escape(title)}</span></a></li>`).join('\n')}</ul></div>
-    <div class="br-mega__aside"><p class="br-pilot-kicker">${key === 'things' ? link([aside[key], mt+'/events']) : escape(aside[key])}</p>${links(group.aside)}</div>
+  return `<div class="mega">
+  <a class="mega-title" href="${url(group.href)}">${escape(group.title)}</a>
+  <div class="mega-columns">
+    <div><p class="pilot-kicker">Featured</p><ul class="mega-tiles">${group.featured.map(([title,href,src]) => `<li><a href="${url(href)}">${picture(src)}<span>${escape(title)}</span></a></li>`).join('\n')}</ul></div>
+    <div class="mega-aside"><p class="pilot-kicker">${key === 'things' ? link([aside[key], mt+'/events']) : escape(aside[key])}</p>${links(group.aside)}</div>
   </div>
 </div>`;
 }
 
-export function renderHeader() {
-  const panel = (label, summary, content, klass = '') => `<details data-br-panel class="br-nav__item ${klass}"><summary aria-label="${escape(label)}">${summary}</summary>${content}</details>`;
+export function renderHeader({ openMenu = '' } = {}) {
+  const panel = (label, summary, content, klass = '') => `<details data-br-panel class="nav-item ${klass}"${label === openMenu ? ' open' : ''}><summary aria-label="${escape(label)}">${summary}</summary>${content}</details>`;
   const panels = navigationGroups.map(group => {
     const items = group.key === 'things' ? [...group.featured, ['Events', mt+'/events']]
       : group.key === 'stories' ? group.featured : group.aside;
     const all = {things:'All Things To Do',stay:'All Lodging',plan:'All Trip Planning',stories:'All Montana Stories'};
-    const mobile = `<div class="br-nav__mobile-panel">${links([...items,[all[group.key],group.href]])}</div>`;
+    const mobile = `<div class="nav-mobile-panel">${links([...items,[all[group.key],group.href]])}</div>`;
     return panel(group.title, escape(group.title), renderMegaMenu(group.key)+mobile);
   }).join('\n');
-  const search = `<form class="br-nav__search" role="search" action="${mt}/search" method="get"><label>Search Visit Montana <input type="search" name="keyword" required></label><button type="submit">Search</button></form>`;
-  return `<header class="br-site-header" x-data="brNavigation" @toggle.capture="opened($event)" @keydown.escape.stop="close()" @click.outside="dismiss()" @focusout="if (!$el.contains($event.relatedTarget)) dismiss()" x-id="['primary-nav']">
-  <div class="br-nav" :data-menu-open="mobileOpen ? 'true' : 'false'">
-    <a class="br-nav__home" href="${mt}/" aria-label="Visit Montana home">${picture(mt+'/images/logo.svg', '', true)}</a>
-    <button type="button" class="br-nav__toggle" x-ref="menu" :aria-controls="$id('primary-nav')" :aria-expanded="mobileOpen" @click="toggleMobile()">${icon('menu')}<span>Menu</span></button>
-    <nav class="br-nav__links" aria-label="Visit Montana primary" :id="$id('primary-nav')">
-      <a class="br-nav__resident" href="${mt}/montana">Montanans</a>
+  const search = `<form class="nav-search" role="search" action="${mt}/search" method="get"><label>Search Visit Montana <input type="search" name="keyword" required></label><button class="button -pilot" type="submit">Search</button></form>`;
+  return `<header class="site-header" x-data="brNavigation"${openMenu ? ' x-init="mobileOpen = true"' : ''} @toggle.capture="opened($event)" @keydown.escape.stop="close()" @click.outside="dismiss()" @focusout="if (!$el.contains($event.relatedTarget)) dismiss()" x-id="['primary-nav']">
+  <div class="nav" :data-menu-open="mobileOpen ? 'true' : 'false'">
+    <a class="nav-home" href="${mt}/" aria-label="Visit Montana home">${picture(mt+'/images/logo.svg', '', true)}</a>
+    <button type="button" class="nav-toggle" x-ref="menu" :aria-controls="$id('primary-nav')" :aria-expanded="mobileOpen" @click="toggleMobile()">${icon('menu')}<span>Menu</span></button>
+    <nav class="nav-links" aria-label="Visit Montana primary" :id="$id('primary-nav')">
+      <a class="nav-resident" href="${mt}/montana">Montanans</a>
       ${panels}
-      ${panel('Search',icon('search')+'<span class="br-nav__compact-label">Search</span>',search,'br-nav__utility br-nav__utility--search')}
-      ${panel('More',icon('menu')+'<span class="br-nav__compact-label">More</span>',`<div class="br-nav__more">${links(moreLinks)}</div>`,'br-nav__utility br-nav__utility--more')}
+      ${panel('Search',icon('search')+'<span class="nav-compact-label">Search</span>',search,'nav-utility -search')}
+      ${panel('More',icon('menu')+'<span class="nav-compact-label">More</span>',`<div class="nav-more">${links(moreLinks)}</div>`,'nav-utility -more')}
     </nav>
   </div>
 </header>`;
 }
 
 export function renderFooter() {
-  return `<footer class="br-site-footer">
-  <div aria-hidden="true" class="br-site-footer__horizon">${picture(mt+'/images/accent-left.svg')}${picture(mt+'/images/accent-right.svg')}</div>
-  <div class="br-site-footer__body">
-    <div class="br-site-footer__identity"><a href="${mt}/">${picture(mt+'/images/montana-logo-horizontal-black.svg','Visit Montana home')}</a>
-      <div>${link(['Contact Us',mt+'/contact-us'])} · ${link(['(800) 847-4868','tel:8008474868'])}</div>
+  const columns = [[0,1], [2], [3,4], [5]];
+  const group = ({title, href, links: destinations}) => `<section class="site-footer-group">
+    <h2 class="site-footer-heading">${href ? link([title,href]) : escape(title)}</h2>${links(destinations)}</section>`;
+  const socials = [['Facebook','https://www.facebook.com/visitmontana'],['X','https://twitter.com/visitmontana'],['YouTube','https://www.youtube.com/@visit.montana'],['Instagram','https://www.instagram.com/visitmontana/']];
+  return `<footer class="site-footer">
+  <div aria-hidden="true" class="site-footer-horizon">${picture(mt+'/images/accent-left.svg')}${picture(mt+'/images/accent-right.svg')}</div>
+  <div class="site-footer-body">
+    <a class="site-footer-logo" href="${mt}/">${picture(mt+'/images/montana-logo-horizontal-black.svg','Visit Montana home')}</a>
+    <div class="site-footer-identity">${link(['Contact Us',mt+'/contact-us'])}${link(['(800) 847-4868','tel:8008474868'])}
+      <nav aria-label="Visit Montana social media"><ul class="pilot-links">${socials.map(([label, href])=>`<li><a href="${url(href)}" aria-label="${label}">${icon(label)}</a></li>`).join('')}</ul></nav>
     </div>
-    <nav aria-label="Visit Montana footer" class="br-site-footer__groups">${footerGroups.map(group=>`<div><p class="br-site-footer__heading">${group.href ? link([group.title,group.href]) : escape(group.title)}</p>${links(group.links)}</div>`).join('\n')}</nav>
-    <nav aria-label="Visit Montana social media">${links([['Facebook','https://www.facebook.com/visitmontana'],['X','https://twitter.com/visitmontana'],['YouTube','https://www.youtube.com/@visit.montana'],['Instagram','https://www.instagram.com/visitmontana/']])}</nav>
-    <nav aria-label="Legal and public information">${links(footerLegal)}</nav>
+    <nav aria-label="Visit Montana footer" class="site-footer-groups">${columns.map(column=>`<div>${column.map(i=>group(footerGroups[i])).join('')}</div>`).join('')}</nav>
   </div>
+  <nav class="site-footer-legal" aria-label="Legal and public information">${links(footerLegal)}</nav>
 </footer>`;
 }
 
 export function renderContact() {
-  return `<nav class="br-quick-contact" aria-label="Travel assistance">
+  return `<nav class="quick-contact" aria-label="Travel assistance">
   <a href="${mt}/order-guidebooks">${icon('book')}Get Guidebooks</a>
   <a href="tel:8008474868">${icon('phone')}(800) 847-4868</a>
   <a href="${mt}/contact-us">${icon('mail')}Contact Us</a>
@@ -225,17 +234,17 @@ export function renderContact() {
 
 function heading(level, text) {
   const tag = 'h' + Math.min(6,Math.max(1,parseInt(level,10) || 2));
-  return `<${tag} class="br-pilot-title">${escape(text)}</${tag}>`;
+  return `<${tag} class="pilot-title">${escape(text)}</${tag}>`;
 }
 const highlightImage = 'https://a-us.storyblok.com/f/1022578/2000x3000/183036dd72/250703_leslie-hittmeier-commerce-spring-belt-526.jpg/m/800x600/filters:quality(75)';
 const roadImage = 'https://a-us.storyblok.com/f/1022578/2500x1805/3533e8e658/hittmeier_brandmt_july23-44-edit.jpg/m/1400x900/filters:quality(75)';
 
 function feature(kind, options) {
   const {eyebrow,title,description,label,href,image,alt,level} = options;
-  return `<section class="br-feature br-feature--${kind}">
-  <div class="br-feature__copy"><p class="br-pilot-kicker">${escape(eyebrow)}</p>${heading(level,title)}
-    <p>${escape(description)}</p>${href && label ? `<a class="br-pilot-action" href="${url(href)}">${escape(label)}</a>` : ''}</div>
-  <div class="br-feature__media">${picture(image,alt,kind === 'campaign')}</div>
+  return `<section class="feature -${kind}">
+  <div class="feature-copy"><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(level,title)}
+    <p>${escape(description)}</p>${href && label ? `<a class="${kind === 'highlight' ? 'link' : 'button -primary -white -with-icon'}" href="${url(href)}">${escape(label)} ${icon('arrow')}</a>` : ''}</div>
+  <div class="feature-media">${picture(image,alt,kind === 'campaign')}</div>
 </section>`;
 }
 export function renderCampaignHero(options = {}) {
@@ -246,7 +255,7 @@ export function renderEditorialHighlight(options = {}) {
 }
 export function renderEditorialIntro(options = {}) {
   const {eyebrow,title,description,label,href,level} = {eyebrow:'History',title:'Start at the river.',description:'Walk the levee in Fort Benton. The Missouri runs along one side. On the other are the streets and storefronts of a town built beside it.',label:'Get to know Fort Benton',href:mt+'/cities-towns/fort-benton',level:2,...options};
-  return `<section class="br-editorial-intro"><div><p class="br-pilot-kicker">${escape(eyebrow)}</p>${heading(level,title)}</div><div><p>${escape(description)}</p>${label && href ? link([label,href]) : ''}</div></section>`;
+  return `<section class="editorial-intro"><div><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(level,title)}</div><div><p>${escape(description)}</p>${label && href ? link([label,href]) : ''}</div></section>`;
 }
 export function renderStoryCollection(options = {}) {
   const stories = [
@@ -255,8 +264,8 @@ export function renderStoryCollection(options = {}) {
     {eyebrow:'On the water', title:'A day on the Judith', href:mt+'/things-to-do/fishing', image:navigationGroups[0].featured[3][2]}
   ];
   const {eyebrow,title,items=stories,label,href} = {eyebrow:'Montana Stories',title:'From around the state',label:'All Montana stories',href:mt+'/stories',...options};
-  return `<section class="br-story-collection"><p class="br-pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}
-  <ul class="br-module-grid">${items.map(item=>`<li><a class="br-pilot-tile" href="${url(item.href)}">${picture(item.image,item.alt)}<span class="br-pilot-tile__body"><span class="br-pilot-kicker">${escape(item.eyebrow)}</span><strong>${escape(item.title)}</strong></span></a></li>`).join('\n')}</ul>
+  return `<section class="story-collection"><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}
+  <ul class="module-grid">${items.map(item=>`<li><a class="card -story" href="${url(item.href)}">${picture(item.image,item.alt)}<span class="card-body"><span class="pilot-kicker">${escape(item.eyebrow)}</span><strong>${escape(item.title)}</strong></span></a></li>`).join('\n')}</ul>
   ${label && href ? link([label,href]) : ''}
 </section>`;
 }
@@ -265,10 +274,10 @@ export function renderNewsletter(options = {}) {
   const {eyebrow='The Montana newsletter',title='News from the road',description='Get Montana stories, local events and trip ideas in your inbox.',button='Sign up'} = options;
   const action = url(options.action || '');
   const csrf = options.csrf ? `<input type="hidden" name="_token" value="${escape(options.csrf)}">` : '';
-  return `<section class="br-newsletter" x-data="brNewsletter" x-id="['name-error','email-error']"><div><p class="br-pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}<p>${escape(description)}</p></div>
+  return `<section class="newsletter" x-data="brNewsletter" x-id="['name-error','email-error']"><div><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}<p>${escape(description)}</p></div>
   <form ${action ? `action="${action}" method="post"` : 'data-demo method="dialog"'} @submit.prevent="submit($event)">
-    ${csrf}<div class="br-pilot-fields"><label>Name <input name="name" autocomplete="name" placeholder="Your name" required :aria-invalid="!!errors.name" :aria-describedby="errors.name ? $id('name-error') : null" @input="if (errors.name) validate($event.target)"><span class="br-catalog__error" :id="$id('name-error')" x-text="errors.name"></span></label><label>Email address <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required :aria-invalid="!!errors.email" :aria-describedby="errors.email ? $id('email-error') : null" @input="if (errors.email) validate($event.target)"><span class="br-catalog__error" :id="$id('email-error')" x-text="errors.email"></span></label></div>
-    <button class="br-pilot-action" type="submit" :disabled="busy">${escape(button)}</button>
+    ${csrf}<div class="pilot-fields"><label>Name <input name="name" autocomplete="name" placeholder="Your name" required :aria-invalid="!!errors.name" :aria-describedby="errors.name ? $id('name-error') : null" @input="if (errors.name) validate($event.target)"><span class="catalog-error" :id="$id('name-error')" x-text="errors.name"></span></label><label>Email address <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required :aria-invalid="!!errors.email" :aria-describedby="errors.email ? $id('email-error') : null" @input="if (errors.email) validate($event.target)"><span class="catalog-error" :id="$id('email-error')" x-text="errors.email"></span></label></div>
+    <button class="button -primary -white -with-icon" type="submit" :disabled="busy">${escape(button)} ${icon('arrow')}</button>
     <p role="status" aria-live="polite" x-text="status"></p>
   </form></section>`;
 }
@@ -304,21 +313,30 @@ function fieldSelect(label, key, placeholder, values) {
 }
 function catalogFilters(items, isEvent) {
   const categories = items.flatMap(item => item.categories || [item.category]);
-  const presetButtons = [['featured','Featured'],['weekend','This weekend'],['week','Next week'],['month','Next month']].map(([value, label])=>
-    `<button class="br-filter-preset" type="button" :aria-pressed="preset === '${value}'" @click="setPreset('${value}')"><span aria-hidden="true" x-cloak x-show="preset === '${value}'">✓ </span>${label}</button>`).join('\n');
-  return `<form class="br-catalog__filters br-needs-alpine" @submit.prevent="apply()" @keydown.escape="if (panel) toggleFilters()" x-id="['filter-panel', 'date-error']">
-  ${isEvent ? `<div class="br-catalog__presets" role="group" aria-label="Quick event filters">${presetButtons}</div>` : ''}
-  <div class="br-catalog__tools"><button type="button" x-ref="filtersToggle" :aria-expanded="panel" :aria-controls="$id('filter-panel')" @click="toggleFilters()" x-text="panel ? 'Close filters' : 'Filters'">Filters</button><button type="button" @click="clear()">Clear</button></div>
-  <div x-show="panel" :id="$id('filter-panel')">
-    <div class="br-pilot-fields">
-      <label>${isEvent ? 'Search' : 'Keyword'} <input type="search" name="keyword" x-model="keyword" placeholder="${isEvent ? 'Event name or keyword' : 'Search places and activities'}"></label>
-      ${isEvent ? fieldSelect('City','city','All cities and towns',items.map(i=>i.city)) : ''}
-      ${fieldSelect(isEvent ? 'Category' : 'Type','category',isEvent ? 'All categories' : 'All types',categories)}
-      ${isEvent ? `<fieldset class="br-catalog__dates"><legend>Dates</legend><div class="br-pilot-fields"><label>From <input type="date" name="from" x-model="from" @change="setDates()"></label><label>Through <input x-ref="until" type="date" name="until" x-model="until" @change="setDates()" :aria-invalid="error ? 'true' : 'false'" :aria-describedby="error ? $id('date-error') : null"></label></div></fieldset>` : fieldSelect('Region','region','All regions', items.map(i=>i.region))}
-    </div><p class="br-catalog__error" :id="$id('date-error')" role="alert" x-text="error"></p>
-    <button type="submit" class="br-pilot-action">Apply filters</button>
-  </div>
-</form>`;
+  const panelId = "$id('filter-panel')";
+  const toggle = `<button class="button -pilot" type="button" x-ref="filtersToggle" :aria-expanded="panel" :aria-controls="${panelId}" @click="toggleFilters()" x-text="panel ? 'Close filters' : 'Filters'">Filters</button>`;
+  const clear = `<button class="button -pilot" type="button" @click="clear()">Clear</button>`;
+  const keyword = `<label>${isEvent ? 'Search' : 'Keyword'}<input type="search" name="keyword" x-model="keyword" placeholder="${isEvent ? 'Event name or keyword' : 'Search places and activities'}"></label>`;
+  const category = fieldSelect(isEvent ? 'Category' : 'Type','category',isEvent ? 'All categories' : 'All types',categories);
+  if (!isEvent) return `<form class="catalog-filters needs-alpine" @submit.prevent="apply()" x-id="['filter-panel']">
+    <div class="pilot-fields catalog-fields">${keyword}
+      <div class="catalog-options" x-show="panel" :id="${panelId}">${category}${fieldSelect('Region','region','All regions',items.map(i=>i.region))}</div>
+      <div class="catalog-tools">${toggle}<button type="submit" class="button -primary -white -with-icon">Search ${icon('arrow')}</button>
+        <button class="button -pilot" type="button" x-cloak x-show="keyword || category || region || announcement" @click="clear()">Clear</button></div>
+    </div></form>`;
+  const presets = [['featured','Featured'],['weekend','This weekend'],['week','Next week'],['month','Next month']];
+  return `<form class="catalog-filters needs-alpine" @submit.prevent="apply()" @keydown.escape="if (panel && $refs.filtersToggle.offsetWidth) toggleFilters()" x-id="['filter-panel', 'date-error']">
+    <div class="catalog-presets" role="group" aria-label="Quick event filters">${presets.map(([value,label])=>`<button class="button -pilot -filter-preset" type="button" :aria-pressed="preset === '${value}'" @click="setPreset('${value}')">${value === 'featured' ? '<span aria-hidden="true">★</span> ' : ''}${label}</button>`).join('')}</div>
+    <div class="catalog-options" :id="${panelId}" x-show="panel">
+      <div class="pilot-fields" @input.debounce.250ms="apply()" @change="apply()">${keyword}
+        ${fieldSelect('City','city','All cities and towns',items.map(i=>i.city))}${category}
+        <div class="catalog-dates"><span>Dates</span><details><summary x-text="from || until ? 'Date range' : 'All dates'">All dates</summary>
+          <div class="pilot-fields"><label>From <input type="date" name="from" x-model="from" @change="setDates()"></label><label>Through <input x-ref="until" type="date" name="until" x-model="until" @change="setDates()" :aria-invalid="error ? 'true' : 'false'" :aria-describedby="error ? $id('date-error') : null"></label></div>
+        </details></div>
+      </div><p class="catalog-error" :id="$id('date-error')" role="alert" x-text="error"></p>
+    </div>
+    <div class="catalog-tools">${toggle}${clear}</div>
+  </form>`;
 }
 
 function record(item, isEvent) {
@@ -327,7 +345,7 @@ function record(item, isEvent) {
   const lat = Number(item.latitude), lon = Number(item.longitude);
   const hasLocation = item.latitude != null && item.longitude != null && Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat)<=90 && Math.abs(lon)<=180;
   const mapHref = hasLocation ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=14/${lat}/${lon}` : 'https://www.openstreetmap.org/search?query='+encodeURIComponent([item.address || item.title,item.city,'Montana'].filter(Boolean).join(', '));
-  const panel = isEvent ? '' : `<div class="br-location-row" x-cloak x-show="view === 'map'"><strong>${link([item.title,item.href])}</strong><span>${escape(item.address || item.city)}</span>${link(['View '+item.title+' on a map',mapHref])}</div>`;
+  const panel = isEvent ? '' : `<div class="location-row" x-cloak x-show="view === 'map'"><strong>${link([item.title,item.href])}</strong><span>${escape(item.address || item.city)}</span>${link(['View '+item.title+' on a map',mapHref])}</div>`;
   const categoryKey = Object.hasOwn(eventCategories, item.category) ? item.category
     : Object.keys(eventCategories).find(key => eventCategories[key] === item.category) || 'default';
   const card = isEvent ? renderEventCard({...item, category:categoryKey, categoryLabel:item.categoryLabel || eventCategories[categoryKey]}) : directoryCard({...item, address:item.address || item.city,categories:item.categories || [item.category].filter(Boolean)});
@@ -336,68 +354,68 @@ function record(item, isEvent) {
 
 function townFilters() {
   const choices = [['All',''],['Places to stay','Places to stay'],['Things to do','Things to do']];
-  return `<fieldset class="br-catalog__town-filters br-needs-alpine"><legend>Filter by type</legend><div class="br-catalog__presets">
-    ${choices.map(([label,value])=>`<button type="button" :aria-pressed="category === '${value}'" @click="category = '${value}'; apply()"><span aria-hidden="true" x-show="category === '${value}'">✓ </span>${label}</button>`).join('')}
+  return `<fieldset class="catalog-town-filters needs-alpine"><legend>Filter by type</legend><div class="catalog-presets">
+    ${choices.map(([label,value])=>`<button class="button -pilot" type="button" :aria-pressed="category === '${value}'" @click="category = '${value}'; apply()"><span aria-hidden="true" x-show="category === '${value}'">✓ </span>${label}</button>`).join('')}
   </div></fieldset>`;
 }
 
-function catalogView({items, pageSize, showFilters, today, isEvent, mapBounds, town}) {
+function catalogView({items, pageSize, showFilters, today, isEvent, mapBounds, town, previewFilters}) {
   const unit = isEvent ? 'event' : 'result';
   const label = isEvent ? 'Montana events' : 'Business directory';
   const safeBounds = Array.isArray(mapBounds) && mapBounds.length === 4 && mapBounds.every(Number.isFinite) ? mapBounds : [-116.05,44.35,-104.02,49.0];
   const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(safeBounds.join(','))+'&layer=mapnik';
-  const mapView = isEvent || town ? '' : `<div class="br-catalog__view br-needs-alpine" role="group" aria-label="Directory view"><button type="button" :aria-pressed="view === 'grid'" @click="view = 'grid'">Grid</button><button type="button" :aria-pressed="view === 'map'" @click="view = 'map'">Map</button></div>`;
-  const embed = isEvent || town ? '' : `<template x-if="view === 'map' && matches.length"><div class="br-catalog__map"><iframe title="Directory area map" loading="lazy" src="${url(mapSrc)}"></iframe><p>Open an individual result on the map using the list below.</p></div></template>`;
-  return `<section class="br-catalog ${isEvent ? 'br-catalog--events' : ''}" aria-label="${label}" x-data="brCatalog" data-unit="${unit}" data-page-size="${Math.max(1, Number(pageSize) || 6)}"${today ? ` data-today="${escape(today)}"` : ''}>
+  const mapView = isEvent || town ? '' : `<div class="catalog-view needs-alpine" role="group" aria-label="Directory view"><button class="button -pilot" type="button" :aria-pressed="view === 'grid'" @click="view = 'grid'">Grid</button><button class="button -pilot" type="button" :aria-pressed="view === 'map'" @click="view = 'map'">Map</button></div>`;
+  const embed = isEvent || town ? '' : `<template x-if="view === 'map' && matches.length"><div class="catalog-map"><iframe title="Directory area map" loading="lazy" src="${url(mapSrc)}"></iframe><p>Open an individual result on the map using the list below.</p></div></template>`;
+  return `<section class="catalog ${isEvent ? '-events' : ''}" aria-label="${label}" x-data="brCatalog" data-unit="${unit}" data-page-size="${Math.max(1, Number(pageSize) || 6)}"${today ? ` data-today="${escape(today)}"` : ''}>
   ${showFilters ? (town ? townFilters() : catalogFilters(items,isEvent)) : ''}
-  <div class="br-catalog__results">
-    <div class="br-catalog__heading"><h3 x-text="countText()">${items.length} ${unit}${items.length===1?'':'s'}</h3>${mapView}</div>
+  <div class="catalog-results"${previewFilters ? ' x-cloak x-show="announcement"' : ''}>
+    <div class="catalog-heading"><h3 x-text="countText()">${items.length} ${unit}${items.length===1?'':'s'}</h3>${mapView}</div>
     <span class="-sr-only" role="status" aria-live="polite" aria-atomic="true" x-text="announcement"></span>
     ${embed}
-    <ul class="br-module-grid" :class="view === 'map' ? 'br-module-grid--list' : ''">${items.map(item=>record(item,isEvent)).join('\n')}</ul>
+    <ul class="module-grid" :class="view === 'map' ? '-list' : ''">${items.map(item=>record(item,isEvent)).join('\n')}</ul>
     <p x-cloak x-show="matches.length === 0">No ${unit}s match your filters.${showFilters?' Clear the filters to see all results.':''}</p>
-    <button class="br-catalog__more" x-cloak x-show="visibleCount < matches.length" type="button" @click="loadMore()">Load more ${unit}s</button>
+    <button class="button -pilot catalog-more" x-cloak x-show="visibleCount < matches.length" type="button" @click="loadMore()">Load more ${unit}s</button>
   </div>
 </section>`;
 }
 export function renderEvents(options = {}) {
   const {items=eventFixtures, pageSize=6, today=items === eventFixtures ? '2026-12-02' : '',showFilters=true} = options;
-  return catalogView({items,pageSize,today,showFilters,isEvent:true});
+  return catalogView({items,pageSize,today,showFilters,previewFilters:options.previewFilters,isEvent:true});
 }
 export function renderDirectory(options = {}) {
   const {items=directoryFixtures,pageSize=3,showFilters=true,mapBounds=items===directoryFixtures ? [-114.70,47.58,-114.64,47.63] : undefined} = options;
-  return catalogView({items,pageSize,showFilters,mapBounds,isEvent:false,town:options.filters === 'town'});
+  return catalogView({items,pageSize,showFilters,mapBounds,previewFilters:options.previewFilters,isEvent:false,town:options.filters === 'town'});
 }
 
 // Small theme recipes show how Pilot can customize a module through Orca's modifiers.
 const recipes = {
-  'site-header': '.trip-header .br-nav__home {\n  .-inline-flex();\n  align-items: center;\n  min-height: 44px;\n}',
-  'mega-menu': '.br-mega__aside .br-pilot-links a {\n  .-inline-block();\n  min-height: 24px;\n}',
-  'site-footer': '.winter-footer .br-site-footer__groups {\n  .-padding-vertical();\n  .-border-bottom();\n}',
-  'campaign-hero': '.winter-hero .br-feature__copy {\n  .-big-sky-blue-bg();\n  .-white();\n  .br-pilot-kicker { .-white(); }\n}',
-  'editorial-highlight': '.local-story .br-feature__media img {\n  .-object-cover();\n  object-position: 60% center;\n}',
-  'story-collection': '.story-feed .br-pilot-tile {\n  .-white-bg();\n  .-shadow-small();\n}',
-  'directory-filters': '.town-directory .br-catalog__filters {\n  .-padding-20();\n  .-instate-light-bg();\n}',
-  'directory-results': '.town-directory .br-location-row {\n  .-border-bottom();\n  .-padding-vertical();\n}',
-  'events-search': '.calendar .br-filter-preset[aria-pressed="true"] {\n  .-treasure-state-gold-bg();\n  .-black();\n}',
-  'newsletter-signup': '.newsletter-block .br-newsletter {\n  .-instate-light-bg();\n  .-padding-20();\n}',
-  'editorial-introduction': '.trip-introduction .br-pilot-kicker {\n  .-caps();\n  .-space-1();\n  .-sapphire-green();\n}'
+  'site-header': '.trip-header .nav-home {\n  .-inline-flex();\n  align-items: center;\n  min-height: 44px;\n}',
+  'mega-menu': '.mega-aside .pilot-links a {\n  .-inline-block();\n  min-height: 24px;\n}',
+  'site-footer': '.winter-footer .site-footer-groups {\n  .-padding-vertical();\n  .-border-bottom();\n}',
+  'campaign-hero': '.winter-hero .feature-copy {\n  .-big-sky-blue-bg();\n  .-white();\n  .pilot-kicker { .-white(); }\n}',
+  'editorial-highlight': '.local-story .feature-media img {\n  .-object-cover();\n  object-position: 60% center;\n}',
+  'story-collection': '.story-feed .card.-story {\n  .-white-bg();\n  .-shadow-small();\n}',
+  'directory-filters': '.town-directory .catalog-filters {\n  .-padding-20();\n  .-instate-light-bg();\n}',
+  'directory-results': '.town-directory .location-row {\n  .-border-bottom();\n  .-padding-vertical();\n}',
+  'events-search': '.calendar .button.-filter-preset[aria-pressed="true"] {\n  .-treasure-state-gold-bg();\n  .-black();\n}',
+  'newsletter-signup': '.newsletter-block .newsletter {\n  .-instate-light-bg();\n  .-padding-20();\n}',
+  'editorial-introduction': '.trip-introduction .pilot-kicker {\n  .-caps();\n  .-space-1();\n  .-sapphire-green();\n}'
 };
 const moduleEntry = (id,title,figma,selector,description,usage,html,less) => ({
   id,title,figma,group:'Pilot modules',description,usage,html,
   less:less || recipes[id] || `.trip-page ${selector} {\n  .-margin-bottom();\n}`
 });
 export const pilot = [
-  moduleEntry('site-header','Site header','3:1465','.br-site-header','The current Visit Montana masthead with a resident link, four primary disclosures, search and More.','Pair with the page skip link and main landmark. The compact menu follows container width. Escape closes the open panel and restores focus.',renderHeader()),
-  moduleEntry('mega-menu','Mega menu','3:1514','.br-mega','An editorial navigation panel with linked photo tiles and current calendar destinations.','The header supplies the native details disclosure. Render its panel with Things To Do, Where To Stay, Plan Your Trip or Montana Stories.',renderMegaMenu()),
-  moduleEntry('site-footer','Site footer','3:1577','.br-site-footer','Public Visit Montana sections, visitor resources, contact, social and legal links.','Use one footer landmark at the end of the page. The directory stacks into a single column at narrow widths.',renderFooter()),
-  moduleEntry('campaign-hero','Campaign hero','3:1600','.br-feature--campaign','An editorial headline and call to action beside a full-bleed photograph.','Choose an h1 for the main page title or h2 for a campaign module. Supply meaningful alt text when the image communicates extra information.',renderCampaignHero()),
-  moduleEntry('editorial-highlight','Editorial highlight','3:1623','.br-feature--highlight','A photo and a story from a Montana community, with one direct action.','Use the headline for the story and the action label for the destination. Preserve the reading order when the panel stacks.',renderEditorialHighlight()),
-  moduleEntry('story-collection','Story collection','3:1734','.br-story-collection','A short collection of linked stories drawn from the Pilot editorial feed.','Every tile has one link with a descriptive title. Use empty image alt text when the neighboring text supplies the full link purpose.',renderStoryCollection()),
-  moduleEntry('directory-filters','Directory filters','3:1788','.br-catalog__filters','Search the Hot Springs directory by keyword, type and region.','The filter and results modules share a brCatalog root. Apply updates once and announces the count. Clear restores the original records.',renderDirectory()),
-  moduleEntry('directory-results','Directory results','3:1991','.br-catalog__results','A result count, directory cards, a map with linked text alternatives and a load-more control.','Provide the area bounds and each verified coordinate or address from Pilot. Results remain readable without JavaScript. New rows receive focus after Load more.',renderDirectory({showFilters:false})),
-  moduleEntry('events-search','Events search','3:2042','.br-catalog--events','Featured events, three date presets and an inline filter panel above the current calendar card pattern.','Filter by keyword, city, category or inclusive date range. The example calendar is anchored to Dec. 2, 2026. New Pilot records default to the current Montana date.',renderEvents()),
-  moduleEntry('newsletter-signup','Newsletter signup','3:2089','.br-newsletter','A labeled signup form with native validation and an announced response.','The docs validate locally. For a real signup supply your same-origin action and CSRF token. The endpoint must return success only after processing the request.',renderNewsletter()),
-  moduleEntry('editorial-introduction','Editorial introduction','3:2112','.br-editorial-intro','A section title, a short introduction and a related destination link.','Set the heading level to fit the page hierarchy. Use an action label that names the destination.',renderEditorialIntro()),
-  moduleEntry('quick-contact-bar','Quick contact bar','35:4428','.br-quick-contact','Guidebook, phone and contact actions for the edge of a Visit Montana page.','For a persistent dock, place the scrollable main and the bar in a br-dock-layout wrapper. At short heights the document flows normally. Verify focus and zoom at 320 CSS pixels.',renderContact(),'.visitor-help {\n  .-flex-center();\n  .-padding-horizontal();\n}')
+  moduleEntry('site-header','Site header','3:1465','.site-header','The current Visit Montana masthead with a resident link, four primary disclosures, search and More.','Pair with the page skip link and main landmark. The compact menu follows container width. Escape closes the open panel and restores focus.',renderHeader()),
+  moduleEntry('mega-menu','Mega menu','3:1514','.mega','An editorial navigation panel with linked photo tiles and current calendar destinations.','The header supplies the native details disclosure. Render its panel with Things To Do, Where To Stay, Plan Your Trip or Montana Stories.',renderHeader({ openMenu: 'Things To Do' })),
+  moduleEntry('site-footer','Site footer','3:1577','.site-footer','Public Visit Montana sections, visitor resources, contact, social and legal links.','Use one footer landmark at the end of the page. The directory stacks into a single column at narrow widths.',renderFooter()),
+  moduleEntry('campaign-hero','Campaign hero','3:1600','.feature.-campaign','An editorial headline and call to action beside a full-bleed photograph.','Choose an h1 for the main page title or h2 for a campaign module. Supply meaningful alt text when the image communicates extra information.',renderCampaignHero()),
+  moduleEntry('editorial-highlight','Editorial highlight','3:1623','.feature.-highlight','A photo and a story from a Montana community, with one direct action.','Use the headline for the story and the action label for the destination. Preserve the reading order when the panel stacks.',renderEditorialHighlight()),
+  moduleEntry('story-collection','Story collection','3:1734','.story-collection','A short collection of linked stories drawn from the Pilot editorial feed.','Every tile has one link with a descriptive title. Use empty image alt text when the neighboring text supplies the full link purpose.',renderStoryCollection()),
+  moduleEntry('directory-filters','Directory filters','3:1788','.catalog-filters','Search the Hot Springs directory by keyword, type and region.','The filter and results modules share a brCatalog root. Search applies the selected criteria and announces the count. Clear restores the original records.',renderDirectory({previewFilters:true})),
+  moduleEntry('directory-results','Directory results','3:1991','.catalog-results','A result count, directory cards, a map with linked text alternatives and a load-more control.','Provide the area bounds and each verified coordinate or address from Pilot. Results remain readable without JavaScript. New rows receive focus after Load more.',renderDirectory({showFilters:false})),
+  moduleEntry('events-search','Events search','3:2042','.catalog.-events','Featured events, three date presets and an inline filter panel above the current calendar card pattern.','Filter by keyword, city, category or inclusive date range. The example calendar is anchored to Dec. 2, 2026. New Pilot records default to the current Montana date.',renderEvents({previewFilters:true})),
+  moduleEntry('newsletter-signup','Newsletter signup','3:2089','.newsletter','A labeled signup form with native validation and an announced response.','The docs validate locally. For a real signup supply your same-origin action and CSRF token. The endpoint must return success only after processing the request.',renderNewsletter()),
+  moduleEntry('editorial-introduction','Editorial introduction','3:2112','.editorial-intro','A section title, a short introduction and a related destination link.','Set the heading level to fit the page hierarchy. Use an action label that names the destination.',renderEditorialIntro()),
+  moduleEntry('quick-contact-bar','Quick contact bar','35:4428','.quick-contact','Guidebook, phone and contact actions for the edge of a Visit Montana page.','For a persistent dock, place the scrollable main and the bar in a dock-layout wrapper. At short heights the document flows normally. Verify focus and zoom at 320 CSS pixels.',renderContact(),'.visitor-help {\n  .-flex-center();\n  .-padding-horizontal();\n}')
 ];

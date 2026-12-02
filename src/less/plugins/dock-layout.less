@@ -1,0 +1,23 @@
+.dock-layout {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+.dock-layout > :first-child {
+  min-height: 0;
+  overflow: auto;
+  scroll-padding-block: 1rem;
+}
+.dock-layout > .quick-contact {
+  justify-self: end;
+}
+@media (max-height: 28rem) {
+  .dock-layout {
+    height: auto;
+    display: block;
+  }
+  .dock-layout > :first-child {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,38 @@
+.newsletter {
+  .pilot-section-padding();
+  .pilot-columns();
+  align-items: center;
+  background: @construction-orange-000;
+  gap: clamp(1rem, 2.8vw, 2rem);
+
+  > div {
+    .pilot-copy();
+    gap: 0.65rem;
+  }
+  .pilot-title {
+    font-size: clamp(2.25rem, 4vw, 2.8rem);
+  }
+  form {
+    min-width: 0;
+  }
+  .button {
+    min-inline-size: 10.5rem;
+    margin-top: 0.75rem;
+  }
+  .button svg {
+    width: 1rem;
+  }
+  [role="status"]:not(:empty) {
+    margin-block: 0.65rem;
+  }
+  button:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  @media (max-width: 42rem) {
+    .pilot-fields {
+      display: grid;
+    }
+  }
+}

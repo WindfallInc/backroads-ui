@@ -1,0 +1,14 @@
+.panel {
+  .travel-surface(20px; 20px); .travel-stack(.875rem);
+  :where(h2, h3, h4) { .travel-title(1.4rem); }
+  :where(p, ul, ol, dl, blockquote, figure) { margin: 0; }
+  :where(a) { .travel-link(); }
+}
+
+details.panel {
+  summary { cursor: pointer; min-height: 44px; font-weight: 600; }
+  ol { padding-inline-start: 1.4rem; list-style: decimal outside; }
+  li { padding-block: .35rem; }
+}
+
+.panel.-instate-light-bg { background: @instate-light-bg; }

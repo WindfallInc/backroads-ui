@@ -73,8 +73,7 @@ We follow a BEVM-inspired naming system with Windfall-specific conventions.
 .items                       Parent block shorthand
 .item                        Child shorthand
 
-.block--variation            Standalone variation
-.block__element--variation   Element variation
+.block.-variant              Component with a modifier
 
 .v-block                     View specific block
 
@@ -152,26 +151,18 @@ class="person"
 
 ---
 
-### Block Variations
+### Component variants
 
-```
-class="button--delete"
-```
+Start with the base class and compose modifiers on the same element.
 
-```less
-.button--delete {
-    &:extend(.button);
-
-    background-color: @red;
-    color: @white;
-    text-transform: uppercase;
-}
+```html
+<a class="button -primary -white" href="/trip-ideas">Plan your trip</a>
+<a class="button -primary -white -with-icon" href="/trip-ideas">
+    Back to trip ideas <i class="arrow-left" aria-hidden="true"></i>
+</a>
 ```
 
-- Variations are standalone
-- Represent a common combination of changes
-- Use `:extend()` only here
-- Do not require the base class in markup
+Keep shared styling in the component’s LESS file. Scope each variation under its base, such as `.toast.-error`. Reuse Orca’s utilities for shared properties. Where a design uses an edge accent, position a `::before` strip against that edge and keep the outline and radius on the component.
 
 ---
 
@@ -213,7 +204,7 @@ class="button -rounded"
 **Good:**
 
 ```
-class="alert -success -large -rounded"
+class="toast -error"
 ```
 
 **Avoid tightly coupled meanings:**
@@ -305,11 +296,6 @@ class="article has-html"
     }
 }
 
-.block--variation {
-    &:extend(.block);
-    ...
-}
-
 .block__element {
     ...
 }
@@ -321,7 +307,7 @@ class="article has-html"
 - No leading zeros on decimals
 - Nest sparingly
 - Avoid styling raw elements unless unavoidable
-- Use `:extend()` only for block variations
+- Compose each variant with the base class in markup
 
 ---
 
@@ -344,7 +330,7 @@ Typical Orca project structure:
 |   |-- reset.less
 |   |-- typography.less
 |-- plugins/
-|   |-- alerts.less
+|   |-- toasts.less
 |   |-- animations.less
 |   |-- buttons.less
 |   |-- cards.less
@@ -373,7 +359,7 @@ Import order matters. The typical structure:
 @import "plugins/forms";
 @import "plugins/tables";
 @import "plugins/buttons";
-@import "plugins/alerts";
+@import "plugins/toasts";
 @import "plugins/cards";
 @import "plugins/animations";
 @import "plugins/gutenberg";
@@ -409,7 +395,7 @@ The `base.less` file imports all base styles:
 ### Plugins
 
 The `plugins/` folder contains reusable UI components and patterns:
-- `alerts.less` - Alert components
+- `toasts.less` - Toast components
 - `buttons.less` - Button components
 - `cards.less` - Card components
 - `forms.less` - Form components

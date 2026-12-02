@@ -1,0 +1,100 @@
+// CMS modules are composed from the same modifiers Pilot templates can use in markup.
+.site-header,
+.site-footer,
+.feature,
+.editorial-intro,
+.story-collection,
+.catalog,
+.newsletter,
+.quick-contact,
+.mega {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  color: @gray-900;
+  .-main-font();
+  font-size: 1rem;
+  line-height: 1.5;
+  container-type: inline-size;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  :where(h1, h2, h3, h4, p, ul, ol, figure, fieldset) {
+    margin: 0;
+  }
+  :where(p, li, a, label, strong) {
+    overflow-wrap: anywhere;
+  }
+  :where(button, input, select) {
+    font: inherit;
+  }
+  :where(a) {
+    color: inherit;
+    text-underline-offset: 0.17em;
+  }
+  :where(a:hover) {
+    text-decoration: underline;
+  }
+  :where(a, summary, button, input, select):focus-visible {
+    outline: 2px solid @camas-blue-500;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px white;
+  }
+  [hidden],
+  [x-cloak] {
+    display: none !important;
+  }
+}
+
+.pilot-kicker {
+  .-caps();
+  .-bold();
+  color: @construction-orange-700;
+  letter-spacing: 0.07em;
+  font-size: 0.8125rem;
+}
+.pilot-title,
+.mega-title {
+  .-serif();
+  font-size: clamp(1.9rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 400;
+}
+
+.pilot-links,
+.module-grid,
+.mega-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pilot-links li {
+  margin: 0;
+}
+.pilot-links a {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+
+.pilot-copy() {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.125rem;
+}
+
+.pilot-section-padding() {
+  padding: clamp(1.2rem, 3vw, 2.25rem);
+}
+
+.pilot-columns() {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+
+  @media (max-width: 42rem) {
+    grid-template-columns: 1fr;
+  }
+}

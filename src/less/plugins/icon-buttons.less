@@ -1,0 +1,45 @@
+.icon-button {
+  .control-action();
+  .control-pill();
+  .-white-bg();
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem;
+  border-color: @gray-500;
+  &:hover {
+    background: @paper;
+  }
+  &:active,
+  &[aria-pressed="true"] {
+    background: @ink;
+  }
+  &:focus-visible {
+    .control-focus();
+  }
+  &:disabled {
+    color: @muted;
+    background: @white;
+    border-color: @line;
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+  }
+}
+
+// Each Figma action has its own pressed and unavailable glyph.
+.icon-button-state(@action) {
+  &.-@{action}:active img,
+  &.-@{action}[aria-pressed="true"] img {
+    content: url("../assets/controls/@{action}-pressed.svg");
+  }
+  &.-@{action}:disabled img {
+    content: url("../assets/controls/@{action}-disabled.svg");
+  }
+}
+
+.icon-button {
+  .icon-button-state(map);
+  .icon-button-state(save);
+  .icon-button-state(close);
+}

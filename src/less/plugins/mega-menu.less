@@ -1,0 +1,51 @@
+.mega-title {
+  display: inline-block;
+  font-size: clamp(1.65rem, 4vw, 2.6rem);
+  text-decoration: none;
+}
+.mega-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+.mega-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.mega-tiles a {
+  .-block();
+  text-decoration: none;
+  font-size: 0.875rem;
+  line-height: 1.28;
+  .-bold();
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5/3;
+    .-object-cover();
+    border-radius: 0.5rem;
+    margin-bottom: 0.42rem;
+  }
+}
+.mega-aside .pilot-kicker a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+}
+.mega-aside .pilot-links {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@container (max-width: 42rem) {
+  .mega-columns {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .mega-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

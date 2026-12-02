@@ -1,0 +1,60 @@
+.suggestions {
+  position: relative;
+  width: 26rem;
+  max-width: 100%;
+  padding: 0.75rem;
+  border: 1px solid @line;
+  border-radius: 0.75rem;
+  background: @white;
+  .field {
+    width: 100%;
+  }
+  .field input.input {
+    background: @paper;
+    border-color: transparent;
+    min-height: 2.5rem;
+  }
+  .field .search-box > .control-icon {
+    inset-block-start: 0.6875rem;
+  }
+  [role="listbox"] {
+    width: 100%;
+    max-height: 16rem;
+    overflow: auto;
+  }
+  [role="option"] {
+    .-just-flex();
+    .-pointer();
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.5rem;
+    color: @ink;
+    font-size: 0.9375rem;
+  }
+  [role="option"][aria-selected="true"] {
+    background: @mist;
+    text-decoration: underline;
+  }
+  .option-group {
+    margin-inline-start: auto;
+    color: @muted;
+    font-size: 0.8125rem;
+  }
+}
+.suggestions-submit {
+  .control-action();
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.5rem;
+  border-top: 1px solid @line;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  &:focus-visible {
+    .control-focus();
+  }
+}

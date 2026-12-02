@@ -1,46 +1,298 @@
+// Orca's plain, image and footer card. The travel treatments below share this surface.
 .card {
-	position: relative;
-	border: 1px solid @light;
-	padding: 20px;
+  .-relative();
+  border: 1px solid @gray-300;
+  padding: 20px;
+  background: @white;
+  color: @gray-900;
+  min-inline-size: 0;
+  text-decoration: none;
+
+  :where(h2, h3, h4) {
+    .-main-font-semibold();
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  :where(p) { margin: .5rem 0 0; }
+  &:visited { color: @gray-900; }
+  &:hover .card-action { text-decoration: underline; }
+
+  &.-with-image {
+    padding-top: 220px;
+
+    .image {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 100%;
+      height: 200px;
+      .-object-cover();
+    }
+  }
+
+  &.-with-footer {
+    .card-footer {
+      display: block;
+      margin: 20px -20px -20px;
+      padding: .875rem 20px;
+      background: @instate-light-bg;
+
+      a { .travel-link(); font-size: .8125rem; text-decoration: none; }
+      &.button { .-caps(); .-weight-bold(); .-space-1(); .-smaller(); }
+    }
+  }
+  &.-stacked { margin-top: 20px; }
+  &.-rounded { overflow: hidden; .-rounded(); }
 }
 
-.card.-with-image {
-	padding: 20px;
-	padding-top: 220px;
+.card-title { .travel-title(); }
+.card-eye, .card-action, .card-meta, .card-summary { margin: 0; }
+.card-eye { .-caps(); .-space-1(); font-size: .8125rem; color: @construction-orange-700; font-weight: 700; }
+.card-meta, .card-summary { .travel-caption(); }
+.card-action {
+  .travel-link();
+  font-size: .8125rem;
+  text-decoration: none;
 
-	.image {
-		position: absolute;
-		top: 0;
-		right: 0;
-		left: 0;
-		height: 200px;
-	}
+  &::after { content: '→' / ''; margin-inline-start: .5rem; }
+}
+.card-image {
+  .-block();
+  .-object-cover();
+  inline-size: 100%;
+  aspect-ratio: 304 / 180;
+  border-radius: var(--br-media-radius, 0px);
+}
+.card-body { .travel-stack(.55rem); padding: .9rem .75rem .65rem; }
+
+.card.-travel, .card.-directory, .card.-vertical {
+  .travel-stack(0);
+  --br-media-radius: 11px;
+  border-radius: 20px;
+  padding: 8px;
 }
 
-.card.-with-footer {
-	padding-bottom: 110px;
+.card.-travel {
+  width: 100%;
+  height: 100%;
 
-	.card-footer {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		left: 0;
-		max-height: 90px;
+  &.-row {
+    display: grid;
+    grid-template-columns: minmax(5rem, 30%) minmax(0, 1fr);
+    align-items: center;
 
-		&.button {
-			.-caps;
-			.-weight-bold;
-			.-space-1;
-			.-smaller;
-		}
-	}
+    .card-image { aspect-ratio: 140 / 124; }
+    .card-title { .-main-font-semibold(); font-size: 1.3125rem; }
+    &:not(:has(.card-image)) { grid-template-columns: 1fr; }
+    @media (max-width: 25rem) {
+      grid-template-columns: minmax(4rem, 26%) minmax(0, 1fr);
+    }
+  }
+
+  &.-text { background-color: @instate-light-bg; }
 }
 
-.card.-stacked {
-	margin-top: 20px;
+.card.-full-image {
+  .travel-stack(.65rem);
+  isolation: isolate;
+  justify-content: flex-end;
+  inline-size: 100%;
+  max-inline-size: var(--br-full-card-width, 20rem);
+  min-block-size: var(--br-full-card-height, 28.75rem);
+  padding: clamp(1.25rem, 4%, 2rem);
+  overflow: hidden;
+  border: none;
+  border-radius: 26px;
+  color: @white;
+  background-color: @gray-900;
+
+  &:visited, .card-summary, .card-action { color: @white; }
+  .card-action { font-size: .8125rem; }
+  &::before {
+    content: '';
+    .-absolute-all();
+    z-index: -1;
+    background: linear-gradient(to bottom, transparent, fade(@gray-900, 34%) 42%, fade(@black, 94%));
+  }
+  img {
+    .-absolute-all();
+    .-object-cover();
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  @media (max-width: 25rem) { min-block-size: min(28.75rem, 145vw); }
 }
 
-.card.-rounded {
-	overflow: hidden;
-	.-rounded;
+.card.-image-link, .card.-navigation {
+  .-block();
+  padding: 0;
+
+  img { aspect-ratio: 8 / 5; max-block-size: 20rem; border-radius: 10px; }
+  .card-action { .-inline-block(); padding-block: .7rem; }
+}
+.card.-image-link { border: 0; background: transparent; }
+.card.-navigation {
+  border-radius: 10px;
+  img { border-radius: 10px 10px 0 0; }
+  .card-title { display: block; font-size: 1.3125rem; padding: 1rem; }
+}
+.card.-vertical {
+  --br-media-radius: 7px;
+  padding: 12px;
+  gap: .875rem;
+  img { aspect-ratio: 16 / 9; }
+}
+
+.card.-directory {
+  --br-media-radius: 7px;
+  border-radius: 16px;
+  .card-body { gap: .65rem; padding: .9rem .65rem .65rem; }
+  address { font-style: normal; white-space: pre-line; }
+  .card-title { font-size: 1.35rem; }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.25rem;
+
+    a { .travel-contact-link(); }
+  }
+}
+.card.-lodging {
+  .travel-stack(.875rem);
+  border-radius: 20px;
+  h3 { .travel-title(1.4rem); }
+  p { margin: 0; }
+  a { .travel-link(); }
+}
+
+.event-surface(@first; @last) {
+  --br-event-first: @first;
+  --br-event-last: @last;
+}
+
+.card.-event {
+  .travel-stack(1.5rem);
+  .event-surface(@sapphire-green-900; @sapphire-green-600);
+  justify-content: space-between;
+  padding: 1.125rem;
+  border: 0;
+  border-radius: .75rem;
+  min-block-size: 13.7rem;
+  color: @white;
+  background-color: @sapphire-green-900;
+  background-image: linear-gradient(166deg, rgba(0,0,0,.24), rgba(0,0,0,.33) 45%, rgba(0,0,0,.48)), linear-gradient(150deg, var(--br-event-first), var(--br-event-last));
+
+  &:visited, &:hover { color: @white; }
+  &.-compact { min-block-size: auto; gap: 1rem; }
+
+  &.-featured { .event-surface(@treasure-state-gold-800; @treasure-state-gold-600); }
+  &.-music { .event-surface(@huckleberry-700; @huckleberry-400); }
+  &.-arts-culture { .event-surface(@camas-blue-800; @camas-blue-500); }
+  &.-outdoors { .event-surface(@timberline-green-700; @timberline-green-400); }
+  &.-food-drink { .event-surface(@canyon-red-700; @canyon-red-400); }
+  &.-festivals { .event-surface(@construction-orange-700; @construction-orange-500); }
+  &.-family { .event-surface(@camas-blue-600; @camas-blue-500); }
+  &.-rodeos { .event-surface(@construction-orange-900; @construction-orange-500); }
+  &.-sports { .event-surface(@big-sky-blue-800; @big-sky-blue-400); }
+  &.-learning { .event-surface(@sapphire-green-800; @sapphire-green-400); }
+  &.-heritage { .event-surface(@huckleberry-900; @huckleberry-400); }
+  &.-markets { .event-surface(@sapphire-green-500; @sapphire-green-400); }
+  &.-community { .event-surface(@sapphire-green-900; @timberline-green-500); }
+  &.-business { .event-surface(@gray-800; @gray-600); }
+
+  .card-eye {
+    display: flex;
+    gap: .7rem;
+    flex-wrap: wrap;
+    align-items: center;
+    color: inherit;
+    letter-spacing: .06em;
+  }
+  .card-featured { color: @gray-900; background: @treasure-state-gold-100; border-radius: 4px; padding: .15rem .4rem; }
+  .card-title {
+    display: block;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: .65rem;
+  }
+  .card-bottom { .travel-stack(.8rem); }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .7rem;
+    flex-wrap: wrap;
+    font-size: .875rem;
+    color: inherit;
+  }
+  .card-action { color: inherit; }
+}
+
+// Linked story tiles in Pilot collections.
+.card.-story {
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  background: @white;
+  border: 1px solid @gray-300;
+  border-radius: .75rem;
+  text-decoration: none;
+
+  img { width: 100%; height: auto; aspect-ratio: 5/3; .-object-cover(); }
+  .card-body { display: grid; align-content: start; gap: .45rem; padding: 1rem; }
+  strong { .-serif(); line-height: 1.15; font-size: 1.55rem; font-weight: 400; }
+  &:hover strong { text-decoration: underline; }
+}
+
+.card.-vertical {
+  background-color: @instate-light-bg;
+  .button { align-self: flex-start; }
+  .button::after { content: '→' / ''; margin-inline-start: .5rem; }
+}
+.card.-event.-compact {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .75rem;
+  border: 1px solid @gray-300;
+  background: @white;
+  color: @ink;
+
+  .card-title { margin: 0; }
+}
+.card.-lodging.-compact {
+  padding: 1rem;
+  background: @instate-light-bg;
+  h3 { .-main-font-semibold(); }
+}
+.card.-saved-entry {
+  margin-top: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  border-radius: 20px;
+  padding: .5rem;
+
+  img { width: 3rem; aspect-ratio: 1; border-radius: .5rem; }
+  button { margin-inline-start: auto; }
+}
+
+.card.-directory {
+  .card-title { .-main-font-semibold(); }
+  .button { border-radius: .5rem; min-height: 2.375rem; background: @timberline-green; }
+}
+.card.-navigation {
+  box-shadow: 0 2px 5px fade(@ink, 10%);
+  .card-title { .-main-font-semibold(); color: @timberline-green; }
+  &:hover { box-shadow: 0 4px 12px fade(@ink, 18%); }
+}
+.card.-image-link {
+  .card-action { color: @ink; width: 100%; }
+  .card-action::after { float: right; }
+  &:hover .card-image { box-shadow: 0 4px 12px fade(@ink, 18%); }
 }

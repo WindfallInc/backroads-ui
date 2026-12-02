@@ -1,0 +1,14 @@
+.page-hero {
+  .-relative();
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-block-size: clamp(16rem, 33vw, 31rem);
+  background: @gray-900;
+  color: @white;
+  .page-wrap { inline-size: 100%; padding-block: clamp(1.5rem, 4vw, 4rem); }
+  img, &::after { .-absolute-all(); inline-size: 100%; block-size: 100%; }
+  img { .-object-cover(); z-index: -2; }
+  &::after { content: ''; z-index: -1; background: linear-gradient(to bottom, fade(@gray-900, 64%), fade(@gray-900, 82%)); }
+  p { margin: .5rem 0 0; font-size: clamp(1.1rem, 2vw, 1.5rem); color: @white; }
+}

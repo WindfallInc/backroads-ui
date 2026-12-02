@@ -20,29 +20,29 @@ const sources = {
 const localPages = new Map(Object.entries(sources).filter(([, href]) => href.startsWith(mt + '/')).map(([slug, href]) => [href, slug]));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link = ([title, href]) => `<a href="${escape(href)}">${escape(title)}</a>`;
-const links = items => `<ul class="br-page-links">${items.map(item => '<li>' + link(item) + '</li>').join('')}</ul>`;
-const section = (html, classes = '') => `<section class="br-page-band ${classes}"><div class="br-page-wrap">${html}</div></section>`;
+const links = items => `<ul class="page-links">${items.map(item => '<li>' + link(item) + '</li>').join('')}</ul>`;
+const section = (html, classes = '') => `<section class="page-band ${classes}"><div class="page-wrap">${html}</div></section>`;
 const mainHeading = (title, eyebrow = '', description = '') => section(
-  (eyebrow ? `<p class="br-pilot-kicker">${escape(eyebrow)}</p>` : '') +
-  `<h1 class="br-page-title">${escape(title)}</h1>` +
-  (description ? `<p class="br-page-lead">${escape(description)}</p>` : ''), 'br-page-band--paper');
-const heading = title => `<h2 class="br-page-heading">${escape(title)}</h2>`;
+  (eyebrow ? `<p class="pilot-kicker">${escape(eyebrow)}</p>` : '') +
+  `<h1 class="page-title">${escape(title)}</h1>` +
+  (description ? `<p class="page-lead">${escape(description)}</p>` : ''), '-paper');
+const heading = title => `<h2 class="page-heading">${escape(title)}</h2>`;
 const photograph = (src, alt = '') => `<img src="${escape(src)}" alt="${escape(alt)}" loading="lazy" decoding="async">`;
-const hero = (title, src, subhead = '', tag = 'h1') => `<section class="br-page-hero">${photograph(src)}<div class="br-page-wrap"><${tag} class="br-page-title">${escape(title)}</${tag}>${subhead ? `<p>${escape(subhead)}</p>` : ''}</div></section>`;
+const hero = (title, src, subhead = '', tag = 'h1') => `<section class="page-hero">${photograph(src)}<div class="page-wrap"><${tag} class="page-title">${escape(title)}</${tag}>${subhead ? `<p>${escape(subhead)}</p>` : ''}</div></section>`;
 const resourceLinks = [
   ['Getting around Montana', mt + '/plan-your-trip/getting-around'], ['Trip ideas', mt + '/trip-ideas'],
   ['Travel alerts', mt + '/plan-your-trip/travel-alerts'], ['EV charging stations', mt + '/plan-your-trip/ev-charging-stations'],
   ['Fire warnings and information', mt + '/plan-your-trip/fire-information-for-travelers']
 ];
-const resources = () => section(heading('Plan your adventure') + links(resourceLinks), 'br-page-band--compact');
+const resources = () => section(heading('Plan your adventure') + links(resourceLinks), '-compact');
 const newsletter = () => renderNewsletter({title:'Get Montana in your inbox',description:'Get seasonal itineraries, upcoming events and travel tips.',button:'Subscribe'});
-const cardGrid = (cards, columns = 3) => `<div class="br-page-card-grid br-page-card-grid--${columns}">${cards.join('\n')}</div>`;
+const cardGrid = (cards, columns = 3) => `<div class="page-card-grid${columns === 2 ? ' -two' : columns === 4 ? ' -four' : ''}">${cards.join('\n')}</div>`;
 
 // Local links join the seven templates. Production resource links keep their original destinations.
 function page(id, title, description, figma, content) {
-  const fragment = `<div class="br-dock-layout"><div class="br-page-scroll"><a class="br-skip-link" href="#main-content">Skip to main content</a>
+  const fragment = `<div class="dock-layout"><div class="page-scroll"><a class="skip-link" href="#main-content">Skip to main content</a>
 ${renderHeader()}
-<main id="main-content" tabindex="-1" class="br-example br-example--${id}">${content}</main>
+<main id="main-content" tabindex="-1" class="example">${content}</main>
 ${renderFooter()}</div>${renderContact()}</div>`;
   const html = fragment.replace(/href="([^"]+)"/g, (attribute, href) => {
     const slug = localPages.get(href);
@@ -76,7 +76,7 @@ function things() {
     {...townListings[4], category:'Hot springs'}
   ];
   // The ten images form one decorative mosaic between the heading and the searchable directory.
-  const mosaic = `<div class="br-page-mosaic" aria-hidden="true">${Array.from({length:10}, (_,i) => photograph(media['things'+String(i+1).padStart(2,'0')])).join('')}</div>`;
+  const mosaic = `<div class="page-mosaic" aria-hidden="true">${Array.from({length:10}, (_,i) => photograph(media['things'+String(i+1).padStart(2,'0')])).join('')}</div>`;
   const tripCards = [
     {title:'Dinosaur Discovery Tour',body:'Follow the Montana Dinosaur Trail through small towns and museums. Collect passport stamps along the way.',image:media.trip01,href:mt+'/trip-ideas/dinosaur-discovery-tour',action:'Plan your dinosaur trip'},
     {title:'A Stellar Adventure: Stargazing and History',body:'Spend the day in the eastern badlands. After dark, look up. The route also takes in Fort Peck Lake and small-town museums.',image:media.trip02,href:mt+'/trip-ideas/a-stellar-adventure-stargazing-and-history',action:'See the stargazing itinerary'}
@@ -87,10 +87,10 @@ function things() {
   ].map(([title,href],i) => travelCard({kind:'image-link',title,href:mt+href,image:media['activity0'+(i+1)],action:''}));
   return mainHeading('Things To Do') + mosaic +
     section(heading('Activities in Montana') + renderDirectory({items:listings,pageSize:9})) +
-    section(heading('How will you adventure?') + links(activities.map(([name,url]) => [name,mt+'/things-to-do/'+url])), 'br-page-band--paper') +
+    section(heading('How will you adventure?') + links(activities.map(([name,url]) => [name,mt+'/things-to-do/'+url])), '-paper') +
     hero('Somewhere in Montana',media.editorial,'is the first ride of many','h2') +
     section(heading('Trip ideas') + cardGrid(tripCards.map(item => travelCard({kind:'trip',...item})),2)) +
-    section(heading('You may also like') + cardGrid(related,4),'br-page-band--paper') + resources() + newsletter();
+    section(heading('You may also like') + cardGrid(related,4),'-paper') + resources() + newsletter();
 }
 
 function itinerary() {
@@ -104,16 +104,16 @@ function itinerary() {
       stops:[{title:'Lewistown',href:town('Lewistown')},{title:'Sluice Boxes State Park',href:'https://fwp.mt.gov/stateparks/sluice-boxes'},{title:'White Sulphur Springs',href:town('White Sulphur Springs')}]}
   ];
   return mainHeading('Three days in Central Montana','Trip ideas / Central Montana','Start with coffee in Helena. Follow the Rocky Mountain Front to Choteau, then spend an evening on the Missouri in Fort Benton.') +
-    section(locationPreview({name:'Fort Benton',region:'Central Montana',latitude:47.8187,longitude:-110.6673,href:town('Fort Benton')}),'br-page-band--paper br-page-band--compact') +
-    section(`<div class="br-page-split"><div><p class="br-pilot-kicker">On this drive</p>${heading('Helena to Lewistown')}<p class="br-page-lead">427 miles · 3 days</p><p>Hot springs, food and dinosaurs</p>
+    section(locationPreview({name:'Fort Benton',region:'Central Montana',latitude:47.8187,longitude:-110.6673,href:town('Fort Benton')}),'-paper -compact') +
+    section(`<div class="page-split"><div><p class="pilot-kicker">On this drive</p>${heading('Helena to Lewistown')}<p class="page-lead">427 miles · 3 days</p><p>Hot springs, food and dinosaurs</p>
       <p><a href="#day-one">View day one</a></p><h3>Before you go</h3>${links([resourceLinks[2],['Order a guidebook',mt+'/order-guidebooks']])}</div>
-      <div class="br-page-days" aria-label="Daily itinerary">${days.map((day,i)=>`<div id="day-${['one','two','three'][i]}">${itineraryDay(day)}</div>`).join('')}</div></div>`);
+      <div class="page-days" aria-label="Daily itinerary">${days.map((day,i)=>`<div id="day-${['one','two','three'][i]}">${itineraryDay(day)}</div>`).join('')}</div></div>`);
 }
 
 function park() {
   return mainHeading('Makoshika State Park','State parks / Southeast Montana','Glendive, Montana') +
-    section(locationPreview({name:'Makoshika State Park',region:'Southeast Montana',latitude:47.08972,longitude:-104.70633,href:'https://www.openstreetmap.org/?mlat=47.08972&mlon=-104.70633#map=14/47.08972/-104.70633'}),'br-page-band--paper br-page-band--compact') +
-    section(`<div class="br-page-split"><div>${heading('A stop in the badlands')}<p class="br-page-lead">Start at the visitor center for a look at Triceratops and T. rex fossils. Then head into the pines and badland formations of Montana’s largest state park.</p>
+    section(locationPreview({name:'Makoshika State Park',region:'Southeast Montana',latitude:47.08972,longitude:-104.70633,href:'https://www.openstreetmap.org/?mlat=47.08972&mlon=-104.70633#map=14/47.08972/-104.70633'}),'-paper -compact') +
+    section(`<div class="page-split"><div>${heading('A stop in the badlands')}<p class="page-lead">Start at the visitor center for a look at Triceratops and T. rex fossils. Then head into the pines and badland formations of Montana’s largest state park.</p>
       <a href="${sources['makoshika-state-park']}">Visit the park website</a></div>
       ${practicalInfo({title:'Good to know',rows:[['Nearest town','Glendive'],['Park size','11,538 acres'],['Things to do','Hiking, camping and fossil exhibits']]})}</div>`);
 }
@@ -122,16 +122,16 @@ function events() {
   const eventImage='https://a-us.storyblok.com/f/1022578/2200x1236/242171cd37/dji_0583-1.jpg/m/2400x1400/filters:quality(75)';
   return hero('Events', eventImage, 'See what’s happening around Montana.') +
     section(heading('Find an event') + renderEvents({pageSize:12})) +
-    section(heading('Add your event')+'<p>Share your community’s event with visitors planning a trip.</p>'+link(['Add your event',mt+'/add-an-event']),'br-page-band--paper') +
+    section(heading('Add your event')+'<p>Share your community’s event with visitors planning a trip.</p>'+link(['Add your event',mt+'/add-an-event']),'-paper') +
     resources() + newsletter();
 }
 
 function directory() {
   const nearby = [['Lonepine','7 miles'],['Plains','14 miles'],['Niarada','14 miles'],['Paradise','16 miles']];
   return hero('Hot Springs, Montana',media.townHero) +
-    section(heading('About Hot Springs')+'<p class="br-page-lead">The mineral springs gave this town its name. Founded in 1910, Hot Springs sits at the edge of the Flathead Indian Reservation.</p>') +
-    section(`<div class="br-page-split br-page-split--directory"><div>${heading('Visit Hot Springs')}${renderDirectory({items:townListings,pageSize:3,filters:'town',mapBounds:[-114.71,47.58,-114.64,47.64]})}</div>
-      <aside class="br-page-aside">${heading('Additional information')}<h3>Visitor information</h3>${links([['Glacier Country','https://glaciermt.com'],['Hot Springs Chamber',townListings[2].website]])}
+    section(heading('About Hot Springs')+'<p class="page-lead">The mineral springs gave this town its name. Founded in 1910, Hot Springs sits at the edge of the Flathead Indian Reservation.</p>') +
+    section(`<div class="page-split -directory"><div>${heading('Visit Hot Springs')}${renderDirectory({items:townListings,pageSize:3,filters:'town',mapBounds:[-114.71,47.58,-114.64,47.64]})}</div>
+      <aside class="page-aside">${heading('Additional information')}<h3>Visitor information</h3>${links([['Glacier Country','https://glaciermt.com'],['Hot Springs Chamber',townListings[2].website]])}
       ${practicalInfo({title:'Quick facts',rows:[['Population','558'],['Elevation','2,831 feet'],['Region','Glacier Country']]})}
       <h3>Nearby towns</h3>${links(nearby.map(([name,distance])=>[name+' · '+distance,mt+'/cities-towns/'+name.toLowerCase()]))}</aside></div>`) + resources() + newsletter();
 }
@@ -148,15 +148,15 @@ function listing() {
   ];
   const map='https://maps.google.com/?q=47.609830982352534,-114.67195423862304';
   const nearby=townListings.slice(0,4).map(item=>travelCard({kind:'image-link',title:item.title,image:item.image,href:item.href,eyebrow:item.category,action:''}));
-  return section(`<div class="br-page-split br-page-split--listing"><div><h1 class="br-page-title">Symes Hot Springs Hotel &amp; Mineral Baths</h1>
-      <p class="br-pilot-kicker">Restaurant · Hotel/motel · Hot springs resort | Hot Springs</p><p class="br-page-lead">The Symes has welcomed guests since 1928. Its outdoor mineral pools are open year-round. Stay in the hotel, an apartment or a cabin.</p>
+  return section(`<div class="page-split -listing"><div><h1 class="page-title">Symes Hot Springs Hotel &amp; Mineral Baths</h1>
+      <p class="pilot-kicker">Restaurant · Hotel/motel · Hot springs resort | Hot Springs</p><p class="page-lead">The Symes has welcomed guests since 1928. Its outdoor mineral pools are open year-round. Stay in the hotel, an apartment or a cabin.</p>
       <p>32 rooms · 7 apartments · 9 cabins</p><p>${link(['Own or manage this listing?','https://business.visitmt.com/'])}</p>
-      <h2 class="br-page-heading">Contact the hotel</h2><address>${links([['209 Wall St., Hot Springs, MT 59845',map],['Hotel website','https://www.symeshotsprings.com'],['symes@hotsprgs.net','mailto:symes@hotsprgs.net'],['406-741-2361','tel:+14067412361'],['Hot Springs, Montana',sources['hot-springs']]])}</address></div>
+      <h2 class="page-heading">Contact the hotel</h2><address>${links([['209 Wall St., Hot Springs, MT 59845',map],['Hotel website','https://www.symeshotsprings.com'],['symes@hotsprgs.net','mailto:symes@hotsprgs.net'],['406-741-2361','tel:+14067412361'],['Hot Springs, Montana',sources['hot-springs']]])}</address></div>
       <div>${gallery({photos})}</div></div>`) +
     section(`<nav aria-label="Listing information">${links([['Activities','#activities'],['Services','#services'],['Directions','#directions']])}</nav>
-      <div class="br-page-info-grid"><section id="activities">${heading('Activities')}<ul><li>Hot springs</li><li>Swimming</li><li>Water recreation</li><li>Family reunions</li><li>Weddings</li></ul></section>
+      <div class="page-info-grid"><section id="activities">${heading('Activities')}<ul><li>Hot springs</li><li>Swimming</li><li>Water recreation</li><li>Family reunions</li><li>Weddings</li></ul></section>
       <section id="services">${heading('Services')}<ul><li>Outdoor pool and hot tub</li><li>Restaurant and breakfast</li><li>Sauna and spa</li><li>Internet access</li><li>Pets allowed</li></ul></section>
-      <section id="directions">${heading('Directions')}<p>Hot Springs is off Montana Highway 28 between Plains and Elmo. The hotel is on Wall Street.</p>${link(['Get directions',map])}</section></div>`,'br-page-band--paper') +
+      <section id="directions">${heading('Directions')}<p>Hot Springs is off Montana Highway 28 between Plains and Elmo. The hotel is on Wall Street.</p>${link(['Get directions',map])}</section></div>`,'-paper') +
     section(heading('Places nearby')+cardGrid(nearby,4)) + resources() + newsletter();
 }
 

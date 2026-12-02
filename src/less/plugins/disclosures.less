@@ -1,0 +1,38 @@
+.disclosure {
+  .-white-bg;
+  border: 1px solid @line;
+  border-radius: 0.5rem;
+  max-width: 100%;
+  width: 21.5rem;
+  > summary {
+    .-flex;
+    .-pointer;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+    list-style: none;
+  }
+  > summary::-webkit-details-marker {
+    display: none;
+  }
+  > summary::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    background: url("../assets/controls/open.svg") center no-repeat;
+  }
+  &[open] > summary::after {
+    background-image: url("../assets/controls/disclosure-close.svg");
+  }
+  > :where(div, p) {
+    padding: 0 1rem 1rem;
+    margin: 0;
+  }
+}
+.disclosure > summary:focus-visible {
+  .control-focus();
+}

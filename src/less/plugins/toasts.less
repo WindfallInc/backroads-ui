@@ -1,0 +1,38 @@
+.toast {
+  .-flex();
+  .-white();
+  align-items: center;
+  gap: 0.625rem;
+  background: @ink;
+  border-radius: 0.75rem;
+  width: 20rem;
+  max-width: 100%;
+  min-height: 3.5rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.3125rem;
+  overflow-wrap: anywhere;
+
+  .control-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .plain-button {
+    margin-inline-start: auto;
+    padding-inline: 0;
+    color: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.0625rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  // Saved and removed share the base tone.
+  &.-error {
+    background: @rust;
+  }
+}

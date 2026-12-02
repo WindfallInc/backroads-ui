@@ -420,25 +420,6 @@
   },
   {
     "group": "Controls & forms",
-    "name": "Alert",
-    "figma": "3:837",
-    "states": [
-      {
-        "Tone": "Information"
-      },
-      {
-        "Tone": "Success"
-      },
-      {
-        "Tone": "Caution"
-      },
-      {
-        "Tone": "Error"
-      }
-    ]
-  },
-  {
-    "group": "Controls & forms",
     "name": "Accordion",
     "figma": "3:857",
     "states": [

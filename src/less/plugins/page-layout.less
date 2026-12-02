@@ -1,0 +1,52 @@
+// Composition shared by the seven Pilot templates. Card, form and interaction styles belong to the component plugins.
+.example-body { margin: 0; }
+.page-scroll { min-inline-size: 0; }
+.example {
+  color: @gray-900;
+  background: @white;
+  overflow-wrap: anywhere;
+  :is(p, ul, ol, address) { line-height: 1.55; }
+  address { font-style: normal; }
+}
+.page-wrap {
+  box-sizing: border-box;
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.75rem);
+}
+.page-band {
+  .-block();
+  padding-block: clamp(1.75rem, 4.4vw, 4rem);
+  &.-compact { padding-block: clamp(1.25rem, 2.8vw, 2.25rem); }
+  &.-paper { .-instate-light-bg(); }
+}
+.page-band.-paper + .page-band.-paper { padding-block-start: 0; }
+.page-title, .page-heading {
+  margin: 0;
+  color: inherit;
+  font-family: var(--br-font-serif, Georgia, serif);
+  font-weight: 400;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.page-title { font-size: clamp(2.25rem, 5vw, 4.5rem); }
+.page-heading { margin-block-end: 1rem; font-size: clamp(1.7rem, 3vw, 2.75rem); }
+.page-lead { max-inline-size: 64ch; margin-block: .9rem; font-size: clamp(1.0625rem, 1.55vw, 1.45rem); }
+.page-card-grid, .page-info-grid { display: grid; gap: clamp(.85rem, 2vw, 1.5rem); }
+.page-card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.page-card-grid.-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.page-card-grid.-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.page-split, .page-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1.5rem, 4vw, 3rem); }
+.page-split.-directory { grid-template-columns: minmax(0,2.3fr) minmax(13rem,1fr); }
+.page-split.-listing { grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); }
+.page-split > *, .page-info-grid > * { min-width: 0; }
+.page-info-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-block-start: 1.75rem; }
+.page-info-grid ul { padding-left: 1.3rem; list-style: disc; }
+.page-days { display: grid; gap: .75rem; }
+@media (max-width: 52rem) {
+  .page-split, .page-info-grid { grid-template-columns: 1fr; }
+  .page-card-grid.-four { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 38rem) {
+  .page-card-grid, .page-card-grid.-two, .page-card-grid.-four { grid-template-columns: 1fr; }
+}

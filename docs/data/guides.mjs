@@ -20,28 +20,26 @@ function paletteRows(palette, escape) {
     }).join('');
 }
 
-export function makeGuides({code,e,repo,figma,palette}) {
+export function makeGuides({code,e,figma,palette}) {
     const f = id => figma + '?node-id=' + id;
     const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
     const table = (headers,rows) => `<div class="doc-table"><table><thead><tr>${headers.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
     const guides = [
         {id:'installation',title:'Installation',description:'Build the fork locally and connect it to a static page or an existing Pilot application.',content:
-            section('Build and run the guide','<p>Clone the Windfall fork. Use the Node version declared in the package manifest and the committed lockfile.</p>'+code('Terminal',`git clone --branch feature/backroads-ui ${repo}.git
-cd backroads-ui
-npm ci
+            section('Build and run the guide','<p>Run these commands from the root of the local fork using its committed lockfile.</p>'+code('Terminal',`npm ci
 npm run build
 npm run docs:serve`)+ '<p>The local documentation opens at <a href="http://127.0.0.1:4173/">127.0.0.1:4173</a>. Run <code>npm run build</code> after changing a component or documentation example.</p>')+
             section('Use the compiled distribution','<p>Copy <code>dist/css</code>, <code>dist/js</code> and <code>dist/assets</code> into your public asset directory. The standalone JavaScript bundle registers the Backroads behaviors and starts Alpine.</p>'+code('HTML',`<link rel="stylesheet" href="/backroads/css/app.css">
 <script defer src="/backroads/js/backroads.js"></script>
 
-<a class="br-btn" href="/events">See events</a>`)+ '<p>Change the public prefix to match the host. A copied component that references <code>assets/controls/</code> should resolve that path through your template’s asset helper.</p>')+
-            section('Use only the utilities','<p><a href="../css/utilities.css" download="utilities.css">Download the utility CSS</a> · <a href="https://github.com/WindfallInc/backroads-ui/archive/refs/heads/feature/backroads-ui.zip">Download the complete source and distribution</a></p><p>For a Pilot template that already supplies its own components and base typography, load the standalone utility bundle. It includes the palette, grids, modifiers, responsive rules and focus treatments. It has no JavaScript dependency. The full stylesheet already includes these utilities, so choose one stylesheet for a given page.</p>'+code('HTML','<link rel="stylesheet" href="/backroads/css/utilities.css">')+code('JavaScript',"import '@windfall/backroads-ui/css/utilities';")+ '<p>To call a modifier from a custom component without emitting the entire utility sheet, import the LESS source by reference from a path relative to your own LESS entry. The package also exports <code>@windfall/backroads-ui/less/utilities</code> for bundlers that resolve package exports.</p>'+code('LESS',`@import (reference) "../node_modules/@windfall/backroads-ui/src/less/utilities.less";
+<a class="button -primary -white" href="/events">See events</a>`)+ '<p>Change the public prefix to match the host. A copied component that references <code>assets/controls/</code> should resolve that path through your template’s asset helper.</p>')+
+            section('Use only the utilities','<p><a href="../css/utilities.css" download="utilities.css">Download the utility CSS</a></p><p>For a Pilot template that already supplies its own components and base typography, load the standalone utility bundle. It includes the palette, grids, modifiers, responsive rules and focus treatments. It has no JavaScript dependency. The full stylesheet already includes these utilities, so choose one stylesheet for a given page.</p>'+code('HTML','<link rel="stylesheet" href="/backroads/css/utilities.css">')+code('JavaScript',"import '@windfall/backroads-ui/css/utilities';")+ '<p>To call a modifier from a custom component without emitting the entire utility sheet, import the LESS source by reference from a path relative to your own LESS entry. The package also exports <code>@windfall/backroads-ui/less/utilities</code> for bundlers that resolve package exports.</p>'+code('LESS',`@import (reference) "../node_modules/@windfall/backroads-ui/src/less/utilities.less";
 
 .visitor-note {
   .-padding-20();
   .-instate-light-bg();
 }`))+
-            section('Register with an existing Alpine app','<p>When Pilot already starts Alpine, import the registration entry in its existing bootstrap file before its single call to <code>Alpine.start()</code>. Install the Git dependency in the consuming project and use the compiled stylesheet from the distribution.</p>'+code('Terminal','npm install github:WindfallInc/backroads-ui#feature/backroads-ui')+code('JavaScript',`import Alpine from 'alpinejs';
+            section('Register with an existing Alpine app','<p>When Pilot already starts Alpine, import the registration entry in its existing bootstrap file before its single call to <code>Alpine.start()</code>. Install the local fork in the consuming project and import its compiled stylesheet. Adjust the path for your checkout.</p>'+code('Terminal','npm install ../backroads-ui')+code('JavaScript',`import Alpine from 'alpinejs';
 import { registerBackroads } from '@windfall/backroads-ui/register';
 import '@windfall/backroads-ui/css';
 
@@ -68,7 +66,7 @@ Alpine.start();`))+
   .-instate-light-bg();
   .-big-sky-blue();
 }`)+code('HTML','<aside class="editor-note">Seasonal hours may change.</aside>'))+
-            section('Keep state and layout predictable','<p>The inherited Orca button, table and form skins are scoped inside <code>.orca-legacy</code>. Existing templates can opt in to those styles; the Orca grid classes and Backroads components work in the normal document.</p><p>Name a reusable block with a <code>br-</code> prefix. Use <code>__element</code> for its parts and <code>--variation</code> for a named variation. Use the leading hyphen for Orca utilities. Select existing semantic HTML before introducing Alpine state.</p><p>Register reusable interactions with <code>Alpine.data()</code>. Use a real button for an action, bind its state to the relevant ARIA attribute and scope its IDs with <code>x-id</code> when a block can repeat.</p><p><a href="https://github.com/WindfallInc/Orca">Upstream Orca</a> · <a href="https://lesscss.org/features/#mixins-feature">LESS mixins</a> · <a href="https://alpinejs.dev/globals/alpine-data">Alpine data providers</a></p>')
+            section('Keep state and layout predictable','<p>The inherited Orca button, table and form skins are scoped inside <code>.orca-legacy</code>. Existing templates can opt in to those styles; the Orca grid classes and Backroads components work in the normal document.</p><p>Start each component with its base class. Add leading-hyphen modifiers for variations, as in <code>button -primary -white -with-icon</code>. Reuse utilities for shared properties and scope component-specific modifiers in its plugin. Select existing semantic HTML before introducing Alpine state.</p><p>Register reusable interactions with <code>Alpine.data()</code>. Use a real button for an action, bind its state to the relevant ARIA attribute and scope its IDs with <code>x-id</code> when a block can repeat.</p><p><a href="https://github.com/WindfallInc/Orca">Upstream Orca</a> · <a href="https://lesscss.org/features/#mixins-feature">LESS mixins</a> · <a href="https://alpinejs.dev/globals/alpine-data">Alpine data providers</a></p>')
         },
         {id:'grid',title:'Orca grid',description:'Build responsive sections with Orca’s named spans, gutters and container widths.',content:
             section('Start with a 12-track row','<p>Put <code>row:grid</code> or <code>box-grid</code> on the container. Give each direct child a named span. In HTML the responsive class is written literally, for example <code>md:six</code>. Orca escapes the colon in its stylesheet.</p>'+code('HTML',gridMarkup)+ '<p><a href="../previews/orca-grid.html">Open the working grid and resize your browser</a>.</p>')+
@@ -112,7 +110,7 @@ Alpine.start();`))+
                 ['Categories and results','Render real options and results server-side. Enhance them with the event and directory controllers when Alpine starts.']
             ]))+
             section('Bind safe content at the template boundary','<p>This Blade-style example shows the field mapping for a linked business name. Replace the field names with the variables exposed by your Pilot block. Pass only a URL validated by the server. The escaped double braces keep the editor’s title and alt text as text.</p>'+code('Pilot template example',`<article>
-  <h2><a class="br-link" href="{{ $listingUrl }}">{{ $listingTitle }}</a></h2>
+  <h2><a class="link" href="{{ $listingUrl }}">{{ $listingTitle }}</a></h2>
   @if ($town)
     <p>{{ $town }}</p>
   @endif

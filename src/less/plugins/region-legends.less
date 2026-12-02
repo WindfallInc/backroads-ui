@@ -1,0 +1,32 @@
+.panel.-legend {
+  summary { .-main-font-semibold(); }
+
+  .region-list {
+    display: grid;
+    gap: .3rem;
+    padding-inline-start: 0;
+    list-style: none;
+    counter-reset: region;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    counter-increment: region;
+    &::before {
+      content: counter(region) / '';
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      color: @timberline-green;
+      background: @gray-100;
+      font-weight: 600;
+    }
+    &[aria-current='location']::before {
+      color: @white;
+      background: @timberline-green;
+    }
+  }
+}

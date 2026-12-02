@@ -1,5 +1,35 @@
+export const tripToastMessages = {
+  saved: 'Added to your trip',
+  removed: 'Stop removed',
+  error: 'Couldn’t save this stop'
+};
+
 // Register before Alpine.start(). Every instance owns its own interaction state.
 export function registerControls(Alpine) {
+  Alpine.data('brTripToast', initialTone => ({
+    tone: initialTone,
+    saved: initialTone === 'saved',
+    announcement: '',
+    get message() {
+      return tripToastMessages[this.tone] || '';
+    },
+    show(tone) {
+      this.tone = tone;
+      this.saved = tone === 'saved';
+      this.announcement = this.message;
+    },
+    act() {
+      if (this.tone === 'error') {
+        this.show('saved');
+      } else {
+        this.saved = !this.saved;
+        this.tone = '';
+        this.announcement = 'Last change undone.';
+      }
+      this.$refs.trigger.focus();
+    }
+  }));
+
   Alpine.data('brDialog', () => ({
     opener: null,
     open(trigger) {

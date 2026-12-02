@@ -1,0 +1,29 @@
+.tip {
+  display: inline-flex;
+  position: relative;
+  justify-content: center;
+  width: 13.625rem;
+  max-width: 100%;
+  .icon-button {
+    min-width: 2rem;
+    min-height: 2rem;
+    border-color: @line;
+  }
+}
+.tip-body {
+  position: absolute;
+  z-index: 3;
+  bottom: 100%;
+  width: 13.25rem;
+  max-width: 100%;
+  padding: 0.625rem;
+  color: @white;
+  background: @ink;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.3125rem;
+}
+.tip.-below .tip-body {
+  bottom: auto;
+  top: 100%;
+}

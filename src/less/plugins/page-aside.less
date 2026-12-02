@@ -1,0 +1,22 @@
+.page-aside {
+  position: relative;
+  padding-inline-start: clamp(1rem, 2.8vw, 2rem);
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    background: @gray-300;
+    pointer-events: none;
+  }
+  h3 { margin-block: 1em .4em; }
+  .page-links { display: block; }
+}
+
+@media (max-width: 52rem) {
+  .page-aside {
+    padding: 1rem 0 0;
+    &::before { inset: 0 0 auto; width: auto; height: 1px; }
+  }
+}

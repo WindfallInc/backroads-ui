@@ -1,0 +1,27 @@
+.pagination {
+  .-inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.page-button {
+  .icon-button();
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border-color: transparent;
+  &.-previous,
+  &.-next {
+    border-color: @line;
+  }
+}
+.page-button[aria-current="page"] {
+  color: @white;
+  background: @gray-900;
+  text-decoration: underline;
+}
+
+.page-button.-previous:disabled img {
+  content: url("../assets/controls/previous.svg");
+}
+.page-button.-next:disabled img {
+  content: url("../assets/controls/page-next-disabled.svg");
+}

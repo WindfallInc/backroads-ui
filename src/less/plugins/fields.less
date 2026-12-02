@@ -1,0 +1,122 @@
+.field,
+.group {
+  .stack();
+  max-width: 100%;
+  width: 20rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.group legend,
+.label,
+label.label {
+  .control-type();
+  color: @gray-900;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  margin: 0;
+  padding: 0;
+}
+.field small,
+.hint {
+  color: @gray-600;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.field .error {
+  color: @rust;
+  font-size: 0.9375rem;
+}
+.field input.input,
+.field select.input,
+.field textarea.input {
+  .control-type();
+  .-white-bg;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid @gray-500;
+  border-radius: 0.5rem;
+  color: @gray-900;
+  box-shadow: none;
+  &:disabled {
+    .control-disabled();
+  }
+  &::placeholder {
+    color: @gray-600;
+    opacity: 1;
+  }
+  &[aria-invalid="true"] {
+    border: 2px solid @rust;
+  }
+  &:focus-visible {
+    .control-focus();
+  }
+}
+.field select.input {
+  appearance: none;
+  padding-inline-end: 2.75rem;
+  background: @white url("../assets/controls/chevron.svg") right 0.875rem
+    center / 1rem 1rem no-repeat;
+}
+.field textarea.input {
+  resize: vertical;
+  min-height: 6.25rem;
+}
+.field .search-box {
+  .-relative;
+  width: 100%;
+  input.input {
+    padding-inline-start: 2.5rem;
+  }
+  > .control-icon {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    inset-block-start: 0.875rem;
+    pointer-events: none;
+  }
+}
+
+.field select.input:disabled {
+  background-image: url("../assets/controls/chevron-disabled.svg");
+}
+.field .search-box input {
+  padding-inline-end: 2.5rem;
+}
+.field .search-box input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.field .search-clear,
+.field .search-box.-loading::after {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.field .search-clear {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.field .search-box.-loading::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: 2px dashed @pine;
+  border-radius: 50%;
+}
+.field input[type="date"] {
+  background: @white url("../assets/controls/calendar.svg") 0.75rem center
+    no-repeat;
+  padding-inline-start: 2.5rem;
+}

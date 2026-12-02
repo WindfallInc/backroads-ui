@@ -4,6 +4,146 @@ import { readdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { serveDocs } from './serve.mjs';
 
+const styleValue = (locator, property = 'backgroundColor') =>
+  locator.evaluate(async (element, key) => {
+    await new Promise(requestAnimationFrame);
+    await Promise.all(element.getAnimations().map(animation => animation.finished));
+    return getComputedStyle(element)[key];
+  }, property);
+
+async function checkButtonVariants(page, goto) {
+  await goto(page, 'previews/controls-button.html');
+  for (const tone of ['primary', 'secondary', 'accent']) {
+    const link = page.locator(`a.button.-${tone}`).first();
+    await page.mouse.move(0, 0);
+    const resting = await styleValue(link);
+    if (tone !== 'secondary') assert.equal(await styleValue(link, 'color'), 'rgb(255, 255, 255)');
+    await link.hover();
+    const hovered = await styleValue(link);
+    assert.notEqual(hovered, resting, tone + ' hover');
+    await page.mouse.down();
+    assert.notEqual(await styleValue(link), hovered, tone + ' pressed');
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+    await page.keyboard.press('Tab');
+    await link.focus();
+    assert.ok(await link.evaluate(el => el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth) >= 2));
+  }
+
+  // Exercise the documented icon markup with both size modifiers on native buttons.
+  await page.locator('#doc-specimen').evaluate(el => {
+    el.insertAdjacentHTML('beforeend', ['compact', 'roomy'].map(size =>
+      `<button class="button -primary -white -with-icon -${size}">Button Test <i class="arrow-left" aria-hidden="true"></i></button>`
+    ).join(''));
+  });
+  const compact = page.locator('button.-compact').last(), roomy = page.locator('button.-roomy').last();
+  assert.ok((await roomy.boundingBox()).height > (await compact.boundingBox()).height);
+  assert.ok(await compact.locator('.arrow-left').evaluate(el => el.offsetWidth > 0 && getComputedStyle(el).maskImage !== 'none'));
+  for (const tone of ['primary', 'secondary', 'accent']) {
+    await compact.evaluate((el, value) => { el.className = 'button -compact -' + value; el.disabled = true; }, tone);
+    assert.equal(await styleValue(compact, 'pointerEvents'), 'none');
+    assert.equal(await styleValue(compact), 'rgb(243, 244, 246)');
+  }
+}
+
+async function checkToasts(page, goto) {
+  await goto(page, 'previews/controls-toast.html');
+  for (const [index, tone] of ['saved', 'removed', 'error'].entries()) {
+    const block = page.locator('.stack:has(> .toast)').nth(index);
+    const current = block.locator('.toast');
+    const toast = block.locator('.toast.-' + tone);
+    const currentTrigger = block.getByRole('button', { name: tone === 'removed' ? 'Remove this stop' : 'Save this stop' });
+    await toast.waitFor();
+    const background = tone === 'error' ? 'rgb(157, 50, 26)' : 'rgb(17, 24, 39)';
+    assert.equal(await styleValue(toast), background);
+    const bounds = await toast.boundingBox();
+    assert.equal(bounds.width, 320);
+    assert.equal(bounds.height, 56);
+    assert.equal(await styleValue(toast, 'borderRadius'), '12px');
+    assert.equal(await styleValue(toast, 'color'), 'rgb(255, 255, 255)');
+    assert.ok(await toast.locator('img:visible').evaluate(el => el.complete && el.naturalWidth > 0));
+    await toast.getByRole('button', { name: tone === 'error' ? 'Retry' : 'Undo' }).click();
+    assert.ok(await currentTrigger.evaluate(el => el === document.activeElement));
+    if (tone === 'error') {
+      await current.getByRole('button', { name: 'Undo' }).waitFor();
+      assert.ok(await current.evaluate(el => el.classList.contains('-saved')));
+    } else {
+      await current.waitFor({ state: 'hidden' });
+      const savedBeforeChange = tone === 'removed';
+      assert.equal(await currentTrigger.getAttribute('aria-pressed'), String(savedBeforeChange));
+      await currentTrigger.click();
+      await toast.waitFor();
+      assert.equal(await currentTrigger.getAttribute('aria-pressed'), String(!savedBeforeChange));
+    }
+  }
+}
+
+async function checkCardsAndAccents(page, goto) {
+  await goto(page, 'previews/travel-base-card.html');
+  const geometry = await page.locator('.card.-with-footer').evaluate(async el => {
+    el.classList.add('-with-image', '-with-footer', '-rounded', '-stacked');
+    el.insertAdjacentHTML('afterbegin','<div class="image"></div>');
+    await new Promise(requestAnimationFrame);
+    await Promise.all(el.getAnimations().map(animation => animation.finished));
+    const card = getComputedStyle(el), image = el.querySelector('.image').getBoundingClientRect();
+    return { top: parseFloat(card.paddingTop), image: image.height, round: parseFloat(card.borderRadius),
+      clipped: card.overflow, gap: parseFloat(card.marginTop),
+      footerBelow: el.querySelector('footer').getBoundingClientRect().top >= image.bottom };
+  });
+  assert.ok(geometry.top >= geometry.image && geometry.image > 0 && geometry.round > 0 &&
+    geometry.clipped === 'hidden' && geometry.gap > 0 && geometry.footerBelow, 'Combined Orca card modifiers');
+  await goto(page, 'previews/travel-event-card.html');
+  await page.getByText('Preview category colors').click();
+  const category = page.getByRole('combobox');
+  const surfaces = new Set();
+  for (const option of await category.locator('option').evaluateAll(options => options.map(o => o.value))) {
+    await category.selectOption(option);
+    const card = page.locator('.event-surfaces .card.-event' + (option === 'default' ? '' : '.-' + option));
+    const gradient = await styleValue(card, 'backgroundImage');
+    assert.match(gradient, /gradient/);
+    assert.ok(!surfaces.has(gradient), 'Distinct event category surface for ' + option);
+    surfaces.add(gradient);
+  }
+  for (const [name, selector] of [['travel-advisory', '.panel.-advisory'], ['rich-text', '.rich aside']]) {
+    await goto(page, 'previews/travel-' + name + '.html');
+    const accent = await page.locator(selector).first().evaluate(el => {
+      const base = getComputedStyle(el), before = getComputedStyle(el, '::before');
+      return { positioned: before.position === 'absolute', start: before.insetInlineStart,
+        width: parseFloat(before.width), clipped: base.overflow === 'hidden',
+        uniformBorder: base.borderInlineStartWidth === base.borderInlineEndWidth };
+    });
+    assert.ok(accent.positioned && accent.start === '0px' && accent.width > 0 && accent.clipped && accent.uniformBorder, name);
+  }
+}
+
+async function checkPilotViews(page, goto) {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await goto(page, 'previews/pilot-mega-menu.html');
+    for (const label of ['Where To Stay', 'Plan Your Trip', 'Montana Stories', 'More', 'Search', 'Things To Do']) {
+      const summary = page.locator(`summary[aria-label="${label}"]`);
+      await summary.click();
+      await page.locator(`details[open] > summary[aria-label="${label}"]`).waitFor();
+      await page.waitForFunction(() => document.querySelectorAll('details[data-br-panel][open]').length === 1);
+    }
+    await goto(page, 'previews/pilot-directory-results.html');
+    await page.getByRole('button', { name: 'Map', exact: true }).click();
+    await page.locator('.module-grid.-list').waitFor();
+    assert.ok(await page.locator('.catalog-map iframe').isVisible());
+    await page.getByRole('button', { name: 'Grid', exact: true }).click();
+    await page.locator('.module-grid.-list').waitFor({state:'detached'});
+    await goto(page, 'previews/pilot-events-search.html');
+    const toggle = page.locator('[x-ref="filtersToggle"]');
+    const expanded = width >= 720;
+    await page.locator('.catalog[data-br-enhanced]').waitFor();
+    assert.equal(await toggle.getAttribute('aria-expanded'), String(expanded));
+    if (!expanded) {
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    }
+  }
+}
+
 const require = createRequire(import.meta.url);
 const { server, url } = await serveDocs({ port: 0, prefix: '/backroads-ui/' });
 const issues = [];
@@ -66,6 +206,11 @@ try {
   await clear.click();
   assert.ok(await catalog.locator('[data-br-result]:not([hidden])').count() > 0);
 
+  await checkButtonVariants(page, goto);
+  await checkToasts(page, goto);
+  await checkCardsAndAccents(page, goto);
+  await checkPilotViews(page, goto);
+
   const previews = await readdir(new URL('../dist/previews/', import.meta.url));
   const pages = await readdir(new URL('../dist/examples/', import.meta.url));
   const names = ['index.html', 'guides/installation.html', 'utilities/index.html', 'components/controls-modal.html',
@@ -91,11 +236,11 @@ try {
     const p = await context.newPage();
     for (let name = queue.shift(); name; name = queue.shift()) {
       await checkView(p, name, 320, true);
-      if (name.startsWith('examples/') || name === 'index.html') await checkView(p, name, 1280, true);
+      await checkView(p, name, 1280, true);
     }
     await p.close();
   }));
-  console.log('Tested search, modal focus, keyboard tabs, suggestions, stepper, event filtering and ' + names.length + ' responsive views.');
+  console.log('Tested modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
   if (issues.length) throw new Error([...new Set(issues)].join('\n'));
 } finally {
   if (browser) await browser.close();

@@ -1,0 +1,32 @@
+.progress {
+  display: grid;
+  gap: 0.5rem;
+  width: 18rem;
+  max-width: 100%;
+}
+.progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.5rem;
+}
+.progress-bar {
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.25rem;
+  background: @mist;
+  &::-webkit-progress-bar {
+    background: @mist;
+  }
+  &::-webkit-progress-value {
+    background: @pine;
+    border-radius: inherit;
+  }
+  &::-moz-progress-bar {
+    background: @pine;
+    border-radius: inherit;
+  }
+}

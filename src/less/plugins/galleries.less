@@ -1,0 +1,46 @@
+.gallery {
+  .travel-surface();
+  margin: 0;
+
+  figure { margin: 0; }
+  figcaption { padding: .75rem .5rem; }
+  .gallery-thumbs a { .travel-action(); }
+  .gallery-tools, .gallery-thumbs { .travel-tools(); padding: .4rem; }
+  .gallery-thumbs a {
+    padding: .15rem;
+    border: 2px solid @gray-500;
+
+    &[aria-current='true'] {
+      .selected-travel-action();
+      outline: 2px solid @sapphire-green;
+      outline-offset: 1px;
+    }
+  }
+  .gallery-thumbnail { .-object-cover(); width: 3.75rem; height: 2.75rem; border-radius: .3rem; }
+
+  dialog {
+    max-width: min(48rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 1rem;
+    border: none;
+    border-radius: .75rem;
+    color: @gray-900;
+    background: @white;
+
+    &::backdrop { background: fade(@gray-900, 82%); }
+    img { .-object-contain(); max-height: 60dvh; }
+  }
+}
+
+.gallery {
+  header.gallery-tools { justify-content: space-between; }
+  .gallery-thumbs button {
+    border: 1px solid @gray-500;
+    border-radius: .5rem;
+    background: transparent;
+    padding: .15rem;
+    cursor: pointer;
+    &[aria-pressed='true'] { outline: 2px solid @timberline-green; }
+  }
+}

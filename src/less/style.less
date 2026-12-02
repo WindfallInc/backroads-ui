@@ -2,8 +2,8 @@
 :where(html) { scroll-padding-block: 1rem; }
 [hidden]:not([hidden="until-found"]), [x-cloak] { display: none !important; }
 :focus-visible { .focus-ring(); }
-.br-skip-link:not(:focus) { .-sr-only(); }
-.br-skip-link:focus {
+.skip-link:not(:focus) { .-sr-only(); }
+.skip-link:focus {
   position: fixed;
   inset: .75rem auto auto .75rem;
   z-index: 10000;
@@ -19,7 +19,7 @@
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 }

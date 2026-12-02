@@ -40,7 +40,7 @@ const css = await readFile(path.join(dist, 'css/app.css'), 'utf8');
 assert.ok(!css.includes('construction-orange-550'));
 const utilityCss = await readFile(path.join(dist, 'css/utilities.css'), 'utf8');
 assert.ok(utilityCss.includes('.-flex-center') && utilityCss.includes('.-big-sky-blue'));
-assert.ok(!utilityCss.includes('.br-btn'), 'The standalone utility CSS should exclude component rules');
+assert.ok(!/(?:^|[},])\.button(?:[,{.:])/.test(utilityCss), 'The standalone utility CSS should exclude component rules');
 const recipes = utilities.map(item => item.less).join('\n');
 const renderRecipes = entry => less.render('@import (reference) "src/less/' + entry + '.less";\n' + recipes, { filename: path.join(root, 'recipes.less') });
 assert.equal((await renderRecipes('utilities')).css, (await renderRecipes('app')).css, 'Utility recipes should match across both entry points');
@@ -68,6 +68,13 @@ for (const filename of [...inventory].filter(n => n.endsWith('.html'))) {
   const html = await readFile(path.join(dist, filename), 'utf8');
   const anchors = new Set(), links = [];
   const parser = new Parser({ onopentag(tag, attrs) {
+    if (attrs.class && (filename.startsWith('previews/') || filename.startsWith('examples/'))) {
+      for (const name of attrs.class.split(/\s+/)) {
+        if (name === 'alert' || name.startsWith('br-') || /^[a-z][\w-]*--[a-z]/.test(name)) {
+          errors.push(filename + ' uses a retired component class: ' + name);
+        }
+      }
+    }
     if (attrs.id) {
       if (anchors.has(attrs.id)) errors.push(filename + ' duplicate id ' + attrs.id);
       anchors.add(attrs.id);

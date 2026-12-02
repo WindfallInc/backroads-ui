@@ -1,0 +1,33 @@
+.quick-contact {
+  container-type: normal;
+  .-flex();
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.75rem;
+  width: fit-content;
+  border-radius: 0.625rem 0.625rem 0 0;
+  background: @gray-900;
+  color: white;
+  padding: 0 0.75rem env(safe-area-inset-bottom, 0);
+}
+.quick-contact a {
+  .-inline-flex();
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.quick-contact svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+@media (max-width: 52rem) {
+  .quick-contact a:last-child {
+    display: none;
+  }
+}

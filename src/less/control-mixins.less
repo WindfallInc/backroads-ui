@@ -1,0 +1,38 @@
+.control-type() {
+  .-main-font;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.control-focus() {
+  .focus-ring(@camas-blue, 2px, 2px);
+  box-shadow: 0 0 0 2px @white;
+}
+.control-pill() {
+  .-inline-flex;
+  .-rounded-full;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.control-action() {
+  .control-type();
+  .-pointer;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid transparent;
+  color: @gray-900;
+  background: transparent;
+  text-align: center;
+  text-decoration: none;
+}
+
+.control-disabled() {
+  color: @gray-600;
+  background: @gray-100;
+  border-color: @gray-400;
+  cursor: not-allowed;
+}

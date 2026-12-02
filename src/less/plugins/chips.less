@@ -1,0 +1,39 @@
+.chip {
+  .control-action();
+  .control-pill();
+  gap: 7px;
+  min-height: 2.5rem;
+  min-width: min(8.75rem, 100%);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.0625rem;
+  font-weight: 700;
+  background: @white;
+  border-color: @gray-500;
+  &:hover {
+    background: @paper;
+  }
+  &[aria-pressed="true"],
+  &.-removable {
+    color: @white;
+    background: @pine;
+    border-color: @pine;
+  }
+  &[aria-pressed="true"]::before {
+    content: url("../assets/controls/chip-check.svg");
+    width: 1rem;
+    height: 1rem;
+  }
+  &:focus-visible {
+    .control-focus();
+  }
+  &:disabled {
+    color: @muted;
+    background: @white;
+    border-color: @line;
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+  }
+}

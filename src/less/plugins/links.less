@@ -1,0 +1,29 @@
+.link {
+  .-inline-flex();
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding-inline: 0.25rem;
+  color: @ink;
+  border-radius: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  font-size: 0.8125rem;
+  line-height: 1.0625rem;
+  font-weight: 700;
+  &:visited {
+    color: @muted;
+  }
+  &:hover {
+    color: @rust;
+  }
+  &:hover > .control-icon {
+    content: url("../assets/controls/arrow-hover.svg");
+  }
+  &.-external:hover > .control-icon {
+    content: url("../assets/controls/external-hover.svg");
+  }
+  &:focus-visible {
+    .control-focus();
+  }
+}

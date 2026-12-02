@@ -34,9 +34,9 @@ function navigation() {
     observer: null,
     init() {
       this.$el.setAttribute('data-br-enhanced', '');
-      const menu = this.$el.querySelector('.br-nav__links');
-      const search = menu.querySelector('.br-nav__utility--search');
-      const more = menu.querySelector('.br-nav__utility--more');
+      const menu = this.$el.querySelector('.nav-links');
+      const search = menu.querySelector('.nav-utility.-search');
+      const more = menu.querySelector('.nav-utility.-more');
       const orderMenus = () => {
         const compact = getComputedStyle(this.$refs.menu).display !== 'none';
         if (compact && menu.lastElementChild !== search) menu.append(search);

@@ -6,11 +6,9 @@ Visit Montana’s utility CSS and component library is a fork of [Windfall Orca]
 
 ## Run the docs
 
-Use Node.js 22 or a supported newer LTS release.
+From the local fork, use Node.js 22 or a supported newer LTS release.
 
 ```sh
-git clone --branch feature/backroads-ui https://github.com/WindfallInc/backroads-ui.git
-cd backroads-ui
 npm ci
 npm run build
 npm run docs:serve
@@ -63,7 +61,7 @@ Use the same modifiers when composing a named block in LESS.
 }
 ```
 
-The primary entry point keeps Orca’s options, base, modifiers, plugins, custom styles and responsive layers. Backroads adds `src/less/plugins/backroads-*.less` for component rules. Stateful behavior lives in `src/js/`. Reusable HTML examples live in `docs/data/`. See the [Orca style guide](docs/orca-style-guide.md) for naming conventions.
+The primary entry point keeps Orca’s options, base, modifiers, plugins, custom styles and responsive layers. Each component has a LESS file in `src/less/plugins/`, imported by `app.less`. Start with its base class and add modifiers, for example `button -primary -white -with-icon`, `card -travel -row`, or `toast -error`. The Toast component replaces Orca’s Alerts. Stateful behavior lives in `src/js/`. Reusable HTML examples live in `docs/data/`. See the [Orca style guide](docs/orca-style-guide.md) for naming conventions.
 
 ## Verify and release
 
