@@ -16,6 +16,8 @@ npm run docs:serve
 
 Open the local address printed by the server. The static site lives in `dist/` and works under a project subdirectory. For LESS or JavaScript development, `npm run watch` rebuilds the framework. Run `npm run docs:build` after editing the documentation data or templates.
 
+Start with [Build your first page](http://127.0.0.1:4173/guides/first-page.html) for a complete HTML file. The [utility reference](http://127.0.0.1:4173/utilities/) compares classes and their CSS, and the [component index](http://127.0.0.1:4173/components/) shows working markup and behavior. If this repo is parked in Laravel Herd, open [the built site in Herd](http://backroads-ui.test/dist/) after building.
+
 ## Use the utility stylesheet
 
 For grids, colors, typography helpers, spacing and focus styles, include only `dist/css/utilities.css`. This entry can be used without JavaScript. LESS projects can import `src/less/utilities.less` to generate the utilities or use a reference import to compose selected mixins. The full stylesheet already includes these utilities.
@@ -72,6 +74,6 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The checks cover the catalog, code examples, documentation links and rendered interactions. The guides include WCAG 2.2 Level AA criteria for acceptance in Pilot, including manual keyboard and screen reader checks with published content. The example pages use sample records and link to public Visit Montana media. Connect live CMS queries, forms and service endpoints in the consuming project. Supply licensed brand webfonts through the project’s own asset pipeline.
+The checks compile LESS recipes, validate documentation links and test the generated pages at 320 px and 1280 px. The guides include WCAG 2.2 Level AA criteria for acceptance in Pilot, including manual keyboard and screen reader checks with published content. The example pages use sample records and link to public Visit Montana media. Connect live CMS queries, forms and service endpoints in the consuming project. Supply licensed brand webfonts through the project’s own asset pipeline.
 
 The Pages workflow builds and checks pull requests. Successful pushes to `master` publish the site. Pull changes from the `upstream` remote when updating Orca.

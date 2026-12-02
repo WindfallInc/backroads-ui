@@ -170,7 +170,7 @@ try {
   const result = page.locator('dialog[open]').getByRole('link', { name: /Full Image Card/i }).first();
   await result.waitFor();
   await search.press('ArrowDown');
-  assert.ok(await result.evaluate(el => el === document.activeElement));
+  await page.waitForFunction(() => document.activeElement?.getAttribute('href')?.endsWith('/travel-full-image-card.html'));
   await page.keyboard.press('Escape');
   await page.locator('dialog[open]').waitFor({ state: 'detached' });
   assert.ok(await searchTrigger.evaluate(el => el === document.activeElement));
@@ -202,6 +202,28 @@ try {
   await shadeLinks.getByRole('link', { name: '500', exact: true }).click();
   assert.equal(new URL(page.url()).hash, '#big-sky-blue-500');
   assert.equal(await styleValue(page.locator('#big-sky-blue-500 h2 .doc-color-sample')), 'rgb(18, 46, 96)');
+
+  await goto(page, 'utilities/spacing.html');
+  const paddingRow = page.getByRole('row', { name: /\.-padding-20 padding: 20px/i });
+  await paddingRow.getByRole('link').click();
+  const padding = page.locator('#padding-20');
+  await padding.getByText('CSS', { exact: true }).click();
+  assert.match(await padding.getByLabel('CSS code').innerText(), /padding: 20px/);
+  assert.equal(await styleValue(page.frameLocator('.doc-example iframe').getByText('50 px'), 'paddingTop'), '50px');
+
+  await goto(page, 'index.html');
+  for (const [query, href] of [
+    ['-blue-500-bg', 'utilities/big-sky-blue-shades.html#big-sky-blue-500'],
+    ['md:six', 'guides/grid.html#span-reference']
+  ]) {
+    await page.getByRole('button', { name: /search/i }).first().click();
+    await page.locator('dialog[open] input[type=search]').fill(query);
+    await page.locator(`dialog[open] ul a[href="./${href}"]`).waitFor();
+    const first = page.locator('dialog[open] ul a').first();
+    assert.equal(await first.getAttribute('href'), './' + href);
+    await page.keyboard.press('Escape');
+    await page.locator('dialog[open]').waitFor({state:'detached'});
+  }
 
   await goto(page, 'previews/controls-modal.html');
   const trigger = page.getByRole('button', { name: 'Save your trip' });
@@ -244,10 +266,12 @@ try {
   await checkCardsAndAccents(page, goto);
   await checkPilotViews(page, goto);
 
-  const previews = await readdir(new URL('../dist/previews/', import.meta.url));
-  const pages = await readdir(new URL('../dist/examples/', import.meta.url));
-  const names = ['index.html', 'guides/installation.html', 'utilities/index.html', 'utilities/colors.html', 'components/index.html', 'components/controls-modal.html',
-    ...previews.filter(x => x.endsWith('.html')).map(x => 'previews/' + x), ...pages.filter(x => x.endsWith('.html')).map(x => 'examples/' + x)];
+  const directories = ['guides','utilities','collections','components','patterns','previews','examples'];
+  const sections = await Promise.all(directories.map(async directory => {
+    const entries = await readdir(new URL('../dist/' + directory + '/', import.meta.url));
+    return entries.filter(name => name.endsWith('.html')).map(name => directory + '/' + name);
+  }));
+  const names = ['index.html', ...sections.flat()];
   async function checkView(p, name, width, audit) {
     await p.setViewportSize({ width, height: 800 });
     await goto(p, name);
@@ -265,7 +289,7 @@ try {
     for (const message of violations) issues.push(name + ' at ' + width + 'px: ' + message);
   }
   const queue = [...names];
-  await Promise.all(Array.from({ length: 3 }, async () => {
+  await Promise.all(Array.from({ length: 4 }, async () => {
     const p = await context.newPage();
     for (let name = queue.shift(); name; name = queue.shift()) {
       await checkView(p, name, 320, true);
@@ -273,9 +297,11 @@ try {
     }
     await p.close();
   }));
+  await page.close();
   console.log('Tested modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
   if (issues.length) throw new Error([...new Set(issues)].join('\n'));
 } finally {
-  if (browser) await browser.close();
   server.close();
+  server.closeAllConnections();
+  if (browser) await browser.close();
 }

@@ -1,5 +1,7 @@
 import { colorMatrix } from './color-reference.mjs';
 import { foundationSamples } from './foundations.mjs';
+import { handbook } from './handbook.mjs';
+import { gaps, spans, tracks } from './grid-reference.mjs';
 
 // Editorial guidance for people integrating the shipped framework.
 export const gridMarkup = `<div class="row:grid -gap-100">
@@ -16,7 +18,7 @@ export function makeGuides({code,e,figma,palette,color}) {
     const section = (title, body, id) => `<section${id ? ` id="${e(id)}"` : ''}><h2>${title}</h2>${body}</section>`;
     const table = (headers,rows) => `<div class="doc-table"><table><thead><tr>${headers.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
     const guides = [
-        {id:'installation',title:'Installation',description:'Build the fork locally and connect it to a static page or an existing Pilot application.',content:
+        {id:'installation',category:'Getting started',title:'Installation',description:'Build the fork locally and connect it to a static page or an existing Pilot application.',content:
             section('Build and run the guide','<p>Run these commands from the root of the local fork using its committed lockfile.</p>'+code('Terminal',`npm ci
 npm run build
 npm run docs:serve`)+ '<p>The local documentation opens at <a href="http://127.0.0.1:4173/">127.0.0.1:4173</a>. Run <code>npm run build</code> after changing a component or documentation example.</p>')+
@@ -57,7 +59,8 @@ Alpine.start();`))+
   .-instate-light-bg();
   .-big-sky-blue();
 }`)+code('HTML','<aside class="editor-note">Seasonal hours may change.</aside>'))+
-            section('Keep state and layout predictable','<p>The inherited Orca button, table and form skins are scoped inside <code>.orca-legacy</code>. Existing templates can opt in to those styles; the Orca grid classes and Backroads components work in the normal document.</p><p>Start each component with its base class. Add leading-hyphen modifiers for variations, as in <code>button -primary -white -with-icon</code>. Reuse utilities for shared properties and scope component-specific modifiers in its plugin. Select existing semantic HTML before introducing Alpine state.</p><p>Register reusable interactions with <code>Alpine.data()</code>. Use a real button for an action, bind its state to the relevant ARIA attribute and scope its IDs with <code>x-id</code> when a block can repeat.</p><p><a href="https://github.com/WindfallInc/Orca">Upstream Orca</a> · <a href="https://lesscss.org/features/#mixins-feature">LESS mixins</a> · <a href="https://alpinejs.dev/globals/alpine-data">Alpine data providers</a></p>')
+            section('Keep state and layout predictable','<p>The inherited Orca button, table and form skins are scoped inside <code>.orca-legacy</code>. Existing templates can opt in to those styles; the Orca grid classes and Backroads components work in the normal document.</p><p>Start each component with its base class. Add leading-hyphen modifiers for variations, as in <code>button -primary -white -with-icon</code>. Reuse utilities for shared properties and scope component-specific modifiers in its plugin. Select existing semantic HTML before introducing Alpine state.</p><p>Register reusable interactions with <code>Alpine.data()</code>. Use a real button for an action, bind its state to the relevant ARIA attribute and scope its IDs with <code>x-id</code> when a block can repeat.</p><p><a href="https://github.com/WindfallInc/Orca">Upstream Orca</a> · <a href="https://lesscss.org/features/#mixins-feature">LESS mixins</a> · <a href="https://alpinejs.dev/globals/alpine-data">Alpine data providers</a></p>')+
+            section('Add a reference example','<p>Keep the example in the relevant <code>docs/data/</code> collection. Preserve its ID so existing links keep working. Use the same markup for the rendered preview and the copyable example. For a new grouping of utilities, put the runnable comparison in <code>docs/data/examples.mjs</code>. Build and verify the docs before sharing the link.</p>')
         },
         {id:'grid',title:'Orca grid',description:'Build responsive sections with Orca’s named spans, gutters and container widths.',content:
             section('Start with a 12-track row','<p>Put <code>row:grid</code> or <code>box-grid</code> on the container. Give each direct child a named span. In HTML the responsive class is written literally, for example <code>md:six</code>. Orca escapes the colon in its stylesheet.</p>'+code('HTML',gridMarkup)+ '<p><a href="../previews/orca-grid.html">Open the working grid and resize your browser</a>.</p>')+
@@ -66,7 +69,12 @@ Alpine.start();`))+
                 ['769 to 1024 px','<code>md:six</code> and <code>md:six</code>','The two columns share the row. Without an override, named cells in the default grid stack.'],
                 ['768 px and below','<code>sm:twelve</code> on both','The main section appears before visitor information in the same DOM order.']
             ]))+
-            section('Set the container and gutter','<p>The grid’s standard maximum width is 1500 px. Use <code>-narrow</code> for 1200 px or <code>-wide</code> for 1800 px. The default track gutter is 0.25 em. On desktop, <code>-gap-50</code> uses 0.5 em and <code>-gap-100</code> uses 1 em. Orca resets its named gaps at 1024 px. Use a vertical spacing utility on the block when a stacked section needs separation.</p><p>At 1220 px and below the grid includes 20 px of horizontal padding. A wide grid receives that inset earlier. For two-dimensional content, keep controls, instructions and equivalent text usable at 320 CSS pixels.</p>')+
+            section('Set the container and gutter','<p>The grid’s standard maximum width is 1500 px. Use <code>-narrow</code> for 1200 px or <code>-wide</code> for 1800 px. The default track gutter is 0.25 em. Orca resets explicitly named gaps at 1024 px and below. Use a vertical spacing utility on the block when a stacked section needs separation.</p>'+
+                table(['Gutter modifier','Desktop gap'],gaps.map(({name,value})=>[`<code>${e(name)}</code>`,e(value)]))+
+                '<p>At 1220 px and below the grid includes 20 px of horizontal padding. A wide grid receives that inset earlier. Keep controls, instructions and equivalent text usable at 320 CSS pixels.</p>')+
+            section('Span and track reference','<p>Named spans belong on direct children. Each named span is capped at the container’s track count. Add a track modifier to the container before selecting a span for its children.</p>'+
+                table(['Container modifier','Tracks'],[['Default','12'],...tracks.map(({name,count})=>[`<code>${e(name)}</code>`, e(count)])])+
+                table(['Tracks spanned','Default','At 1024 px and below','At 768 px and below'],spans.map((name,i)=>[String(i+1),`<code>${e(name)}</code>`,`<code>md:${e(name)}</code>`,`<code>sm:${e(name)}</code>`])),'span-reference')+
             section('Use the classic grid in existing templates','<p>The inherited <code>.row</code> grid has a 1200 px maximum, a 20 px side inset and a 2.12766% gutter between columns. Use <code>.six.columns</code> for a half-width column. The classic layout stacks at 767 px. The separate <code>.grid</code> and <code>.cell</code> helpers support flex layouts.</p>'+code('HTML',`<div class="row">
   <div class="six columns">Trail information</div>
   <div class="six columns">Visitor center</div>
@@ -94,7 +102,7 @@ Alpine.start();`))+
   }
 }`)+ '<p><a href="https://cloudfour.com/thinks/the-math-behind-nesting-rounded-corners/">The math behind nesting rounded corners</a></p>')
         },
-        {id:'pilot',title:'Pilot integration',description:'Render repeatable CMS content into the same markup used in the live components.',content:
+        {id:'pilot',category:'Integration',title:'Pilot integration',description:'Render repeatable CMS content into the same markup used in the live components.',content:
             section('Map the block before styling it',table(['Content field','Template output'],[
                 ['Title and destination','Use a heading at the right level and a real anchor with a validated destination URL.'],
                 ['Image and alt text','Provide image dimensions when known. Describe a meaningful gallery image. Give redundant imagery in a named card link an empty alt attribute.'],
@@ -110,7 +118,7 @@ Alpine.start();`))+
 </article>`)+ '<p>When an editor can add several blocks to a page, keep every input ID and its label unique. Preserve source order and pass dates, labels and images as data. Keep JavaScript expressions in trusted templates.</p>')+
             section('Connect the real service','<p>Page examples use sample listings and events. Connect live results, pagination and form submissions to your Pilot routes. Validate fields and destinations on the server, preserve input on errors and announce the final result in the page. Check the usage notes for the behavior of each demo.</p><p>Start with the <a href="../patterns/hot-springs.html">Hot Springs directory</a>, <a href="../patterns/symes-hot-springs.html">Symes listing</a> or <a href="../patterns/events.html">Events calendar</a> to see how the blocks fit together.</p>')
         },
-        {id:'accessibility',title:'Accessibility',description:'Use WCAG 2.2 Level AA as the release target for each component, template and complete visitor task.',content:
+        {id:'accessibility',category:'Integration',title:'Accessibility',description:'Use WCAG 2.2 Level AA as the release target for each component, template and complete visitor task.',content:
             section('Check the finished journey','<p>Test the rendered page with real content at narrow and wide viewport sizes. Include every step needed to finish the task, from the first link to the final confirmation. Record the browser, assistive technology, template, result and any fix.</p>'+table(['Task','Acceptance check'],[
                 ['Find an event','Tab to the filter, change a value and apply it. Keep focus predictable and announce the updated result count once. Try the empty state and reset the filter.'],
                 ['Navigate on a phone','Operate the menu with a keyboard. Check the expanded state, Escape behavior and return focus when a panel closes.'],
@@ -123,5 +131,6 @@ Alpine.start();`))+
             section('Record conformance evidence',`<p>The <a href="${f('90-283')}">release verification guide</a> maps all applicable Level A and AA checks. A component preview gives the team a place to test its behavior. A conformance claim requires assessment of the complete rendered implementation.</p><p><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 standard</a> · <a href="https://www.w3.org/WAI/WCAG22/quickref/">W3C quick reference</a> · <a href="${f('102-3949')}">Backroads accessibility guide in Figma</a></p>`)
         }
     ];
-    return guides.map(item=>({...item,content:'<div class="doc-prose">'+item.content+'</div>'}));
+    guides.push(...handbook({section, table, code}));
+    return guides.map(item=>({category:'Core concepts',...item,content:'<div class="doc-prose">'+item.content+'</div>'}));
 }

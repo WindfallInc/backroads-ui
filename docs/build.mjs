@@ -3,6 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { color, colorLabel, colorMatrix, colorUtilitySample, palette } from './data/color-reference.mjs';
+import { describeMarkup } from './data/component-reference.mjs';
+import { demoStyles, examples } from './data/examples.mjs';
+import { gaps, spans, tracks } from './data/grid-reference.mjs';
+import { firstPageMarkup } from './data/handbook.mjs';
 
 import { controls } from './data/controls.mjs';
 import { travel } from './data/travel.mjs';
@@ -51,6 +55,17 @@ for (const [group, items] of utilityGroups) {
         return { ...item, anchor: id };
     }));
 }
+const utilityCategories = [
+    {title:'Layout and spacing', id:'layout', groups:['Layout','Flex layout','Flex breakpoints','Spacing','Alignment','Position','Responsive visibility']},
+    {title:'Type and effects', id:'appearance', groups:['Typography','Borders and corners','Effects and media','Transforms']},
+    {title:'Interaction and accessibility', id:'interaction', groups:['Feedback and focus','Visibility and pointers','Accessibility']}
+];
+const categorizedUtilities = new Set(utilityCategories.flatMap(category=>category.groups));
+utilityCategories.push({
+    title:'Color utilities', id:'color',
+    groups:['Colors', ...[...utilityGroups.keys()].filter(name=>!categorizedUtilities.has(name))]
+});
+const utilityUrl = name => name === 'Colors' ? colorsPage : utilityPage(name);
 function designURL(id) {
     if (!id) return '';
     return /^https:\/\//.test(id) ? id : figma + '?node-id=' + String(id).replaceAll(':', '-');
@@ -74,6 +89,9 @@ function links(items, root, active) {
 }
 const inventory = JSON.parse(await readFile(path.join(here,'data/figma.json'),'utf8'));
 const guides = makeGuides({ code, e, figma, palette, color });
+const guideGroups = ['Getting started', 'Core concepts', 'Integration'].map(title => ({
+    title, items:guides.filter(guide => guide.category === title)
+}));
 function propertyTable(item) {
     const ids = [...String(item.figma ?? '').matchAll(/(\d+)[:-](\d+)/g)].map(m=>m[1]+':'+m[2]);
     const records = inventory.filter(r=>ids.includes(r.figma));
@@ -89,8 +107,11 @@ function propertyTable(item) {
     }).join('');
 }
 const navGroups = [
-    { title: 'Guides', items: guides.map(g => ({title:g.title, url:guidePath(g)})) },
-    { title: 'CSS utilities', url:'utilities/index.html', items:[{title:'Colors',url:colorsPage}, ...[...utilityGroups.keys()].map(name=>({title:name,url:utilityPage(name)}))] },
+    ...guideGroups.map(g => ({title:g.title,items:g.items.map(item=>({title:item.title,url:guidePath(item)}))})),
+    ...utilityCategories.map(category=>({
+        title:category.title,
+        items:category.groups.map(name=>({title:name,url:utilityUrl(name)}))
+    })),
     ...groups.map(g => ({title:g.title, url:`collections/${g.id}.html`, items:g.items.map(i=>({title:i.title, url:componentPath(g,i)}))})),
     { title: 'Page examples', url:'patterns/index.html', items:pages.map(i=>({title:i.title,url:patternPath(i)})) }
 ];
@@ -104,7 +125,7 @@ function sidebar(file) {
     const root = rootFrom(file);
     const grouped = navGroups.map(g => {
         const active = g.items.some(i=>i.url===file) || g.url===file;
-        return `<details class="doc-nav-group"${active || (file === 'index.html' && g.title==='Guides') ? ' open':''}><summary>${e(g.title)}</summary><div class="doc-nav-children">${g.url ? links([{title:'View all',url:g.url}],root,file):''}${links(g.items,root,file)}</div></details>`;
+        return `<details class="doc-nav-group"${active || (file === 'index.html' && g.title==='Getting started') ? ' open':''}><summary>${e(g.title)}</summary><div class="doc-nav-children">${g.url ? links([{title:'View all',url:g.url}],root,file):''}${links(g.items,root,file)}</div></details>`;
     }).join('');
     return `<nav class="doc-nav" aria-label="Documentation"><div class="doc-nav-index">${links(topNav,root,file)}</div>${grouped}</nav>`;
 }
@@ -119,9 +140,9 @@ function search() {
 function head(title, description, root, app = false, preview = false) {
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0f254d"><title>${e(title)} | Backroads UI</title><meta name="description" content="${e(description)}"><link rel="icon" href="data:,">
-${app ? `<link rel="stylesheet" href="${root}css/app.css">` : `<link rel="stylesheet" href="${root}docs/site.css"><script defer src="${root}docs/search-index.js"></script><script defer src="${root}docs/site.js"></script>`}
+${app ? `<link rel="stylesheet" href="${root}css/${app === 'utilities' ? 'utilities' : 'app'}.css">` : `<link rel="stylesheet" href="${root}docs/site.css"><script defer src="${root}docs/search-index.js"></script><script defer src="${root}docs/site.js"></script>`}
 ${preview ? `<link rel="stylesheet" href="${root}docs/preview.css"><script defer src="${root}docs/preview.js"></script>`:''}
-<script defer src="${root}js/backroads.js"></script></head>`;
+${app === 'utilities' ? '' : `<script defer src="${root}js/backroads.js"></script>`}</head>`;
 }
 function doc(file, title, description, contents, section = '', { isHome = false, appearance = '' } = {}) {
     const root = rootFrom(file);
@@ -140,8 +161,8 @@ async function emit(file, html) {
     await writeFile(target, html);
 }
 const searchItems = [];
-function index(title, url, section, keywords='') {
-    searchItems.push({title,url,section,keywords});
+function index(title, url, section, keywords='', aliases=[]) {
+    searchItems.push({title,url,section,keywords,aliases});
 }
 function itemCards(items, root, urlFor) {
     return `<ul class="doc-directory">${items.map(item=>`<li><a href="${e(root+urlFor(item))}"><strong>${e(item.title)}</strong><span>${e(item.description)}</span></a></li>`).join('')}</ul>`;
@@ -162,10 +183,56 @@ function usageText(value) {
     // Most entries have one sentence; support a short list of authoring checks as well.
     return Array.isArray(value) ? '<ul>'+value.map(v=>'<li>'+e(v)+'</li>').join('')+'</ul>' : '<p>'+e(value)+'</p>';
 }
+function markupReference(spec) {
+    const tags = spec.elements.map(tag => `<code>&lt;${e(tag)}&gt;</code>`).join(', ');
+    const providers = spec.providers.map(name => `<code>${e(name)}</code>`).join(', ');
+    const classRows = [...spec.classes].map(([name, modifiers]) => `<tr><th scope="row"><code>${e(name)}</code></th><td>${[...modifiers].map(modifier => `<code>${e(modifier)}</code>`).join(' ') || '—'}</td></tr>`);
+    return `<section class="doc-section doc-prose" id="markup-reference"><h2>Markup reference</h2>
+    ${tags ? `<p>Native controls in this example: ${tags}.</p>` : ''}
+    ${spec.usesAlpine ? `<p>This example uses Alpine${providers ? ` (${providers})` : ''}. <a href="../guides/alpine.html">See the behavior reference and registration steps</a>.</p>` : '<p>This example works with the compiled component stylesheet alone.</p>'}
+    ${classRows.length ? `<details class="doc-properties"><summary>Classes and modifiers used in this example</summary><div class="doc-table"><table><thead><tr><th scope="col">Class</th><th scope="col">Paired modifiers</th></tr></thead><tbody>${classRows.join('')}</tbody></table></div></details>` : ''}
+    </section>`;
+}
+function previewFrame(title, preview) {
+    return `<div class="doc-example" x-data="docsExample">
+    <div class="doc-preview-toolbar">
+      <div class="doc-preview-width"><span>Preview width</span><div role="group" aria-label="Preview width"><button type="button" :aria-pressed="!narrow" @click="narrow = false">Full</button><button type="button" :aria-pressed="narrow" @click="narrow = true">390 px</button></div></div>
+      <button type="button" class="doc-preview-reset" @click="reset">Reset<span class="doc-sr"> preview</span></button>
+      <span class="doc-sr" role="status" x-text="announcement"></span>
+    </div>
+    <div class="doc-frame-rail"><iframe x-ref="frame" @load="previewLoaded" :class="{ 'doc-narrow': narrow }" title="${e(title)} live example" src="${e(preview)}"></iframe></div>
+  </div>`;
+}
+function guideContents(guide, next) {
+    const sections = [];
+    const content = guide.content.replace(/<section(?: id="([^"]+)")?><h2>([^<]+)<\/h2>/g, (_, oldId, title) => {
+        const id = oldId || slug(title);
+        sections.push({ title, id });
+        return `<section id="${e(id)}"><h2>${title}</h2>`;
+    });
+    return (guide.appearance === 'foundations' ? '' : jumpLinks(sections, 'On this page')) + content +
+        (next ? `<nav class="doc-next" aria-label="Next guide"><a href="../${guidePath(next)}">Next: ${e(next.title)}</a></nav>` : '');
+}
+function cssSummary(item) {
+    if (!item.css) return item.description;
+    const values = [...item.css.matchAll(/\{([^{}]+)\}/g)].flatMap(match => match[1].split(';'))
+        .map(value => value.trim()).filter(value => value && !value.startsWith('-webkit-') && !value.startsWith('-moz-'));
+    const summary = [...new Set(values)];
+    return `<code>${e(summary.slice(0, 3).join('; '))}${summary.length > 3 ? ' …' : ''}</code>`;
+}
+function utilityReference(items) {
+    return `<section class="doc-section" aria-labelledby="class-reference"><h2 id="class-reference">Quick reference</h2>
+    <div class="doc-table doc-reference-index" tabindex="0" aria-labelledby="class-reference">
+      <table><thead><tr><th scope="col">Utility</th><th scope="col">CSS properties</th></tr></thead><tbody>
+      ${items.map(item=>`<tr><th scope="row"><a href="#${item.anchor}"><code>${e(item.name)}</code></a></th><td>${cssSummary(item)}</td></tr>`).join('')}
+      </tbody></table>
+    </div></section>`;
+}
 const image = 'https://a-us.storyblok.com/f/1022578/1700x1100/073fd69306/hot-springs.jpeg/m/760x760/filters:quality(78)';
 function home() {
     const starts = [
         {title:'Installation',description:'Add the compiled files or register components with an existing Alpine app.',url:'guides/installation.html'},
+        {title:'Build your first page',description:'Put an itinerary layout and its first component together.',url:'guides/first-page.html'},
         {title:'CSS utilities',description:'Look up a modifier, copy its class or call it from a LESS block.',url:'utilities/index.html'},
         {title:'Pilot integration',description:'Map content fields, asset URLs and repeatable blocks to template markup.',url:'guides/pilot.html'},
         {title:'Colors',description:'Compare swatches and find the Orca classes for each shade.',url:colorsPage}
@@ -184,7 +251,9 @@ for (const directory of ['previews', 'components']) {
     await rm(path.join(dist, directory, 'controls-alert.html'), {force: true});
 }
 await mkdir(path.join(dist,'docs'), {recursive:true});
-for (const file of ['site.js','preview.js','preview.css']) await copyFile(path.join(here,file),path.join(dist,'docs',file));
+for (const file of ['site.js','preview.js']) await copyFile(path.join(here,file),path.join(dist,'docs',file));
+const previewStyles = await readFile(path.join(here,'preview.css'),'utf8');
+await emit('docs/preview.css',previewStyles+'\n'+Object.values(demoStyles).join('\n'));
 const { default: less } = await import('less');
 const source = path.join(here, 'site.less');
 const styled = await less.render(await readFile(source,'utf8'), {filename:source});
@@ -192,13 +261,20 @@ await writeFile(path.join(dist,'docs/site.css'),styled.css);
 const extraAssets = path.join(here,'static');
 try { await access(extraAssets); await cp(extraAssets,dist,{recursive:true}); } catch (err) { if (err.code!=='ENOENT') throw err; }
 await emit('previews/orca-grid.html',head('Orca grid','A responsive itinerary and visitor information grid.','../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="Orca grid example">${gridMarkup}</main></body></html>`);
+await emit('examples/first-page.html',firstPageMarkup.replace(/="\.\/(css|js)\//g,'="../$1/'));
 await emit('index.html',doc('index.html','Overview','The Visit Montana design system built with Orca, LESS and Alpine.js.',home(),'',{isHome:true}));
 index('Overview','index.html','Backroads UI','installation introduction design system');
-for (const g of guides) {
-    const url=guidePath(g);
-    await emit(url,doc(url,g.title,g.description,g.content,g.appearance === 'foundations' ? 'Foundations' : 'Guides',{appearance:g.appearance}));
-    index(g.title,url,'Guide',[g.description,g.keywords].filter(Boolean).join(' '));
+for (const group of guideGroups) {
+    for (const [i,g] of group.items.entries()) {
+        const url=guidePath(g);
+        const next = group.items[i + 1];
+        await emit(url,doc(url,g.title,g.description,guideContents(g,next),g.appearance === 'foundations' ? 'Foundations' : group.title,{appearance:g.appearance}));
+        index(g.title,url,group.title,[g.description,g.keywords].filter(Boolean).join(' '));
+    }
 }
+index('Orca grid spans','guides/grid.html#span-reference','Grid reference','tracks responsive columns',spans.flatMap(name=>[name,'md:'+name,'sm:'+name]));
+index('Orca grid spacing','guides/grid.html#set-the-container-and-gutter','Grid reference','grid gutter width',gaps.map(({name})=>name));
+index('Orca grid tracks','guides/grid.html#span-reference','Grid reference','column count',tracks.map(({name})=>name).concat('row:grid','box-grid'));
 const componentIndex='components/index.html';
 const catalog = jumpLinks(groups, 'Jump to component family') + groups.map(g=>`
 <section class="doc-section" id="${g.id}"><div class="doc-section-heading"><h2>${e(g.title)}</h2><span>${g.items.length} components</span></div>${componentList(g,'../')}</section>`).join('');
@@ -218,30 +294,32 @@ for (const g of groups) {
         const demo = Number.isFinite(limit) && limit>0
             ? `<div class="doc-specimen-width" style="max-inline-size:${Math.round(limit)}px">${content}</div>` : content;
         await emit(preview,head(item.title,item.description,'../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="${e(item.title)} example">${demo}</main></body></html>`);
-        const contents=jumpLinks([{title:'Preview',id:'preview-title'},{title:'Usage',id:'usage'},{title:'Code',id:'implementation'}], 'On this page') + `
+        const spec = describeMarkup(item.html);
+        const related = g.items.filter(other => other !== item && other.group === item.group).slice(0,3);
+        const contents=jumpLinks([{title:'Preview',id:'preview-title'},{title:'Usage',id:'usage'},{title:'Markup',id:'markup-reference'},{title:'Code',id:'implementation'}], 'On this page') + `
 <section class="doc-section" aria-labelledby="preview-title">
   <div class="doc-section-heading"><h2 id="preview-title">Live example</h2><a href="../${preview}">Open standalone</a></div>
-  <div class="doc-example" x-data="docsExample">
-    <div class="doc-preview-toolbar">
-      <div class="doc-preview-width"><span>Preview width</span><div role="group" aria-label="Preview width"><button type="button" :aria-pressed="!narrow" @click="narrow = false">Full</button><button type="button" :aria-pressed="narrow" @click="narrow = true">390 px</button></div></div>
-      <button type="button" class="doc-preview-reset" @click="reset">Reset<span class="doc-sr"> preview</span></button>
-      <span class="doc-sr" role="status" x-text="announcement"></span>
-    </div>
-    <div class="doc-frame-rail"><iframe x-ref="frame" @load="previewLoaded" :class="{ 'doc-narrow': narrow }" title="${e(item.title)} live example" src="../${preview}"></iframe></div>
-  </div>
+  ${previewFrame(item.title,'../'+preview)}
 </section>
 <section class="doc-section doc-prose" id="usage"><div class="doc-section-heading"><h2>Usage</h2>${item.figma?`<a href="${e(designURL(item.figma))}">View in Figma</a>`:''}</div>${usageText(item.usage || item.description)}${propertyTable(item)}</section>
-<section class="doc-section" id="implementation"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less,{open:false}):''}</section>`;
+${markupReference(spec)}
+<section class="doc-section" id="implementation"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less,{open:false}):''}</section>
+${related.length ? `<section class="doc-section"><h2>Related components</h2>${itemCards(related,'../',other=>componentPath(g,other))}</section>` : ''}`;
         await emit(url,doc(url,item.title,item.description,contents,g.title));
-        index(item.title,url,g.title,item.description+' '+item.group);
+        index(item.title,url,g.title,[item.description,item.group,...spec.providers].join(' '));
     }
 }
 const utilIndex='utilities/index.html';
-const utilityList=[
-    {title:'Colors',description:'Compare and copy the full Backroads palette.',url:colorsPage},
-    ...[...utilityEntries].map(([name,items])=>({title:name,description:items.length+' listed utilities and class families',url:utilityPage(name)}))
-];
-await emit(utilIndex,doc(utilIndex,'CSS utilities','Each entry includes a class for markup and a LESS example for component authors.',`<div class="doc-callout"><h2>Use a class or compose a component</h2><p>Use <code>css/utilities.css</code> for a standalone utility layer or <code>css/app.css</code> for the complete component system. Apply <code>-padding-20</code> to one element. To give a named block the same spacing, call <code>.-padding-20();</code> in its LESS rule. Keep state selectors and responsive rules in the scopes shown in each entry.</p></div>${itemCards(utilityList,'../',i=>i.url)}`,'Utilities'));
+const utilityDirectory = utilityCategories.map(category => {
+    const entries = category.groups.map(name=>({
+        title:name,
+        description:name === 'Colors' ? 'Compare and copy the full Backroads palette.' : utilityEntries.get(name).length + ' utility entries',
+        url:utilityUrl(name)
+    }));
+    return `<section class="doc-section" id="${category.id}"><h2>${e(category.title)}</h2>${itemCards(entries,'../',item=>item.url)}</section>`;
+}).join('');
+await emit(utilIndex,doc(utilIndex,'CSS utilities','Find classes, CSS declarations, and live examples for the standalone Orca utility layer.',
+    jumpLinks(utilityCategories,'On this page')+`<p class="doc-example-note">Load <code>css/utilities.css</code> by itself, or use <code>css/app.css</code> to include components. See <a href="../guides/utilities-in-practice.html">Style with utilities</a> for examples of class composition and LESS mixins.</p>${utilityDirectory}`,'Utilities'));
 index('CSS utilities',utilIndex,'Utilities','modifiers LESS mixins');
 const paletteLinks = family => '../' + utilityPage(colorLabel(family) + ' shades');
 const colorPageContent = colorMatrix(palette, e, paletteLinks) + `
@@ -257,12 +335,28 @@ index('Colors',colorsPage,'CSS utilities','palette hex swatches shades backgroun
 for(const [name,items] of utilityEntries){
     const url=utilityPage(name);
     const isColorGroup=items.some(item=>item.swatch);
-    const quick=`<nav aria-label="On this page" class="doc-anchors${isColorGroup ? ' -colors' : ''}">${items.map(i=>`<a href="#${i.anchor}">${i.swatch ? colorUtilitySample(i.swatch,e) : ''}<span>${e(i.shade || i.name)}</span></a>`).join('')}</nav>`;
+    const quick=isColorGroup ? `<nav aria-label="On this page" class="doc-anchors -colors">${items.map(i=>`<a href="#${i.anchor}">${i.swatch ? colorUtilitySample(i.swatch,e) : ''}<span>${e(i.shade || i.name)}</span></a>`).join('')}</nav>` : '';
     const paletteLink=isColorGroup ? `<p class="doc-palette-back"><a href="./colors.html">See the full color palette</a></p>` : '';
-    const entries=items.map(i=>`<article class="doc-utility" id="${i.anchor}"><h2>${i.swatch ? colorUtilitySample(i.swatch,e) : ''}${e(i.name)}</h2><p>${e(i.description)}</p>${i.html?code('HTML',i.html,{open:false}):''}${i.less?code('LESS',i.less,{open:false}):''}</article>`).join('');
-    await emit(url,doc(url,name,'Orca utility classes and LESS mixins for '+name.toLowerCase()+'.',paletteLink+quick+entries,'CSS utilities'));
+    const demo = examples[name];
+    let example = '';
+    if (demo) {
+        const preview = `previews/utility-${slug(name)}.html`;
+        await emit(preview,head(demo.title,demo.description,'../','utilities',true)+`<body class="doc-preview-body doc-utility-preview"><main id="doc-specimen" aria-label="${e(demo.title)}">${mediaUrls(demo.html,'../')}</main></body></html>`);
+        const supporting = Object.entries(demoStyles).filter(([className])=>demo.html.includes(className)).map(([,css])=>css).join('\n');
+        example = `<section class="doc-section" aria-labelledby="utility-example">
+          <div class="doc-section-heading"><h2 id="utility-example">${e(demo.title)}</h2><a href="../${preview}">Open standalone</a></div>
+          <p class="doc-example-note">${e(demo.description)}</p>
+          ${previewFrame(demo.title,'../'+preview)}
+          ${code('HTML',demo.html,{open:false})}
+          ${supporting ? code('Example frame CSS',supporting,{open:false}) : ''}
+        </section>`;
+    }
+    const entries=items.map(i=>`<article class="doc-utility" id="${i.anchor}"><h2>${i.swatch ? colorUtilitySample(i.swatch,e) : ''}${e(i.name)}</h2><p>${e(i.description)}</p>${i.aliases?.length ? `<p class="doc-utility-aliases">Also available: ${i.aliases.map(alias=>`<code>${e(alias)}</code>`).join(' ')}</p>` : ''}${i.css?code('CSS',i.css,{open:false}):''}${i.html?code('HTML',i.html,{open:false}):''}${i.less?code('LESS',i.less,{open:false}):''}</article>`).join('');
+    const inPage = demo && !isColorGroup ? jumpLinks([{title:'Quick reference',id:'class-reference'},{title:'Live example',id:'utility-example'}],'On this page') : '';
+    const references = isColorGroup ? quick : inPage + utilityReference(items);
+    await emit(url,doc(url,name,'Orca utility classes and their CSS for '+name.toLowerCase()+'.',paletteLink+references+example+`<div class="doc-utility-entries">${entries}</div>`,'CSS utilities'));
     index(name,url,'Utility group');
-    for(const i of items)index(i.name,url+'#'+i.anchor,'CSS utilities · '+name,i.description);
+    for(const i of items)index(i.name,url+'#'+i.anchor,'CSS utilities · '+name,i.description,i.aliases);
 }
 function editorialDate(iso) {
     const date = new Date(iso+'T00:00:00Z');

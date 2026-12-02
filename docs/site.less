@@ -255,3 +255,24 @@ h1,h2,h3 {text-wrap:balance;}
 
 @import "foundations";
 @import "colors";
+
+.doc-reference-index {
+  max-height: 27rem;
+  border: 1px solid @line-warm;
+  border-radius: .5rem;
+}
+.doc-reference-index th,.doc-reference-index td {padding: .55rem .8rem;}
+.doc-reference-index tbody th {background: white;}
+.doc-reference-index th:first-child {width: 33%;}
+.doc-reference-index thead th {position: sticky; top: 0; z-index: 1;}
+.doc-reference-index code {white-space: normal; overflow-wrap: anywhere;}
+.doc-reference-index td {font-size: .9rem;}
+.doc-example-note {margin: 0 0 .8rem; color: @muted;}
+.doc-utility-entries {margin-top: 2.5rem;}
+.doc-utility-aliases {margin-top: .4rem; color: @muted;}
+.doc-next {display: flex; justify-content: flex-end; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid @line-warm;}
+.doc-next a {font-weight: 650;}
+@media (max-width: 440px) {
+  .doc-reference-index th,.doc-reference-index td {padding-inline: .45rem;}
+  .doc-reference-index th:first-child {width: 43%;}
+}

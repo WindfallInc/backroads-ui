@@ -35,20 +35,24 @@ for (const [group, entries] of Object.entries({ controls, travel, pilot })) {
 assert.equal(new Set(pages.map(p => p.id)).size, 7, 'Expected seven VisitMT page patterns');
 for (const page of pages) await access(path.join(dist, 'examples', page.id + '.html'));
 assert.ok(utilities.length > 0);
+for (const item of utilities) {
+  assert.ok(item.html && (item.css || item.less), 'Missing utility reference for ' + item.name);
+}
 
 const css = await readFile(path.join(dist, 'css/app.css'), 'utf8');
 assert.ok(!css.includes('construction-orange-550'));
 const utilityCss = await readFile(path.join(dist, 'css/utilities.css'), 'utf8');
 assert.ok(utilityCss.includes('.-flex-center') && utilityCss.includes('.-big-sky-blue'));
 assert.ok(!/(?:^|[},])\.button(?:[,{.:])/.test(utilityCss), 'The standalone utility CSS should exclude component rules');
-const recipes = utilities.map(item => item.less).join('\n');
+const utilityRecipes = utilities.filter(item => item.less);
+const recipes = utilityRecipes.map(item => item.less).join('\n');
 const renderRecipes = entry => less.render('@import (reference) "src/less/' + entry + '.less";\n' + recipes, { filename: path.join(root, 'recipes.less') });
 assert.equal((await renderRecipes('utilities')).css, (await renderRecipes('app')).css, 'Utility recipes should match across both entry points');
 const fixture = ['@import (reference) "src/less/app.less";',
   '.check-modifiers { .-flex-center(); .-padding-20(); .-rounded(); .focus-ring(); }',
   '.check-corners { .nested-radius(24px; 8px); }',
   ...all.map(i => '/* ' + i.id + ' */\n' + i.less),
-  ...utilities.map(i => '/* ' + i.name + ' */\n' + i.less)
+  ...utilityRecipes.map(i => '/* ' + i.name + ' */\n' + i.less)
 ].join('\n');
 const sample = await less.render(fixture, { filename: path.join(root, 'backroads-doc-examples.less') });
 assert.match(sample.css, /border-radius:\s*16px/);

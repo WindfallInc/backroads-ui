@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import less from 'less';
 import { color, colorLabel, palette } from './color-reference.mjs';
+import { cssRules, formatRules } from './css-reference.mjs';
 
 const directory = fileURLToPath(new URL('../../src/less/', import.meta.url));
 const source = await readFile(new URL('../../src/less/modifiers.less', import.meta.url), 'utf8');
@@ -48,6 +49,16 @@ const { css } = await less.render(
 // A simple declaration list supplies the exact value for ordinary modifiers.
 // Conditional and multi-rule modifiers have explicit usage descriptions below.
 const declarations = new Map();
+const rulesByProbe = new Map();
+for (const rule of await cssRules(css)) {
+  const index = Number(/\.entry-(\d+)/.exec(rule.selectors[0])?.[1]);
+  if (!Number.isInteger(index)) continue;
+  if (!rulesByProbe.has(index)) rulesByProbe.set(index, []);
+  rulesByProbe.get(index).push({
+    ...rule,
+    selectors: rule.selectors.map(selector => selector.replace(/\.entry-\d+/g, pairs[index][0]))
+  });
+}
 for (const match of css.matchAll(/\.entry-(\d+)(?::hover)?\s*\{([^{}]+)\}/g)) {
   const index = Number(match[1]);
   if (!declarations.has(index)) {
@@ -105,6 +116,15 @@ function explain(name, index, group) {
 }
 function exampleElement(name, group) {
   const cls = name.slice(1);
+  if (group === 'Position' && cls.startsWith('-absolute')) {
+    return `<div class="-relative -padding-50">Trail map<span class="${cls} -padding-5">Start</span></div>`;
+  }
+  if (/^-space-[xy]/.test(cls)) {
+    return `<div class="${cls}${cls.startsWith('-space-x') ? ' -flex' : ''}"><span>Trail</span><span>Parking</span><span>Visitor center</span></div>`;
+  }
+  if (['-flex','-just-flex','-flex-top','-flex-center','-inline-flex'].includes(cls)) {
+    return `<div class="${cls}"><span>Trail</span><span>Parking</span></div>`;
+  }
   if (cls === '-disc') return '<ul class="-disc"><li>Hot Springs</li></ul>';
   if (cls === '-white' || cls === '-light') return `<p class="${cls} -big-sky-blue-bg">Visit Montana</p>`;
   if (cls === '-primary-bg' || cls === '-dark-bg' || cls === '-primary-grad-bg' ||
@@ -114,13 +134,14 @@ function exampleElement(name, group) {
   if (name === '.-sr-only') return '<button type="button">Save<span class="-sr-only"> this itinerary</span></button>';
   if (group === 'Feedback and focus' || cls.endsWith('-hover') || cls === '-pointer') return `<button type="button" class="${cls}">Save trip</button>`;
   if (group === 'Typography' || group === 'Alignment') return `<p class="${cls}">Hot Springs, Montana</p>`;
-  if (cls.startsWith('-object-')) return `<img class="${cls}" src="pool.jpg" width="320" height="180" alt="Steam rises from the outdoor pool.">`;
-  if (cls === '-overlay') return '<div class="-relative"><span class="-overlay" aria-hidden="true"></span></div>';
+  if (cls.startsWith('-object-')) return `<img class="${cls}" src="assets/travel/highway.jpg" width="320" height="180" alt="A highway through Montana.">`;
+  if (cls === '-overlay') return '<div class="-relative"><img src="assets/travel/highway.jpg" alt="A highway through Montana."><span class="-overlay" aria-hidden="true"></span></div>';
   return `<div class="${cls}">Plan your visit</div>`;
 }
 export const utilities = pairs.map(([name, group], index) => ({
   group, name, description: explain(name, index, group), html: exampleElement(name, group),
   less: `.visit-summary {\n  ${name}();\n}`,
+  css: formatRules(rulesByProbe.get(index) || []),
   swatch: group === 'Theme colors'
     ? declarations.get(index)?.findLast(value => /^(?:background|color):/.test(value))?.replace(/^[^:]+:\s*/, '')
     : undefined
@@ -145,6 +166,8 @@ for (const { family, shade, value } of palette) {
   const shorthand = alias ? ` Short forms: -${alias}-${shade} and -${alias}-${shade}-bg.` : '';
   utilities.push({
     group: colorLabel(family) + ' shades', name: '.-' + name, shade, swatch: value,
+    aliases: ['-' + name + '-bg', ...(alias ? ['-' + alias + '-' + shade, '-' + alias + '-' + shade + '-bg'] : [])],
+    css: `.-${name} { color: ${value}; }\n.-${name}-bg { background: ${value}; }`,
     description: `#${hex.toUpperCase()} sets the text color. Add -bg for a solid background. On this background -${pair.color} text measures ${pair.contrast.toFixed(2)}:1.` + shorthand,
     html: `<p class="-${name}-bg -${pair.color}">Hot Springs, Montana</p>`,
     less: `.visit-summary {\n  .-${name}-bg();\n  .-${pair.color}();\n}`
@@ -152,6 +175,8 @@ for (const { family, shade, value } of palette) {
   if (shade === '500') {
     utilities.push({
       group: 'Brand colors', name: '.-' + family, swatch: value,
+      aliases: ['-' + family + '-bg', ...(alias ? ['-' + alias, '-' + alias + '-bg'] : [])],
+      css: `.-${family} { color: ${value}; }\n.-${family}-bg { background: ${value}; }`,
       description: `The @${family} color is the 500 shade, #${hex.toUpperCase()}.${alias ? ' The short alias is -'+alias+'.' : ''} Add -bg to either supported name to set the background.`,
       html: `<p class="-${family}-bg -${pair.color}">Hot Springs, Montana</p>`,
       less: `.visit-summary {\n  .-${family}-bg();\n  .-${pair.color}();\n}`
@@ -159,10 +184,38 @@ for (const { family, shade, value } of palette) {
   }
 }
 utilities.push(
-  {group:'Brand colors',name:'.-instate-light-bg',swatch:color('instate-light-bg'),description:'Sets the in-state campaign paper background.',html:'<section class="-instate-light-bg -padding">Plan your weekend</section>',less:'.visit-summary { .-instate-light-bg(); }'},
+  {group:'Brand colors',name:'.-instate-light-bg',swatch:color('instate-light-bg'),css:`.-instate-light-bg { background: ${color('instate-light-bg')}; }`,description:'Sets the in-state campaign paper background.',html:'<section class="-instate-light-bg -padding">Plan your weekend</section>',less:'.visit-summary { .-instate-light-bg(); }'},
   {group:'Borders and corners',name:'.nested-radius()',description:'Subtract the total inset, including borders and padding, from the outer radius. The result stops at zero. A 20px corner with an 8px inset gives a 12px inner corner.',html:'<div class="photo-frame"><img src="pool.jpg" alt="Steam rising from the pool"></div>',less:'.photo-frame { padding: 8px; border-radius: 20px; }\n.photo-frame img { .nested-radius(20px; 8px); }'},
   {group:'Accessibility',name:'.focus-ring()',description:'Sets a 2px Camas Blue outline with a 2px white separator. Pass a color, width and offset to customize it. In forced colors the outline follows the system highlight.',html:'<a class="trip-link" href="/things-to-do">Things To Do</a>',less:'.trip-link:focus-visible { .focus-ring(@camas-blue; 2px; 2px); }'},
   {group:'Accessibility',name:'.skip-link',description:'The main-content link appears when focused. Place it first in DOM order and give its target a programmatic focus destination.',html:'<a class="skip-link" href="#main">Skip to main content</a>\n<main id="main" tabindex="-1">...</main>',less:'.site-skip:not(:focus) { .-sr-only(); }\n.site-skip:focus-visible { .focus-ring(); }'},
   {group:'Layout',name:'hr.clearfix',description:'Hides an Orca row separator by clearing its border and setting its opacity to zero. The hr remains in the layout.',html:'<hr class="clearfix" aria-hidden="true">',less:'.grid-divider { border: none; .-opacity-0(); }'}
 );
 export const gridNotes = 'Orca CSS grid (.row:grid or .box-grid) has 12 tracks, a .25em gap and a 1500px maximum width. Use md: spans at 1024px and below and sm: spans at 768px and below. Classic .row / .columns uses a 1200px maximum, a 2.12766% gutter and stacks at 767px.';
+
+// Breakpoint flex classes aren't callable as global LESS mixins. Document
+// their shipped selectors directly and show how they fit into the flex grid.
+const flexSource = await readFile(new URL('../../src/less/plugins/flex.less', import.meta.url), 'utf8');
+const flex = new Map();
+for (const rule of await cssRules((await less.render(flexSource)).css)) {
+  for (const selector of rule.selectors) {
+    if (!/^\.[\w-]+(?:\.[\w-]+)*$/.test(selector) || selectors.has(selector)) continue;
+    if (!flex.has(selector)) flex.set(selector, []);
+    flex.get(selector).push({ ...rule, selectors: [selector] });
+  }
+}
+for (const [name, rules] of flex) {
+  const group = rules.every(rule => rule.conditions.length) ? 'Flex breakpoints' : 'Flex layout';
+  const classes = name.slice(1).replaceAll('.', ' ');
+  const root = ['.grid','.flex-row'].includes(name);
+  const container = root || rules.some(rule =>
+    rule.declarations.some(value => /^(flex-(flow|direction|wrap)|justify-content):/.test(value)));
+  const description = container ? 'Apply to a flex container.' : 'Use with the Orca flex grid.';
+  const conditions = [...new Set(rules.flatMap(rule => rule.conditions))];
+  const when = conditions.length ? ' Active rules: ' + conditions.join(', ') + '.' : '';
+  utilities.push({
+    group, name, css: formatRules(rules), description: description + when,
+    html: container
+      ? `<div class="${root ? classes : 'grid ' + classes}"><div class="cell">Trail map</div><div class="cell">Visitor center</div></div>`
+      : `<div class="grid"><div class="${classes.split(' ').includes('cell') ? classes : 'cell ' + classes}">Trail map</div><div class="cell">Visitor center</div></div>`
+  });
+}

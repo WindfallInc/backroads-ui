@@ -33,17 +33,20 @@ document.addEventListener('alpine:init', () => {
         },
         destroy() { document.removeEventListener('keydown', this.shortcut); },
         get matchingEntries() {
-            const words = this.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+            const key = value => value.toLowerCase().trim().replace(/^\./, '');
+            const normalize = value => key(value).replace(/[-_:]+/g, ' ').trim();
+            const query = key(this.query);
+            const words = normalize(query).split(/\s+/).filter(Boolean);
             if (!words.length) {
                 return entries.filter(e => ['Installation','Component index','CSS utilities','Colors','Orca grid','Page examples','Accessibility'].includes(e.title));
             }
-            return entries.filter(entry => {
-                const text = [entry.title,entry.section,entry.keywords].join(' ').toLowerCase();
-                return words.every(word => text.includes(word));
-            }).sort((a,b) => {
-                const titleRank = entry => words.every(word=>entry.title.toLowerCase().includes(word)) ? 0 : 1;
-                return titleRank(a) - titleRank(b);
-            });
+            return entries.flatMap(entry => {
+                const names = [entry.title, ...(entry.aliases || [])];
+                if (names.some(name => key(name) === query)) return [{ entry, rank: 0 }];
+                if (names.some(name => words.every(word => normalize(name).includes(word)))) return [{ entry, rank: 1 }];
+                const text = normalize([entry.title,entry.section,entry.keywords].join(' '));
+                return words.every(word => text.includes(word)) ? [{ entry, rank: 2 }] : [];
+            }).sort((a,b) => a.rank - b.rank).map(result => result.entry);
         },
         get matches() { return this.matchingEntries.slice(0,35); },
         get resultStatus() {
@@ -59,11 +62,14 @@ document.addEventListener('alpine:init', () => {
             this.$nextTick(() => this.$refs.queryInput.focus());
         },
         moveResult(direction) {
-            const links = [...this.$refs.results.querySelectorAll('a')];
-            const index = links.indexOf(document.activeElement);
-            const next = index < 0 && direction < 0 ? links.length - 1 : index + direction;
-            if (next < 0 && index === 0) this.$refs.queryInput.focus();
-            else links[next]?.focus();
+            this.$nextTick(() => {
+                if (!this.$refs.searchDialog.open) return;
+                const links = [...this.$refs.results.querySelectorAll('a')];
+                const index = links.indexOf(document.activeElement);
+                const next = index < 0 && direction < 0 ? links.length - 1 : index + direction;
+                if (next < 0 && index === 0) this.$refs.queryInput.focus();
+                else links[next]?.focus();
+            });
         },
         dismiss() { this.$refs.searchDialog.close(); },
         restoreFocus() { if (this.opener?.isConnected) this.opener.focus(); }
