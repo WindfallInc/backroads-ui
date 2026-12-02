@@ -2,14 +2,14 @@
 
 Visit Montana’s utility CSS and component library is a fork of [Windfall Orca](https://github.com/WindfallInc/Orca). It ships LESS source, compiled CSS and Alpine.js behaviors. The documentation runs the same distribution as the VisitMT page examples.
 
-[Documentation and live components](https://windfallinc.github.io/backroads-ui/) · [Figma library](https://www.figma.com/design/LO0OKk3wyADhBLi4y05B2K/Backroads-UI)
+[Documentation and live components](https://backroads-ui.ktm5411.chatgpt.site) · [Figma library](https://www.figma.com/design/LO0OKk3wyADhBLi4y05B2K/Backroads-UI)
 
 ## Run the docs
 
 Use Node.js 22 or a supported newer LTS release.
 
 ```sh
-git clone https://github.com/WindfallInc/backroads-ui.git
+git clone --branch feature/backroads-ui https://github.com/WindfallInc/backroads-ui.git
 cd backroads-ui
 npm ci
 npm run build
@@ -17,6 +17,10 @@ npm run docs:serve
 ```
 
 Open the local address printed by the server. The static site lives in `dist/` and works under a project subdirectory. For LESS or JavaScript development, `npm run watch` rebuilds the framework. Run `npm run docs:build` after editing the documentation data or templates.
+
+## Use the utility stylesheet
+
+For grids, colors, typography helpers, spacing and focus styles, include only `dist/css/utilities.css`. This entry can be used without JavaScript. LESS projects can import `src/less/utilities.less` to generate the utilities or use a reference import to compose selected mixins. The full stylesheet already includes these utilities.
 
 ## Use the distribution
 

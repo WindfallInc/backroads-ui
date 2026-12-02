@@ -64,6 +64,7 @@ export function registerTravel(Alpine) {
 
   Alpine.data('brMarkerList', () => ({
     selected: '',
+    expanded: true,
     init() { this.selected = this.$root.dataset.initial || ''; },
     choose(place) { this.selected = place; }
   }));

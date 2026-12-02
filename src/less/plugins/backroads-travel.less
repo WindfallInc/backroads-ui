@@ -89,8 +89,9 @@
   .br-travel-stack(.65rem);
   isolation: isolate;
   justify-content: flex-end;
-  min-block-size: 22rem;
-  aspect-ratio: 320 / 460;
+  inline-size: 100%;
+  max-inline-size: var(--br-full-card-width, 20rem);
+  min-block-size: var(--br-full-card-height, 28.75rem);
   padding: clamp(1.25rem, 4%, 2rem);
   overflow: hidden;
   border: none;
@@ -113,7 +114,7 @@
   .-block();
   color: @big-sky-blue;
   text-decoration: none;
-  img { .-block(); .-object-cover(); inline-size: 100%; aspect-ratio: 8 / 5; border-radius: 10px; }
+  img { .-block(); .-object-cover(); inline-size: 100%; aspect-ratio: 8 / 5; max-block-size: 20rem; border-radius: 10px; }
   .br-travel-card__action { .-inline-block(); padding-block: .7rem; }
   &:hover .br-travel-card__action { text-decoration-thickness: 2px; }
 }
@@ -203,6 +204,15 @@
 .br-map-controls button, .br-saved, .br-gallery button, .br-gallery__thumbs a, .br-feedback button { .br-travel-action(); }
 .br-map-controls button[aria-pressed='true'], .br-saved[aria-pressed='true'], .br-gallery__thumbs a[aria-current='true'] { color: @white; background: @timberline-green; border-color: @timberline-green; }
 .br-map-controls button[aria-pressed='true']::before, .br-saved[aria-pressed='true']::before { content: '✓' / ''; }
+.br-map-controls .br-marker {
+  .-rounded-full();
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: .25rem;
+  gap: .1rem;
+  border-color: @timberline-green;
+}
+.br-map-controls .br-marker--cluster { border: 3px double @big-sky-blue; color: @big-sky-blue; background: @camas-blue-000; }
 .br-locator { .br-travel-surface(12px; 0px); margin: 0; overflow: hidden; }
 .br-locator__map { display: block; width: 100%; aspect-ratio: 480 / 182; }
 .br-locator figcaption { display: grid; gap: .4rem; padding: 1rem; }
@@ -227,7 +237,12 @@
 .br-video img { .br-inset-media(); }
 @media (max-width: 25rem) {
   .br-travel-card[data-layout='row'], .br-travel-card[data-layout='list'] { grid-template-columns: minmax(4rem, 26%) minmax(0, 1fr); }
-  .br-full-image-card { min-block-size: 19rem; }
+  .br-full-image-card { min-block-size: min(28.75rem, 145vw); }
 }
 
 .br-directory-mobile-preview { width: 100%; max-inline-size: 21.375rem; }
+
+.br-event-surfaces { margin-top: 1rem; }
+.br-event-surfaces summary { cursor: pointer; min-block-size: 44px; font-weight: 600; }
+.br-event-surfaces label { display: grid; gap: .3rem; margin-bottom: .6rem; }
+.br-event-surfaces select { min-block-size: 44px; }

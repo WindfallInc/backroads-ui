@@ -10,7 +10,9 @@
     "./css": "./dist/css/app.css",
     "./less": "./src/less/app.less",
     "./register": "./src/js/register.js",
-    "./browser": "./dist/js/backroads.js"
+    "./browser": "./dist/js/backroads.js",
+    "./less/utilities": "./src/less/utilities.less",
+    "./css/utilities": "./dist/css/utilities.css"
   },
   "scripts": {
     "build": "npm run production && npm run docs:build",
@@ -34,7 +36,7 @@
   },
   "author": "Windfall, Inc.",
   "license": "ISC",
-  "homepage": "https://windfallinc.github.io/backroads-ui/",
+  "homepage": "https://backroads-ui.ktm5411.chatgpt.site",
   "bugs": {
     "url": "https://github.com/WindfallInc/backroads-ui/issues"
   },

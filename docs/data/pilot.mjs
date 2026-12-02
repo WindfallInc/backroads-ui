@@ -334,15 +334,22 @@ function record(item, isEvent) {
   return `<li data-br-result ${attrs}>${isEvent ? card : `<div x-show="view === 'grid'">${card}</div>${panel}`}</li>`;
 }
 
-function catalogView({items, pageSize, showFilters, today, isEvent, mapBounds}) {
+function townFilters() {
+  const choices = [['All',''],['Places to stay','Places to stay'],['Things to do','Things to do']];
+  return `<fieldset class="br-catalog__town-filters br-needs-alpine"><legend>Filter by type</legend><div class="br-catalog__presets">
+    ${choices.map(([label,value])=>`<button type="button" :aria-pressed="category === '${value}'" @click="category = '${value}'; apply()"><span aria-hidden="true" x-show="category === '${value}'">✓ </span>${label}</button>`).join('')}
+  </div></fieldset>`;
+}
+
+function catalogView({items, pageSize, showFilters, today, isEvent, mapBounds, town}) {
   const unit = isEvent ? 'event' : 'result';
   const label = isEvent ? 'Montana events' : 'Business directory';
   const safeBounds = Array.isArray(mapBounds) && mapBounds.length === 4 && mapBounds.every(Number.isFinite) ? mapBounds : [-116.05,44.35,-104.02,49.0];
   const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(safeBounds.join(','))+'&layer=mapnik';
-  const mapView = isEvent ? '' : `<div class="br-catalog__view br-needs-alpine" role="group" aria-label="Directory view"><button type="button" :aria-pressed="view === 'grid'" @click="view = 'grid'">Grid</button><button type="button" :aria-pressed="view === 'map'" @click="view = 'map'">Map</button></div>`;
-  const embed = isEvent ? '' : `<template x-if="view === 'map' && matches.length"><div class="br-catalog__map"><iframe title="Directory area map" loading="lazy" src="${url(mapSrc)}"></iframe><p>Open an individual result on the map using the list below.</p></div></template>`;
+  const mapView = isEvent || town ? '' : `<div class="br-catalog__view br-needs-alpine" role="group" aria-label="Directory view"><button type="button" :aria-pressed="view === 'grid'" @click="view = 'grid'">Grid</button><button type="button" :aria-pressed="view === 'map'" @click="view = 'map'">Map</button></div>`;
+  const embed = isEvent || town ? '' : `<template x-if="view === 'map' && matches.length"><div class="br-catalog__map"><iframe title="Directory area map" loading="lazy" src="${url(mapSrc)}"></iframe><p>Open an individual result on the map using the list below.</p></div></template>`;
   return `<section class="br-catalog ${isEvent ? 'br-catalog--events' : ''}" aria-label="${label}" x-data="brCatalog" data-unit="${unit}" data-page-size="${Math.max(1, Number(pageSize) || 6)}"${today ? ` data-today="${escape(today)}"` : ''}>
-  ${showFilters ? catalogFilters(items,isEvent) : ''}
+  ${showFilters ? (town ? townFilters() : catalogFilters(items,isEvent)) : ''}
   <div class="br-catalog__results">
     <div class="br-catalog__heading"><h3 x-text="countText()">${items.length} ${unit}${items.length===1?'':'s'}</h3>${mapView}</div>
     <span class="-sr-only" role="status" aria-live="polite" aria-atomic="true" x-text="announcement"></span>
@@ -359,12 +366,26 @@ export function renderEvents(options = {}) {
 }
 export function renderDirectory(options = {}) {
   const {items=directoryFixtures,pageSize=3,showFilters=true,mapBounds=items===directoryFixtures ? [-114.70,47.58,-114.64,47.63] : undefined} = options;
-  return catalogView({items,pageSize,showFilters,mapBounds,isEvent:false});
+  return catalogView({items,pageSize,showFilters,mapBounds,isEvent:false,town:options.filters === 'town'});
 }
 
+// Small theme recipes show how Pilot can customize a module through Orca's modifiers.
+const recipes = {
+  'site-header': '.trip-header .br-nav__home {\n  .-inline-flex();\n  align-items: center;\n  min-height: 44px;\n}',
+  'mega-menu': '.br-mega__aside .br-pilot-links a {\n  .-inline-block();\n  min-height: 24px;\n}',
+  'site-footer': '.winter-footer .br-site-footer__groups {\n  .-padding-vertical();\n  .-border-bottom();\n}',
+  'campaign-hero': '.winter-hero .br-feature__copy {\n  .-big-sky-blue-bg();\n  .-white();\n  .br-pilot-kicker { .-white(); }\n}',
+  'editorial-highlight': '.local-story .br-feature__media img {\n  .-object-cover();\n  object-position: 60% center;\n}',
+  'story-collection': '.story-feed .br-pilot-tile {\n  .-white-bg();\n  .-shadow-small();\n}',
+  'directory-filters': '.town-directory .br-catalog__filters {\n  .-padding-20();\n  .-instate-light-bg();\n}',
+  'directory-results': '.town-directory .br-location-row {\n  .-border-bottom();\n  .-padding-vertical();\n}',
+  'events-search': '.calendar .br-filter-preset[aria-pressed="true"] {\n  .-treasure-state-gold-bg();\n  .-black();\n}',
+  'newsletter-signup': '.newsletter-block .br-newsletter {\n  .-instate-light-bg();\n  .-padding-20();\n}',
+  'editorial-introduction': '.trip-introduction .br-pilot-kicker {\n  .-caps();\n  .-space-1();\n  .-sapphire-green();\n}'
+};
 const moduleEntry = (id,title,figma,selector,description,usage,html,less) => ({
   id,title,figma,group:'Pilot modules',description,usage,html,
-  less:less || `.trip-page ${selector} {\n  .-margin-bottom();\n}`
+  less:less || recipes[id] || `.trip-page ${selector} {\n  .-margin-bottom();\n}`
 });
 export const pilot = [
   moduleEntry('site-header','Site header','3:1465','.br-site-header','The current Visit Montana masthead with a resident link, four primary disclosures, search and More.','Pair with the page skip link and main landmark. The compact menu follows container width. Escape closes the open panel and restores focus.',renderHeader()),

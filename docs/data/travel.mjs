@@ -184,8 +184,43 @@ export function locationPreview({name,region,latitude,longitude,href}) {
 }
 
 const catalog = [];
+const previewWidths = {
+  '3:1005': 320,
+  '3:1047': 320,
+  '3:1089': 320,
+  '3:1096': 240,
+  '3:1126': 373,
+  '3:1155': 336,
+  '3:1187': 640,
+  '3:1211': 360,
+  '3:1297': 448,
+  '3:1309': 360,
+  '3:1330': 150,
+  '3:1360': 360,
+  '3:1370': 440,
+  '3:1381': 552,
+  '3:1398': 288,
+  '5:400': 336,
+  '5:418': 512,
+  '5:449': 344,
+  '5:471': 336,
+  '5:501': 352,
+  '5:549': 336,
+  '5:573': 560,
+  '5:598': 384,
+  '5:618': 416,
+  '12:842': 320,
+  '12:851': 256,
+  '12:870': 320,
+  '12:891': 320,
+  '12:913': 320,
+  '14:1024': 480,
+  '35:1626': 252,
+  '35:1634': 342,
+  '35:6122': 236
+};
 function guide(figma,title,group,description,html,less,usage) {
-  catalog.push({id:title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),title,figma,group,description,html:html.trim(),less,usage});
+  catalog.push({id:title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),title,figma,group,description,previewWidth:previewWidths[figma],html:html.trim(),less,usage});
 }
 const cards = 'Travel cards', itinerary = 'Trips and maps', place = 'Business listings', editorial = 'Editorial and media';
 const selector = (name,style) => `.${name} {\n  ${style}\n}`;
@@ -194,7 +229,7 @@ const story = {kind:'story',eyebrow:'Montana stories',title:'When the Rodeo Come
 const fort = {kind:'place',eyebrow:'Cities and towns',title:'Fort Benton',meta:'Central Montana',action:'Visit Fort Benton',href:links.town,image:photos.town};
 const park = {kind:'listing',eyebrow:'State park',title:'Sluice Boxes State Park',meta:'Belt, Montana',action:'View park details',href:links.park,image:photos.park};
 const trip = {kind:'trip',eyebrow:'Road trip',title:'Three days in Central Montana',meta:'3 days',action:'See the itinerary',href:links.trip,image:photos.trip};
-const symes = {title:'Symes Hot Springs Hotel & Mineral Baths',image:photos.symes,address:'209 Wall St.\nHot Springs, MT 59845',categories:'Hot springs resort · Hotel · Restaurant',website:'https://www.symeshotsprings.com',href:links.symes};
+const symes = {title:'Symes Hot Springs Hotel & Mineral Baths',image:photos.symes,address:'209 Wall St.\nHot Springs, MT 59845',categories:'Hot springs resort · Hotel · Restaurant',website:'http://www.symeshotsprings.com',href:links.symes};
 const symesPhotos = [
   {src:photos.symes,alt:'Street-facing exterior of the Symes Hot Springs Hotel.',caption:'The hotel entrance'},
   {src:photos.pool,alt:'Long mineral pool with a tiled edge and an open swimming lane.',caption:'The lap pool'},
@@ -202,11 +237,23 @@ const symesPhotos = [
 ];
 const sampleEvent = {title:'Festival of Trees',href:VISIT+'/events/festival-of-trees-our-largest-yearly-event-56136',category:'arts-culture',featured:true,city:'Helena',start:'2026-12-02',end:'2026-12-06'};
 
+// The sampler is independent of the published event record shown above it.
+function eventSurfaces() {
+  const options = Object.entries(eventCategories).map(([value, label]) => `<option value="${escape(value)}">${escape(label)}</option>`).join('');
+  return `<details class="br-event-surfaces" x-data="{ category: 'default', label: 'Event' }">
+  <summary>Preview category colors</summary>
+  <label>Category <select x-model="category" @change="label = $event.target.selectedOptions[0].text">${options}</select></label>
+  <div class="br-event-card" data-layout="compact" data-category="default" :data-category="category">
+    <span class="br-event-card__eyebrow" x-text="label">Event</span><strong>Category surface preview</strong>
+  </div>
+</details>`;
+}
+
 guide('3:1005','Story card',cards,'Link to a Montana story with its editorial category, title and topic.',travelCard(story),cardExample,'Use data-layout="row" in search results and "text" when no image is available. The entire card has one destination. A decorative image in that link has an empty alt attribute.');
 guide('3:1047','Place card',cards,'Introduce a city, town or destination with its tourism region.',travelCard(fort),selector('place-collection','.br-travel-stack(1rem);'),'Set the href to the town page. Keep the region visible in both row and grid layouts.');
 guide('3:1089','Listing card',cards,'Pair an official place name with its category and town.',travelCard(park),selector('listing-surface','.br-travel-surface(20px; 8px);'),'Use the text layout when Pilot has no approved image. Keep location metadata in the same link.');
 guide('3:1096','Event date','Calendar','Calendar dates retain their local calendar day and distinguish single dates from ranges.',eventDate('2026-12-02','2026-12-06'),selector('date-row','.-inline-flex();\n  align-items: center;\n  gap: .5rem;'),'Pass ISO local calendar dates from the event record. Omit end for a single day. Each time element contains the full date for screen readers.');
-guide('3:1126','Event card','Calendar','The Visit Montana calendar uses a category gradient, large dates, an event name and a town.',eventCard(sampleEvent),selector('regional-event','.br-event-surface(@timberline-green-700; @timberline-green-400);'),'Use data-category for the surface and keep the actual category in visible text. A separate Featured label can appear on any category. Supported surfaces: '+Object.keys(eventCategories).join(', ')+'. Use data-layout="compact" in a narrow results list.');
+guide('3:1126','Event card','Calendar','The Visit Montana calendar uses a category gradient, large dates, an event name and a town.',eventCard(sampleEvent) + '\n' + eventSurfaces(),selector('regional-event','.br-event-surface(@timberline-green-700; @timberline-green-400);'),'Use data-category for the surface and keep the actual category in visible text. A separate Featured label can appear on any category. Supported surfaces: '+Object.keys(eventCategories).join(', ')+'. Use data-layout="compact" in a narrow results list.');
 guide('3:1155','Trip card',cards,'Lead into a route with a cover photograph, duration and descriptive destination.',travelCard(trip),selector('trip-summary','.br-travel-stack(.75rem);'),'Use data-layout="list" for the horizontal itinerary card. Include a distance only when the itinerary supplies one.');
 guide('3:1187','Route overview',itinerary,'Summarize the route before its first day.',`<section class="br-route">
   ${eye('Trip ideas')}<h3 class="br-travel-card__title">Three days in Central Montana</h3>
@@ -220,13 +267,14 @@ guide('3:1211','Itinerary stop',itinerary,'Show a numbered stop with a text alte
   ${link('Show Tower Rock on the map','https://www.google.com/maps/search/?api=1&query=Tower+Rock+State+Park+Montana')}
 </article>`,selector('stop-number','.-inline-flex();\n  .-rounded-full();'),'Keep stops in route order. A compact or text-only entry can omit the map link.');
 guide('3:1297','Itinerary day',itinerary,'Group the stops for one day under a keyboard-operable disclosure.',itineraryDay({day:1,title:'Helena to Augusta',description:'Start in Helena and follow the Missouri north to Tower Rock before turning west.',stops:[{title:'Helena',href:VISIT+'/cities-towns/helena'},{title:'Tower Rock State Park',href:links.tower}]}),selector('day-content','.br-travel-stack(1rem);'),'Enter and Space expand the native summary. Set the open attribute on the initial day. The ordered list remains usable without a map.');
-guide('3:1309','Map marker',itinerary,'Expose map selections as named buttons with the same destinations in a text list.',`<section class="br-panel" x-data="brMarkerList" data-initial="Fort Benton" aria-label="Select a place">
+guide('3:1309','Map marker',itinerary,'Expose map selections as named buttons with the same destinations in a text list.',`<section class="br-panel" x-data="brMarkerList" x-id="['br-cluster']" data-initial="Fort Benton" aria-label="Select a place">
   <div class="br-map-controls">
-    <button type="button" :aria-pressed="selected === 'Fort Benton'" @click="choose('Fort Benton')">Fort Benton</button>
-    <button type="button" :aria-pressed="selected === 'Sluice Boxes'" @click="choose('Sluice Boxes')">Sluice Boxes</button>
+    <button type="button" class="br-marker" aria-label="1. Fort Benton" :aria-pressed="selected === 'Fort Benton'" @click="choose('Fort Benton')">1</button>
+    <button type="button" class="br-marker" aria-label="2. Sluice Boxes" :aria-pressed="selected === 'Sluice Boxes'" @click="choose('Sluice Boxes')">2</button>
+    <button type="button" class="br-marker br-marker--cluster" aria-label="2 places in this cluster" :aria-controls="$id('br-cluster')" :aria-expanded="expanded" @click="expanded = !expanded">2</button>
   </div>
   <p role="status" x-text="'Selected place: ' + selected">Selected place: Fort Benton</p>
-  <ul><li>${link('Fort Benton',links.town)}</li><li>${link('Sluice Boxes State Park',links.park)}</li></ul>
+  <ul :id="$id('br-cluster')" x-show="expanded"><li>${link('1. Fort Benton',links.town)}</li><li>${link('2. Sluice Boxes State Park',links.park)}</li></ul>
 </section>`,selector('marker-controls','.-inline-flex();\n  flex-wrap: wrap;\n  gap: .5rem;'),'Give each marker a place name. For a cluster, use a button named with the number of places and reveal its list. Do not require dragging the map to reach a place.');
 guide('3:1330','Saved place',itinerary,'Save a business in the current browser and keep multiple instances in sync.',`<div x-data x-cloak>
   <button type="button" class="br-saved" :aria-pressed="$store.brSavedPlaces.has('symes-481')" @click="$store.brSavedPlaces.toggle('symes-481')">Save <span class="-sr-only">Symes Hot Springs Hotel</span>to trip</button>

@@ -12,6 +12,7 @@ import { makeGuides, gridMarkup } from './data/guides.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, '../dist');
 const repo = 'https://github.com/WindfallInc/backroads-ui';
+const repoSource = repo+'/tree/feature/backroads-ui';
 const figma = 'https://www.figma.com/design/LO0OKk3wyADhBLi4y05B2K/Backroads-UI';
 const groups = [
     { title: 'Controls and forms', id: 'controls', description: 'Inputs, actions, feedback and accessible interaction patterns.', items: controls },
@@ -107,7 +108,7 @@ function sidebar(file) {
     return `<nav class="doc-nav" aria-label="Documentation"><div class="doc-nav-index">${links(topNav,root,file)}</div>${grouped}</nav>`;
 }
 function search() {
-    return `<dialog class="doc-search" x-ref="searchDialog" @close="restoreFocus"><div class="doc-search-head"><label for="doc-query">Search Backroads</label><button class="doc-plain-button" type="button" @click="dismiss">Close</button></div><input type="search" id="doc-query" x-ref="queryInput" x-model="query" placeholder="Component, utility or page…" autocomplete="off"><p class="doc-search-count" role="status" x-text="resultStatus"></p><ul><template x-for="entry in matches" :key="entry.url"><li><a :href="root + entry.url"><span x-text="entry.title"></span><small x-text="entry.section"></small></a></li></template></ul></dialog>`;
+    return `<dialog class="doc-search" aria-labelledby="doc-search-title" x-ref="searchDialog" @close="restoreFocus"><div class="doc-search-head"><label id="doc-search-title" for="doc-query">Search Backroads</label><button class="doc-plain-button" type="button" @click="dismiss">Close</button></div><input type="search" id="doc-query" x-ref="queryInput" x-model="query" placeholder="Component, utility or page…" autocomplete="off"><p class="doc-search-count" role="status" x-text="resultStatus"></p><ul><template x-for="entry in matches" :key="entry.url"><li><a :href="root + entry.url"><span x-text="entry.title"></span><small x-text="entry.section"></small></a></li></template></ul></dialog>`;
 }
 function head(title, description, root, app = false, preview = false) {
     return `<!doctype html>
@@ -122,10 +123,10 @@ function doc(file, title, description, contents, section = '', isHome = false) {
     return head(title, description, root) + `
 <body class="doc-body" x-data="docsShell" data-docs-root="${root}">
 <a class="doc-skip" href="#main-content">Skip to content</a>
-<header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">Visit Montana</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch"><span aria-hidden="true" class="doc-search-glyph"></span> Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repo}">GitHub</a></div></div></header>
+<header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">Visit Montana</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch"><span aria-hidden="true" class="doc-search-glyph"></span> Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repoSource}">GitHub</a></div></div></header>
 <div class="doc-layout"><aside class="doc-rail"><details class="doc-mobile-nav"><summary>Documentation menu</summary>${nav}</details><div class="doc-desktop-nav">${nav}</div></aside>
 <main class="doc-main${isHome?' doc-home':''}" id="main-content" tabindex="-1">${isHome?'':`<div class="doc-crumb"><a href="${root}index.html">Backroads UI</a><span aria-hidden="true">/</span><span>${e(section||'Guide')}</span></div><header class="doc-heading"><h1>${e(title)}</h1><p>${e(description)}</p></header>`}${contents}</main></div>
-<footer class="doc-footer"><span>Backroads UI · Visit Montana</span><a href="${repo}">Source on GitHub</a><a href="${figma}">Design library</a></footer>${search()}</body></html>`;
+<footer class="doc-footer"><span>Backroads UI · Visit Montana</span><a href="${repoSource}">Source on GitHub</a><a href="${figma}">Design library</a></footer>${search()}</body></html>`;
 }
 async function emit(file, html) {
     const target = path.join(dist,file);
@@ -154,7 +155,7 @@ function home() {
         {title:'Pilot integration',description:'Map content fields, asset URLs and repeatable blocks to template markup.',url:'guides/pilot.html'}
     ];
     const total = groups.reduce((n,g)=>n+g.items.length,0);
-    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">Visit Montana design system</p><h1>Backroads UI</h1><p class="doc-lead">The components, CSS utilities and page patterns behind VisitMT.com. Built with Orca, LESS and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./guides/installation.html">Get started</a><a class="doc-text-link" href="./components/index.html">Browse components</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
+    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">Visit Montana design system</p><h1>Backroads UI</h1><p class="doc-lead">The components, CSS utilities and page patterns for VisitMT.com. Built with Orca, LESS and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./guides/installation.html">Get started</a><a class="doc-text-link" href="./components/index.html">Browse components</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
     const library = groups.map(g=>({title:g.title,description:g.description,url:'collections/'+g.id+'.html'}));
     return hero + `<section class="doc-section"><div class="doc-section-heading"><div><p class="doc-eyebrow">Developer guides</p><h2>Start building</h2></div></div>${linkList(starts,'./')}</section><section class="doc-section"><div class="doc-section-heading"><div><p class="doc-eyebrow">Component library</p><h2>Browse by category</h2></div><a href="./components/index.html">All ${total} components</a></div>${itemCards(library,'./',i=>i.url)}</section><section class="doc-section"><div class="doc-section-heading"><h2>Page examples</h2><a href="./patterns/index.html">All ${pages.length} pages</a></div>${linkList(pages.filter(i=>['things-to-do','events','symes-hot-springs'].includes(i.id)).map(i=>({...i,url:patternPath(i)})),'./')}</section>`;
 }
@@ -186,7 +187,10 @@ for (const g of groups) {
         const preview=`previews/${g.id}-${item.id}.html`;
         if (lookups.has(url)) throw new Error('Duplicate component page: '+url);
         lookups.set(url,item);
-        const demo = mediaUrls(item.html,'../');
+        const content = mediaUrls(item.html,'../');
+        const limit = Number(item.previewWidth);
+        const demo = Number.isFinite(limit) && limit>0
+            ? `<div class="doc-specimen-width" style="max-inline-size:${Math.round(limit)}px">${content}</div>` : content;
         await emit(preview,head(item.title,item.description,'../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="${e(item.title)} example">${demo}</main></body></html>`);
         const contents=`<section aria-labelledby="preview-title"><div class="doc-section-heading"><h2 id="preview-title">Live example</h2><a href="../${preview}">Open separately</a></div><div class="doc-example" x-data="docsExample"><div class="doc-preview-toolbar"><span>Preview width</span><div role="group" aria-label="Preview width"><button type="button" :aria-pressed="!narrow" @click="narrow = false">Full</button><button type="button" :aria-pressed="narrow" @click="narrow = true">390 px</button></div></div><div class="doc-frame-rail"><iframe x-ref="frame" :class="{ 'doc-narrow': narrow }" title="${e(item.title)} live example" src="../${preview}"></iframe></div></div></section><section class="doc-section doc-prose"><h2>Usage</h2>${usageText(item.usage || item.description)}${propertyTable(item)}${item.figma?`<a class="doc-design-link" href="${e(designURL(item.figma))}">View in Figma</a>`:''}</section><section class="doc-section"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less):''}</section>`;
         await emit(url,doc(url,item.title,item.description,contents,g.title));
@@ -195,7 +199,7 @@ for (const g of groups) {
 }
 const utilIndex='utilities/index.html';
 const utilityList=[...utilityEntries].map(([name,items])=>({title:name,description:items.length+' listed utilities and class families',url:utilityPage(name)}));
-await emit(utilIndex,doc(utilIndex,'CSS utilities','Each entry includes a class for markup and a LESS example for component authors.',`<div class="doc-callout"><h2>Use a class or compose a component</h2><p>Apply <code>-padding-20</code> to one element. To give a named block the same spacing, call <code>.-padding-20();</code> in its LESS rule. Keep state selectors and responsive rules in the scopes shown in each entry.</p></div>${itemCards(utilityList,'../',i=>i.url)}`,'Utilities'));
+await emit(utilIndex,doc(utilIndex,'CSS utilities','Each entry includes a class for markup and a LESS example for component authors.',`<div class="doc-callout"><h2>Use a class or compose a component</h2><p>Use <code>css/utilities.css</code> for a standalone utility layer or <code>css/app.css</code> for the complete component system. Apply <code>-padding-20</code> to one element. To give a named block the same spacing, call <code>.-padding-20();</code> in its LESS rule. Keep state selectors and responsive rules in the scopes shown in each entry.</p></div>${itemCards(utilityList,'../',i=>i.url)}`,'Utilities'));
 index('CSS utilities',utilIndex,'Utilities','modifiers LESS mixins');
 for(const [name,items] of utilityEntries){
     const url=utilityPage(name);
@@ -205,6 +209,11 @@ for(const [name,items] of utilityEntries){
     index(name,url,'Utility group');
     for(const i of items)index(i.name,url+'#'+i.anchor,'CSS utilities · '+name,i.description);
 }
+function editorialDate(iso) {
+    const date = new Date(iso+'T00:00:00Z');
+    const months = ['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+    return months[date.getUTCMonth()] + ' ' + date.getUTCDate() + ', ' + date.getUTCFullYear();
+}
 const patternIndex='patterns/index.html';
 await emit(patternIndex,doc(patternIndex,'Page examples','Seven responsive Visit Montana templates with full markup and standalone previews.',itemCards(pages,'../',patternPath),'Page examples'));
 index('Page examples',patternIndex,'Patterns');
@@ -212,7 +221,9 @@ for(const item of pages) {
     const url=patternPath(item), example=examplePath(item);
     const standalone=head(item.title,item.description,'../',true)+`<body class="br-example-body">${mediaUrls(item.html,'../')}</body></html>`;
     await emit(example,standalone);
-    const contents=`<div class="doc-pattern-open"><h2>Responsive page</h2><p>Open the standalone page to test its layout, keyboard order and interactions at full browser width.</p><a class="doc-action" href="../${example}">Open page example</a>${item.figma?`<a class="doc-design-link" href="${e(designURL(item.figma))}">View in Figma</a>`:''}</div><section class="doc-section"><h2>Page markup</h2><p>Paths in this document are relative to the <code>examples</code> directory inside the distribution.</p>${code('HTML document',standalone)}</section>`;
+    const checked = item.snapshot ? editorialDate(item.snapshot) : '';
+    const citation = item.source ? `<p class="doc-source-note">${checked ? e('Source content checked '+checked)+'. ' : ''}<a href="${e(item.source)}">View source page</a></p>` : '';
+    const contents=`<div class="doc-pattern-open"><h2>Responsive page</h2><p>Open the standalone page to test its layout, keyboard order and interactions at full browser width.</p><a class="doc-action" href="../${example}">Open page example</a>${item.figma?`<a class="doc-design-link" href="${e(designURL(item.figma))}">View in Figma</a>`:''}${citation}</div><section class="doc-section"><h2>Page markup</h2><p>Paths in this document are relative to the <code>examples</code> directory inside the distribution.</p>${code('HTML document',standalone)}</section>`;
     await emit(url,doc(url,item.title,item.description,contents,'Page examples'));
     index(item.title,url,'Page example',item.description);
 }

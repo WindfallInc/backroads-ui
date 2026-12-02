@@ -9,6 +9,7 @@ node_modules
 !/dist/assets/
 /dist/css/*
 !/dist/css/app.css
+!/dist/css/utilities.css
 /dist/assets/*
 !/dist/assets/controls/
 !/dist/assets/travel/

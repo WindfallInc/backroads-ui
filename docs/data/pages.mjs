@@ -16,7 +16,8 @@ const sources = {
   'hot-springs': mt + '/cities-towns/hot-springs',
   'symes-hot-springs': mt + '/listing/symes-hot-springs-hotel-mineral-baths-481'
 };
-const localPages = new Map(Object.entries(sources).map(([slug, href]) => [href, slug]));
+// Operator sites stay external, including the park’s Montana FWP link.
+const localPages = new Map(Object.entries(sources).filter(([, href]) => href.startsWith(mt + '/')).map(([slug, href]) => [href, slug]));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link = ([title, href]) => `<a href="${escape(href)}">${escape(title)}</a>`;
 const links = items => `<ul class="br-page-links">${items.map(item => '<li>' + link(item) + '</li>').join('')}</ul>`;
@@ -67,6 +68,13 @@ const activities = [
   ['Shopping & Leisure','shopping-and-leisure'],['History','history']
 ];
 function things() {
+  // These additional public activity listings make incremental loading testable with a small offline dataset.
+  const listings = [
+    ...activityListings,
+    {...townListings[0], category:'History'},
+    {...townListings[3], category:'Hot springs'},
+    {...townListings[4], category:'Hot springs'}
+  ];
   // The ten images form one decorative mosaic between the heading and the searchable directory.
   const mosaic = `<div class="br-page-mosaic" aria-hidden="true">${Array.from({length:10}, (_,i) => photograph(media['things'+String(i+1).padStart(2,'0')])).join('')}</div>`;
   const tripCards = [
@@ -78,7 +86,7 @@ function things() {
     ['Hiking and Backpacking','/things-to-do/hiking-and-backpacking'],['Outfitters & Guides','/things-to-do/outfitters-guides']
   ].map(([title,href],i) => travelCard({kind:'image-link',title,href:mt+href,image:media['activity0'+(i+1)],action:''}));
   return mainHeading('Things To Do') + mosaic +
-    section(heading('Activities in Montana') + renderDirectory({items:activityListings,pageSize:9})) +
+    section(heading('Activities in Montana') + renderDirectory({items:listings,pageSize:9})) +
     section(heading('How will you adventure?') + links(activities.map(([name,url]) => [name,mt+'/things-to-do/'+url])), 'br-page-band--paper') +
     hero('Somewhere in Montana',media.editorial,'is the first ride of many','h2') +
     section(heading('Trip ideas') + cardGrid(tripCards.map(item => travelCard({kind:'trip',...item})),2)) +
@@ -122,7 +130,7 @@ function directory() {
   const nearby = [['Lonepine','7 miles'],['Plains','14 miles'],['Niarada','14 miles'],['Paradise','16 miles']];
   return hero('Hot Springs, Montana',media.townHero) +
     section(heading('About Hot Springs')+'<p class="br-page-lead">The mineral springs gave this town its name. Founded in 1910, Hot Springs sits at the edge of the Flathead Indian Reservation.</p>') +
-    section(`<div class="br-page-split br-page-split--directory"><div>${heading('Visit Hot Springs')}${renderDirectory({items:townListings,pageSize:3,mapBounds:[-114.71,47.58,-114.64,47.64]})}</div>
+    section(`<div class="br-page-split br-page-split--directory"><div>${heading('Visit Hot Springs')}${renderDirectory({items:townListings,pageSize:3,filters:'town',mapBounds:[-114.71,47.58,-114.64,47.64]})}</div>
       <aside class="br-page-aside">${heading('Additional information')}<h3>Visitor information</h3>${links([['Glacier Country','https://glaciermt.com'],['Hot Springs Chamber',townListings[2].website]])}
       ${practicalInfo({title:'Quick facts',rows:[['Population','558'],['Elevation','2,831 feet'],['Region','Glacier Country']]})}
       <h3>Nearby towns</h3>${links(nearby.map(([name,distance])=>[name+' · '+distance,mt+'/cities-towns/'+name.toLowerCase()]))}</aside></div>`) + resources() + newsletter();

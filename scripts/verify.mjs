@@ -38,6 +38,12 @@ assert.ok(utilities.length > 0);
 
 const css = await readFile(path.join(dist, 'css/app.css'), 'utf8');
 assert.ok(!css.includes('construction-orange-550'));
+const utilityCss = await readFile(path.join(dist, 'css/utilities.css'), 'utf8');
+assert.ok(utilityCss.includes('.-flex-center') && utilityCss.includes('.-big-sky-blue'));
+assert.ok(!utilityCss.includes('.br-btn'), 'The standalone utility CSS should exclude component rules');
+const recipes = utilities.map(item => item.less).join('\n');
+const renderRecipes = entry => less.render('@import (reference) "src/less/' + entry + '.less";\n' + recipes, { filename: path.join(root, 'recipes.less') });
+assert.equal((await renderRecipes('utilities')).css, (await renderRecipes('app')).css, 'Utility recipes should match across both entry points');
 const fixture = ['@import (reference) "src/less/app.less";',
   '.check-modifiers { .-flex-center(); .-padding-20(); .-rounded(); .focus-ring(); }',
   '.check-corners { .nested-radius(24px; 8px); }',
