@@ -51,21 +51,10 @@ h1,h2,h3 {text-wrap:balance;}
 .doc-nav-group summary:after,.doc-mobile-nav>summary:after {content:"";position:absolute;right:.4rem;top:.88rem;width:.34rem;height:.34rem;border:solid @muted;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);}
 .doc-nav-group[open]>summary:after,.doc-mobile-nav[open]>summary:after {transform:rotate(45deg);}
 .doc-nav-children {
-  position: relative;
   display: grid;
   margin-block: .1rem .6rem;
   margin-inline-start: .56rem;
-  padding-inline-start: calc(.35rem + 1px);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: 1px;
-    background: @line;
-    pointer-events: none;
-  }
+  padding-inline-start: .4rem;
 }
 .doc-mobile-nav {display:none;}
 .doc-main {width:100%;max-width:85rem;min-width:0;padding:clamp(1.65rem,4vw,4.2rem) clamp(1.2rem,4.25vw,5rem) 5rem;}
