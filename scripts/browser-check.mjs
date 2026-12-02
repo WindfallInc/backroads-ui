@@ -163,12 +163,34 @@ try {
   const goto = (p, name) => p.goto(url + name, { waitUntil: 'load' });
 
   await goto(page, 'index.html');
-  await page.getByRole('button', { name: /search/i }).first().click();
+  const searchTrigger = page.getByRole('button', { name: /search/i }).first();
+  await searchTrigger.click();
   const search = page.locator('dialog[open] input[type=search]');
   await search.fill('Full Image Card');
-  await page.locator('dialog[open]').getByRole('link', { name: /Full Image Card/i }).first().waitFor();
+  const result = page.locator('dialog[open]').getByRole('link', { name: /Full Image Card/i }).first();
+  await result.waitFor();
+  await search.press('ArrowDown');
+  assert.ok(await result.evaluate(el => el === document.activeElement));
   await page.keyboard.press('Escape');
   await page.locator('dialog[open]').waitFor({ state: 'detached' });
+  assert.ok(await searchTrigger.evaluate(el => el === document.activeElement));
+
+  await goto(page, 'components/controls-toast.html');
+  const preview = page.frameLocator('.doc-example iframe');
+  await page.getByRole('button', { name: '390 px' }).click();
+  await page.waitForFunction(() => document.querySelector('.doc-example iframe').clientWidth === 390);
+  const retry = preview.getByRole('button', { name: 'Retry' });
+  await retry.click();
+  await retry.waitFor({ state: 'hidden' });
+  await page.getByRole('button', { name: 'Reset preview' }).click();
+  await retry.waitFor();
+  await page.getByText('Preview reset.', { exact: true }).waitFor();
+  assert.equal(await page.getByRole('button', { name: '390 px' }).getAttribute('aria-pressed'), 'true');
+  await page.getByRole('link', { name: 'Code', exact: true }).click();
+  assert.equal(new URL(page.url()).hash, '#implementation');
+  const copy = page.getByRole('button', { name: 'Copy HTML' });
+  await copy.click();
+  await page.getByRole('button', { name: /^(Copied|Selected)$/ }).waitFor();
 
   await goto(page, 'previews/controls-modal.html');
   const trigger = page.getByRole('button', { name: 'Save your trip' });
@@ -213,7 +235,7 @@ try {
 
   const previews = await readdir(new URL('../dist/previews/', import.meta.url));
   const pages = await readdir(new URL('../dist/examples/', import.meta.url));
-  const names = ['index.html', 'guides/installation.html', 'utilities/index.html', 'components/controls-modal.html',
+  const names = ['index.html', 'guides/installation.html', 'utilities/index.html', 'components/index.html', 'components/controls-modal.html',
     ...previews.filter(x => x.endsWith('.html')).map(x => 'previews/' + x), ...pages.filter(x => x.endsWith('.html')).map(x => 'examples/' + x)];
   async function checkView(p, name, width, audit) {
     await p.setViewportSize({ width, height: 800 });

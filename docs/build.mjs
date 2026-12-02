@@ -64,7 +64,7 @@ function mediaUrls(html, root) {
         (_, quote, value) => 'url(' + quote + asset(value) + quote + ')');
 }
 function code(label, value, { open = true } = {}) {
-    return `<details class="doc-code" ${open ? 'open' : ''}><summary>${e(label)}</summary><div class="doc-code-body" x-data="copyCode"><button class="doc-copy" type="button" @click="copy" x-text="message">Copy</button><pre tabindex="0" aria-label="${e(label)} code"><code x-ref="code">${e(value?.trim())}</code></pre><span class="doc-sr" role="status" x-text="announcement"></span></div></details>`;
+    return `<details class="doc-code" x-data="copyCode"${open ? ' open' : ''}><summary>${e(label)}</summary><button class="doc-copy" type="button" @click="copy" data-label="Copy ${e(label)}" :aria-label="message === 'Copy' ? $el.dataset.label : message" x-text="message">Copy</button><span class="doc-sr" role="status" x-text="announcement"></span><pre tabindex="0" aria-label="${e(label)} code"><code x-ref="code">${e(value?.trim())}</code></pre></details>`;
 }
 function links(items, root, active) {
     return items.map(({ title, url }) => `<a href="${e(root + url)}"${active === url ? ' aria-current="page"' : ''}>${e(title)}</a>`).join('');
@@ -108,7 +108,12 @@ function sidebar(file) {
     return `<nav class="doc-nav" aria-label="Documentation"><div class="doc-nav-index">${links(topNav,root,file)}</div>${grouped}</nav>`;
 }
 function search() {
-    return `<dialog class="doc-search" aria-labelledby="doc-search-title" x-ref="searchDialog" @keydown.escape.prevent.stop="dismiss" @close="restoreFocus"><div class="doc-search-head"><label id="doc-search-title" for="doc-query">Search Backroads</label><button class="doc-plain-button" type="button" @click="dismiss">Close</button></div><input type="search" id="doc-query" x-ref="queryInput" x-model="query" placeholder="Component, utility or page…" autocomplete="off"><p class="doc-search-count" role="status" x-text="resultStatus"></p><ul><template x-for="entry in matches" :key="entry.url"><li><a :href="root + entry.url"><span x-text="entry.title"></span><small x-text="entry.section"></small></a></li></template></ul></dialog>`;
+    return `<dialog class="doc-search" aria-labelledby="doc-search-title" x-ref="searchDialog" @keydown.escape.prevent.stop="dismiss" @close="restoreFocus">
+<div class="doc-search-head"><label id="doc-search-title" for="doc-query">Search Backroads</label><button class="doc-plain-button" type="button" @click="dismiss">Close</button></div>
+<input type="search" id="doc-query" x-ref="queryInput" x-model="query" placeholder="Component, utility or page…" autocomplete="off" @keydown.down.prevent="moveResult(1)" @keydown.up.prevent="moveResult(-1)">
+<p class="doc-search-count" role="status" x-text="resultStatus"></p>
+<ul x-ref="results" @keydown.down.prevent="moveResult(1)" @keydown.up.prevent="moveResult(-1)"><template x-for="entry in matches" :key="entry.url"><li><a :href="root + entry.url"><span x-text="entry.title"></span><small x-text="entry.section"></small></a></li></template></ul>
+</dialog>`;
 }
 function head(title, description, root, app = false, preview = false) {
     return `<!doctype html>
@@ -140,8 +145,17 @@ function index(title, url, section, keywords='') {
 function itemCards(items, root, urlFor) {
     return `<ul class="doc-directory">${items.map(item=>`<li><a href="${e(root+urlFor(item))}"><strong>${e(item.title)}</strong><span>${e(item.description)}</span></a></li>`).join('')}</ul>`;
 }
+function jumpLinks(items, label) {
+    return `<nav class="doc-jump" aria-label="${e(label)}">${items.map(({title,id})=>`<a href="#${e(id)}">${e(title)}</a>`).join('')}</nav>`;
+}
+function componentList(group, root) {
+    const categories = listify(group.items, 'group');
+    const list = items => itemCards(items, root, item => componentPath(group, item));
+    if (categories.size === 1) return list(group.items);
+    return [...categories].map(([title, items])=>`<div class="doc-directory-group"><h3>${e(title)}</h3>${list(items)}</div>`).join('');
+}
 function linkList(items, root) {
-    return `<ul class="doc-shelf">${items.map(({title,url,description})=>`<li><a href="${root+e(url)}"><strong>${e(title)}</strong><span>${e(description)}</span></a></li>`).join('')}</ul>`;
+    return `<ul class="doc-shelf">${items.map(({title,url,description,count})=>`<li><a href="${e(root+url)}">${count ? `<small>${count} components</small>` : ''}<strong>${e(title)}</strong><span>${e(description)}</span></a></li>`).join('')}</ul>`;
 }
 function usageText(value) {
     // Most entries have one sentence; support a short list of authoring checks as well.
@@ -155,9 +169,13 @@ function home() {
         {title:'Pilot integration',description:'Map content fields, asset URLs and repeatable blocks to template markup.',url:'guides/pilot.html'}
     ];
     const total = groups.reduce((n,g)=>n+g.items.length,0);
-    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">Visit Montana design system</p><h1>Backroads UI</h1><p class="doc-lead">The components, CSS utilities and page patterns for VisitMT.com. Built with Orca, LESS and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./guides/installation.html">Get started</a><a class="doc-text-link" href="./components/index.html">Browse components</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
-    const library = groups.map(g=>({title:g.title,description:g.description,url:'collections/'+g.id+'.html'}));
-    return hero + `<section class="doc-section"><div class="doc-section-heading"><div><p class="doc-eyebrow">Developer guides</p><h2>Start building</h2></div></div>${linkList(starts,'./')}</section><section class="doc-section"><div class="doc-section-heading"><div><p class="doc-eyebrow">Component library</p><h2>Browse by category</h2></div><a href="./components/index.html">All ${total} components</a></div>${itemCards(library,'./',i=>i.url)}</section><section class="doc-section"><div class="doc-section-heading"><h2>Page examples</h2><a href="./patterns/index.html">All ${pages.length} pages</a></div>${linkList(pages.filter(i=>['things-to-do','events','symes-hot-springs'].includes(i.id)).map(i=>({...i,url:patternPath(i)})),'./')}</section>`;
+    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">Visit Montana design system</p><h1>Backroads UI</h1><p class="doc-lead">Components, CSS utilities, and page patterns for VisitMT.com. Built with Orca, LESS, and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./components/index.html">Browse components</a><a class="doc-text-link" href="./guides/installation.html">Install Backroads UI</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
+    const library = groups.map(g=>({title:g.title,description:g.description,count:g.items.length,url:'collections/'+g.id+'.html'}));
+    const featuredPages = pages.filter(i=>['things-to-do','events','symes-hot-springs'].includes(i.id));
+    return hero + `
+<section class="doc-section"><div class="doc-section-heading"><h2>Component library</h2><a href="./components/index.html">All ${total} components</a></div>${linkList(library,'./')}</section>
+<section class="doc-section"><div class="doc-section-heading"><h2>Start building</h2></div>${itemCards(starts,'./',i=>i.url)}</section>
+<section class="doc-section"><div class="doc-section-heading"><h2>Page examples</h2><a href="./patterns/index.html">All ${pages.length} pages</a></div>${itemCards(featuredPages,'./',patternPath)}</section>`;
 }
 // Remove pages generated by builds that still included the retired Alerts component.
 for (const directory of ['previews', 'components']) {
@@ -180,11 +198,13 @@ for (const g of guides) {
     index(g.title,url,'Guide',g.description);
 }
 const componentIndex='components/index.html';
-await emit(componentIndex,doc(componentIndex,'Component index','Choose a component to try a live example, copy its markup and inspect its LESS.',groups.map(g=>`<section class="doc-section" id="${g.id}"><h2>${e(g.title)}</h2>${itemCards(g.items,'../',i=>componentPath(g,i))}</section>`).join(''),'Components'));
+const catalog = jumpLinks(groups, 'Jump to component family') + groups.map(g=>`
+<section class="doc-section" id="${g.id}"><div class="doc-section-heading"><h2>${e(g.title)}</h2><span>${g.items.length} components</span></div>${componentList(g,'../')}</section>`).join('');
+await emit(componentIndex,doc(componentIndex,'Component index','Try a live example, copy its markup, or inspect the LESS for any component.',catalog,'Components'));
 index('Component index',componentIndex,'Components');
 for (const g of groups) {
     const collection = 'collections/'+g.id+'.html';
-    await emit(collection,doc(collection,g.title,g.description,itemCards(g.items,'../',i=>componentPath(g,i)),'Components'));
+    await emit(collection,doc(collection,g.title,g.description,componentList(g,'../'),'Components'));
     index(g.title,collection,'Component collection');
     for (const item of g.items) {
         const url=componentPath(g,item);
@@ -196,7 +216,20 @@ for (const g of groups) {
         const demo = Number.isFinite(limit) && limit>0
             ? `<div class="doc-specimen-width" style="max-inline-size:${Math.round(limit)}px">${content}</div>` : content;
         await emit(preview,head(item.title,item.description,'../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="${e(item.title)} example">${demo}</main></body></html>`);
-        const contents=`<section aria-labelledby="preview-title"><div class="doc-section-heading"><h2 id="preview-title">Live example</h2><a href="../${preview}">Open separately</a></div><div class="doc-example" x-data="docsExample"><div class="doc-preview-toolbar"><span>Preview width</span><div role="group" aria-label="Preview width"><button type="button" :aria-pressed="!narrow" @click="narrow = false">Full</button><button type="button" :aria-pressed="narrow" @click="narrow = true">390 px</button></div></div><div class="doc-frame-rail"><iframe x-ref="frame" :class="{ 'doc-narrow': narrow }" title="${e(item.title)} live example" src="../${preview}"></iframe></div></div></section><section class="doc-section doc-prose"><h2>Usage</h2>${usageText(item.usage || item.description)}${propertyTable(item)}${item.figma?`<a class="doc-design-link" href="${e(designURL(item.figma))}">View in Figma</a>`:''}</section><section class="doc-section"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less):''}</section>`;
+        const contents=jumpLinks([{title:'Preview',id:'preview-title'},{title:'Usage',id:'usage'},{title:'Code',id:'implementation'}], 'On this page') + `
+<section class="doc-section" aria-labelledby="preview-title">
+  <div class="doc-section-heading"><h2 id="preview-title">Live example</h2><a href="../${preview}">Open standalone</a></div>
+  <div class="doc-example" x-data="docsExample">
+    <div class="doc-preview-toolbar">
+      <div class="doc-preview-width"><span>Preview width</span><div role="group" aria-label="Preview width"><button type="button" :aria-pressed="!narrow" @click="narrow = false">Full</button><button type="button" :aria-pressed="narrow" @click="narrow = true">390 px</button></div></div>
+      <button type="button" class="doc-preview-reset" @click="reset">Reset<span class="doc-sr"> preview</span></button>
+      <span class="doc-sr" role="status" x-text="announcement"></span>
+    </div>
+    <div class="doc-frame-rail"><iframe x-ref="frame" @load="previewLoaded" :class="{ 'doc-narrow': narrow }" title="${e(item.title)} live example" src="../${preview}"></iframe></div>
+  </div>
+</section>
+<section class="doc-section doc-prose" id="usage"><div class="doc-section-heading"><h2>Usage</h2>${item.figma?`<a href="${e(designURL(item.figma))}">View in Figma</a>`:''}</div>${usageText(item.usage || item.description)}${propertyTable(item)}</section>
+<section class="doc-section" id="implementation"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less,{open:false}):''}</section>`;
         await emit(url,doc(url,item.title,item.description,contents,g.title));
         index(item.title,url,g.title,item.description+' '+item.group);
     }

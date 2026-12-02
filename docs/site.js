@@ -45,6 +45,13 @@ document.addEventListener('alpine:init', () => {
             this.$refs.searchDialog.showModal();
             this.$nextTick(() => this.$refs.queryInput.focus());
         },
+        moveResult(direction) {
+            const links = [...this.$refs.results.querySelectorAll('a')];
+            const index = links.indexOf(document.activeElement);
+            const next = index < 0 && direction < 0 ? links.length - 1 : index + direction;
+            if (next < 0 && index === 0) this.$refs.queryInput.focus();
+            else links[next]?.focus();
+        },
         dismiss() { this.$refs.searchDialog.close(); },
         restoreFocus() { if (this.opener?.isConnected) this.opener.focus(); }
     }));
@@ -72,7 +79,7 @@ document.addEventListener('alpine:init', () => {
         destroy() { clearTimeout(this.timer); }
     }));
     window.Alpine.data('docsExample', () => ({
-        narrow:false, resizeListener:null,
+        narrow:false, resizeListener:null, resetting:false, announcement:'',
         init() {
             this.resizeListener = event => {
                 const frame = this.$refs.frame;
@@ -81,6 +88,15 @@ document.addEventListener('alpine:init', () => {
                 if (Number.isFinite(height) && height>0 && height<60000) frame.style.height = Math.ceil(height) + 'px';
             };
             window.addEventListener('message',this.resizeListener);
+        },
+        reset() {
+            this.announcement = '';
+            this.resetting = true;
+            this.$refs.frame.contentWindow.location.reload();
+        },
+        previewLoaded() {
+            if (this.resetting) this.announcement = 'Preview reset.';
+            this.resetting = false;
         },
         destroy() { window.removeEventListener('message',this.resizeListener); }
     }));

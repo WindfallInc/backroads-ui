@@ -63,6 +63,13 @@ async function files(rel = '') {
 }
 
 const inventory = new Set(await files());
+for (const match of css.matchAll(/url\(\s*["']?([^"'()\s]*assets\/[^"'()\s]+)/g)) {
+  const target = new URL(match[1], origin + base + 'css/app.css');
+  if (target.origin !== origin) continue;
+  if (!target.pathname.startsWith(base) || !inventory.has(decodeURIComponent(target.pathname.slice(base.length)))) {
+    errors.push('css/app.css has an unresolved asset: ' + match[1]);
+  }
+}
 const documents = new Map();
 for (const filename of [...inventory].filter(n => n.endsWith('.html'))) {
   const html = await readFile(path.join(dist, filename), 'utf8');
