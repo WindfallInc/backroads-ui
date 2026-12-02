@@ -28,7 +28,7 @@ try {
   await search.fill('Full Image Card');
   await page.locator('dialog[open]').getByRole('link', { name: /Full Image Card/i }).first().waitFor();
   await page.keyboard.press('Escape');
-  assert.equal(await page.locator('dialog[open]').count(), 0);
+  await page.locator('dialog[open]').waitFor({ state: 'detached' });
 
   await goto(page, 'previews/controls-modal.html');
   const trigger = page.getByRole('button', { name: 'Save your trip' });
@@ -41,11 +41,11 @@ try {
   await goto(page, 'previews/controls-section-tabs.html');
   await page.getByRole('tab').first().focus();
   await page.keyboard.press('End');
-  assert.equal(await page.getByRole('tab').last().getAttribute('aria-selected'), 'true');
+  await page.getByRole('tab', { name: 'Map', selected: true }).waitFor();
 
   await goto(page, 'previews/controls-stepper.html');
   await page.getByRole('button', { name: /increase/i }).click();
-  assert.equal(await page.locator('output').innerText(), '2');
+  await page.waitForFunction(() => document.querySelector('output')?.textContent === '2');
 
   await goto(page, 'previews/controls-search-suggestions.html');
   const combo = page.getByRole('combobox');

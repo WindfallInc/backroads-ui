@@ -108,7 +108,7 @@ function sidebar(file) {
     return `<nav class="doc-nav" aria-label="Documentation"><div class="doc-nav-index">${links(topNav,root,file)}</div>${grouped}</nav>`;
 }
 function search() {
-    return `<dialog class="doc-search" aria-labelledby="doc-search-title" x-ref="searchDialog" @close="restoreFocus"><div class="doc-search-head"><label id="doc-search-title" for="doc-query">Search Backroads</label><button class="doc-plain-button" type="button" @click="dismiss">Close</button></div><input type="search" id="doc-query" x-ref="queryInput" x-model="query" placeholder="Component, utility or page…" autocomplete="off"><p class="doc-search-count" role="status" x-text="resultStatus"></p><ul><template x-for="entry in matches" :key="entry.url"><li><a :href="root + entry.url"><span x-text="entry.title"></span><small x-text="entry.section"></small></a></li></template></ul></dialog>`;
+    return `<dialog class="doc-search" aria-labelledby="doc-search-title" x-ref="searchDialog" @keydown.escape.prevent.stop="dismiss" @close="restoreFocus"><div class="doc-search-head"><label id="doc-search-title" for="doc-query">Search Backroads</label><button class="doc-plain-button" type="button" @click="dismiss">Close</button></div><input type="search" id="doc-query" x-ref="queryInput" x-model="query" placeholder="Component, utility or page…" autocomplete="off"><p class="doc-search-count" role="status" x-text="resultStatus"></p><ul><template x-for="entry in matches" :key="entry.url"><li><a :href="root + entry.url"><span x-text="entry.title"></span><small x-text="entry.section"></small></a></li></template></ul></dialog>`;
 }
 function head(title, description, root, app = false, preview = false) {
     return `<!doctype html>
