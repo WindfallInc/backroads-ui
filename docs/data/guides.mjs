@@ -1,3 +1,5 @@
+import { foundationSamples, paletteRows } from './foundations.mjs';
+
 // Editorial guidance for people integrating the shipped framework.
 export const gridMarkup = `<div class="row:grid -gap-100">
   <section class="eight md:six sm:twelve -padding-20 -big-sky-blue-bg -white">
@@ -8,21 +10,9 @@ export const gridMarkup = `<div class="row:grid -gap-100">
   </aside>
 </div>`;
 
-function paletteRows(palette, escape) {
-    const groups = new Map();
-    for (const { family, shade, value } of palette) {
-        if (!groups.has(family)) groups.set(family, []);
-        groups.get(family).push({shade,value});
-    }
-    return [...groups].map(([family, shades]) => {
-        const label = family.split('-').map(word => word[0].toUpperCase()+word.slice(1)).join(' ');
-        return `<h3>${escape(label)}</h3><div class="doc-chip-grid">${shades.map(({shade,value})=>`<div class="doc-swatch"><i style="background-color:${value}" aria-hidden="true"></i><span>${escape(shade)}</span><small>${escape(value.toUpperCase())}</small></div>`).join('')}</div>`;
-    }).join('');
-}
-
-export function makeGuides({code,e,figma,palette}) {
+export function makeGuides({code,e,figma,palette,color}) {
     const f = id => figma + '?node-id=' + id;
-    const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`;
+    const section = (title, body, id) => `<section${id ? ` id="${e(id)}"` : ''}><h2>${title}</h2>${body}</section>`;
     const table = (headers,rows) => `<div class="doc-table"><table><thead><tr>${headers.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
     const guides = [
         {id:'installation',title:'Installation',description:'Build the fork locally and connect it to a static page or an existing Pilot application.',content:
@@ -81,8 +71,10 @@ Alpine.start();`))+
   <div class="six columns">Visitor center</div>
 </div>`))
         },
-        {id:'color',title:'Color and nested corners',description:'Look up all approved Backroads shades and keep nested card edges concentric.',content:
-            section('Brand palette','<p>Use the family name and shade to form a LESS token, for example <code>@sapphire-green-700</code>. Each unqualified family name uses its 500 shade. The in-state section background is <code>@instate-light-bg</code>, #FAF6F0.</p>'+paletteRows(palette,e))+
+        {id:'color',title:'Color and type',description:'Montana Serif leads the story. Montana Sans handles the work of planning a trip.',appearance:'foundations',keywords:'typography type scale swatches shades nested corners',content:
+            `<nav class="doc-foundation-links" aria-label="Foundations references"><a href="../guides/accessibility.html">WCAG 2.2 AA guide</a><a href="${f('77-4648')}">Color and focus</a><a href="${f('5-26')}">View in Figma</a></nav>`+
+            foundationSamples(color,e)+
+            section('Brand palette','<p>Use the family name and shade to form a LESS token, for example <code>@sapphire-green-700</code>. Each unqualified family name uses its 500 shade.</p>'+paletteRows(palette,e),'brand-palette')+
             section('Readability on real surfaces','<p>Normal text needs a 4.5:1 contrast ratio against its background. Large text uses 3:1. Required control boundaries and visual states generally use 3:1 against adjacent colors. Choose pairs based on their measured contrast. A palette shade alone cannot establish a pass.</p>'+code('LESS',`.event-category {
   background: @treasure-state-gold-500;
   color: @gray-900;

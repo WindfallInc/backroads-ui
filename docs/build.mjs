@@ -71,8 +71,23 @@ function links(items, root, active) {
 }
 const paletteSource = await readFile(path.resolve(here,'../src/less/colors.less'),'utf8');
 const palette = [...paletteSource.matchAll(/^@([a-z-]+)-(\d{3}):\s*(#[\da-f]{6})\s*;/gmi)].map(([,family,shade,value])=>({family,shade,value}));
+const optionsSource = await readFile(path.resolve(here,'../src/less/options.less'),'utf8');
+const colorTokens = new Map([...(`${paletteSource}\n${optionsSource}`).matchAll(/^@([\w-]+):\s*(#[\da-f]{3}(?:[\da-f]{3})?|@[\w-]+)\s*;/gmi)]
+    .map(([,name,value]) => [name,value]));
+function color(name) {
+    const visited = new Set();
+    let token = name;
+    while (!visited.has(token)) {
+        visited.add(token);
+        const value = colorTokens.get(token);
+        if (!value) break;
+        if (value.startsWith('#')) return value;
+        token = value.slice(1);
+    }
+    throw new Error('Unresolved documentation color: @' + name);
+}
 const inventory = JSON.parse(await readFile(path.join(here,'data/figma.json'),'utf8'));
-const guides = makeGuides({ code, e, figma, palette });
+const guides = makeGuides({ code, e, figma, palette, color });
 function propertyTable(item) {
     const ids = [...String(item.figma ?? '').matchAll(/(\d+)[:-](\d+)/g)].map(m=>m[1]+':'+m[2]);
     const records = inventory.filter(r=>ids.includes(r.figma));
@@ -122,7 +137,7 @@ ${app ? `<link rel="stylesheet" href="${root}css/app.css">` : `<link rel="styles
 ${preview ? `<link rel="stylesheet" href="${root}docs/preview.css"><script defer src="${root}docs/preview.js"></script>`:''}
 <script defer src="${root}js/backroads.js"></script></head>`;
 }
-function doc(file, title, description, contents, section = '', isHome = false) {
+function doc(file, title, description, contents, section = '', { isHome = false, appearance = '' } = {}) {
     const root = rootFrom(file);
     const nav = sidebar(file);
     return head(title, description, root) + `
@@ -130,7 +145,7 @@ function doc(file, title, description, contents, section = '', isHome = false) {
 <a class="doc-skip" href="#main-content">Skip to content</a>
 <header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">Visit Montana</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch"><span aria-hidden="true" class="doc-search-glyph"></span> Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repoSource}">GitHub</a></div></div></header>
 <div class="doc-layout"><aside class="doc-rail"><details class="doc-mobile-nav"><summary>Documentation menu</summary>${nav}</details><div class="doc-desktop-nav">${nav}</div></aside>
-<main class="doc-main${isHome?' doc-home':''}" id="main-content" tabindex="-1">${isHome?'':`<div class="doc-crumb"><a href="${root}index.html">Backroads UI</a><span aria-hidden="true">/</span><span>${e(section||'Guide')}</span></div><header class="doc-heading"><h1>${e(title)}</h1><p>${e(description)}</p></header>`}${contents}</main></div>
+<main class="doc-main${isHome?' doc-home':''}${appearance ? ' doc-' + e(appearance) : ''}" id="main-content" tabindex="-1">${isHome?'':`<div class="doc-crumb"><a href="${root}index.html">Backroads UI</a><span aria-hidden="true">/</span><span>${e(section||'Guide')}</span></div><header class="doc-heading"><h1>${e(title)}</h1><p>${e(description)}</p></header>`}${contents}</main></div>
 <footer class="doc-footer"><span>Backroads UI · Visit Montana</span><a href="${repoSource}">Source on GitHub</a><a href="${figma}">Design library</a></footer>${search()}</body></html>`;
 }
 async function emit(file, html) {
@@ -166,7 +181,8 @@ function home() {
     const starts = [
         {title:'Installation',description:'Add the compiled files or register components with an existing Alpine app.',url:'guides/installation.html'},
         {title:'CSS utilities',description:'Look up a modifier, copy its class or call it from a LESS block.',url:'utilities/index.html'},
-        {title:'Pilot integration',description:'Map content fields, asset URLs and repeatable blocks to template markup.',url:'guides/pilot.html'}
+        {title:'Pilot integration',description:'Map content fields, asset URLs and repeatable blocks to template markup.',url:'guides/pilot.html'},
+        {title:'Color and type',description:'See the color roles, shade ramps, and typography scale.',url:'guides/color.html'}
     ];
     const total = groups.reduce((n,g)=>n+g.items.length,0);
     const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">Visit Montana design system</p><h1>Backroads UI</h1><p class="doc-lead">Components, CSS utilities, and page patterns for VisitMT.com. Built with Orca, LESS, and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./components/index.html">Browse components</a><a class="doc-text-link" href="./guides/installation.html">Install Backroads UI</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
@@ -190,12 +206,12 @@ await writeFile(path.join(dist,'docs/site.css'),styled.css);
 const extraAssets = path.join(here,'static');
 try { await access(extraAssets); await cp(extraAssets,dist,{recursive:true}); } catch (err) { if (err.code!=='ENOENT') throw err; }
 await emit('previews/orca-grid.html',head('Orca grid','A responsive itinerary and visitor information grid.','../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="Orca grid example">${gridMarkup}</main></body></html>`);
-await emit('index.html',doc('index.html','Overview','The Visit Montana design system built with Orca, LESS and Alpine.js.',home(),'',true));
+await emit('index.html',doc('index.html','Overview','The Visit Montana design system built with Orca, LESS and Alpine.js.',home(),'',{isHome:true}));
 index('Overview','index.html','Backroads UI','installation introduction design system');
 for (const g of guides) {
     const url=guidePath(g);
-    await emit(url,doc(url,g.title,g.description,g.content,'Guides'));
-    index(g.title,url,'Guide',g.description);
+    await emit(url,doc(url,g.title,g.description,g.content,g.appearance === 'foundations' ? 'Foundations' : 'Guides',{appearance:g.appearance}));
+    index(g.title,url,'Guide',[g.description,g.keywords].filter(Boolean).join(' '));
 }
 const componentIndex='components/index.html';
 const catalog = jumpLinks(groups, 'Jump to component family') + groups.map(g=>`
