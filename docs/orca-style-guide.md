@@ -158,7 +158,7 @@ Start with the base class and compose modifiers on the same element.
 ```html
 <a class="button -primary -white" href="/trip-ideas">Plan your trip</a>
 <a class="button -primary -white -with-icon" href="/trip-ideas">
-    Back to trip ideas <i class="arrow-left" aria-hidden="true"></i>
+    <i class="arrow-left" aria-hidden="true"></i> Back to trip ideas
 </a>
 ```
 

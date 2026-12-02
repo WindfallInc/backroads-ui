@@ -88,11 +88,11 @@ export const controls = [
   <a class="button -primary -white -with-icon" href="${itineraryUrl}">Plan your trip ${icon('arrow-light')}</a>
   <a class="button -secondary -with-icon" href="${hashUrl}">Things to do ${icon('arrow')}</a>
   <a class="button -accent -white -with-icon" href="https://visitmt.com/events">See events ${icon('arrow-light')}</a>
-  <a href="${itineraryUrl}" class="button -primary -white -with-icon">Back to trip ideas <i class="arrow-left" aria-hidden="true"></i></a>
+  <a class="button -primary -white -with-icon" href="${itineraryUrl}"><i class="arrow-left" aria-hidden="true"></i> Back to trip ideas</a>
   <a class="button -secondary -rounded -border-under -shadow-hover" href="${helpMapUrl}">View the highway map</a>
   <button type="button" class="button -primary -white" disabled>Unavailable</button>
 </div>`, '.booking-action { .button(); }',
-    'Use href for navigation and type="button" for an in-page action. Native disabled buttons leave the tab order. Default, hover, pressed and focus-visible styles work on every tone.'),
+    'Use href for navigation and type="button" for an in-page action. With -with-icon, put the icon before or after the label in the HTML. Native disabled buttons leave the tab order. Default, hover, pressed and focus-visible styles work on every tone.'),
   guide('Icon button', action, 'A 44-pixel outlined tool for a compact action.',
     `<div class="control-row" x-data="{ saved: false, open: true }">
   <a class="icon-button -map" href="${helpMapUrl}" aria-label="Open Montana highway map (PDF)">${icon('map')}</a>
