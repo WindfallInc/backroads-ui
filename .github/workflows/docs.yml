@@ -21,8 +21,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run verify
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+      - name: Check components in Chrome
+        env:
+          CHROME_CHANNEL: chrome
+        run: npm run test:browser
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
