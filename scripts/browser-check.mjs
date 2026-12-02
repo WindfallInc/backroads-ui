@@ -188,6 +188,7 @@ try {
   assert.equal(await page.getByRole('button', { name: '390 px' }).getAttribute('aria-pressed'), 'true');
   await page.getByRole('link', { name: 'Code', exact: true }).click();
   assert.equal(new URL(page.url()).hash, '#implementation');
+  await page.locator('#implementation').getByLabel('LESS code').waitFor();
   const copy = page.getByRole('button', { name: 'Copy HTML' });
   await copy.click();
   await page.getByRole('button', { name: /^(Copied|Selected)$/ }).waitFor();
@@ -207,7 +208,7 @@ try {
   const paddingRow = page.getByRole('row', { name: /\.-padding-20 padding: 20px/i });
   await paddingRow.getByRole('link').click();
   const padding = page.locator('#padding-20');
-  await padding.getByText('CSS', { exact: true }).click();
+  for (const label of ['CSS', 'HTML', 'LESS']) await padding.getByLabel(label + ' code').waitFor();
   assert.match(await padding.getByLabel('CSS code').innerText(), /padding: 20px/);
   assert.equal(await styleValue(page.frameLocator('.doc-example iframe').getByText('50 px'), 'paddingTop'), '50px');
 

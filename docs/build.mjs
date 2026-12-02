@@ -81,8 +81,12 @@ function mediaUrls(html, root) {
     ).replace(/url\((["']?)((?:\.\/|\/)?assets\/[^)'"\s]+)\1\)/g,
         (_, quote, value) => 'url(' + quote + asset(value) + quote + ')');
 }
-function code(label, value, { open = true } = {}) {
-    return `<details class="doc-code" x-data="copyCode"${open ? ' open' : ''}><summary>${e(label)}</summary><button class="doc-copy" type="button" @click="copy" data-label="Copy ${e(label)}" :aria-label="message === 'Copy' ? $el.dataset.label : message" x-text="message">Copy</button><span class="doc-sr" role="status" x-text="announcement"></span><pre tabindex="0" aria-label="${e(label)} code"><code x-ref="code">${e(value?.trim())}</code></pre></details>`;
+function code(label, value) {
+    return `<div class="doc-code" x-data="copyCode">
+    <div class="doc-code-head"><span>${e(label)}</span><button class="doc-copy" type="button" @click="copy" data-label="Copy ${e(label)}" :aria-label="message === 'Copy' ? $el.dataset.label : message" x-text="message">Copy</button></div>
+    <span class="doc-sr" role="status" x-text="announcement"></span>
+    <pre tabindex="0" aria-label="${e(label)} code"><code x-ref="code">${e(value?.trim())}</code></pre>
+    </div>`;
 }
 function links(items, root, active) {
     return items.map(({ title, url }) => `<a href="${e(root + url)}"${active === url ? ' aria-current="page"' : ''}>${e(title)}</a>`).join('');
@@ -303,7 +307,7 @@ for (const g of groups) {
 </section>
 <section class="doc-section doc-prose" id="usage"><div class="doc-section-heading"><h2>Usage</h2>${item.figma?`<a href="${e(designURL(item.figma))}">View in Figma</a>`:''}</div>${usageText(item.usage || item.description)}${propertyTable(item)}</section>
 ${markupReference(spec)}
-<section class="doc-section" id="implementation"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less,{open:false}):''}</section>
+<section class="doc-section" id="implementation"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less):''}</section>
 ${related.length ? `<section class="doc-section"><h2>Related components</h2>${itemCards(related,'../',other=>componentPath(g,other))}</section>` : ''}`;
         await emit(url,doc(url,item.title,item.description,contents,g.title));
         index(item.title,url,g.title,[item.description,item.group,...spec.providers].join(' '));
@@ -347,11 +351,11 @@ for(const [name,items] of utilityEntries){
           <div class="doc-section-heading"><h2 id="utility-example">${e(demo.title)}</h2><a href="../${preview}">Open standalone</a></div>
           <p class="doc-example-note">${e(demo.description)}</p>
           ${previewFrame(demo.title,'../'+preview)}
-          ${code('HTML',demo.html,{open:false})}
-          ${supporting ? code('Example frame CSS',supporting,{open:false}) : ''}
+          ${code('HTML',demo.html)}
+          ${supporting ? code('Example frame CSS',supporting) : ''}
         </section>`;
     }
-    const entries=items.map(i=>`<article class="doc-utility" id="${i.anchor}"><h2>${i.swatch ? colorUtilitySample(i.swatch,e) : ''}${e(i.name)}</h2><p>${e(i.description)}</p>${i.aliases?.length ? `<p class="doc-utility-aliases">Also available: ${i.aliases.map(alias=>`<code>${e(alias)}</code>`).join(' ')}</p>` : ''}${i.css?code('CSS',i.css,{open:false}):''}${i.html?code('HTML',i.html,{open:false}):''}${i.less?code('LESS',i.less,{open:false}):''}</article>`).join('');
+    const entries=items.map(i=>`<article class="doc-utility" id="${i.anchor}"><h2>${i.swatch ? colorUtilitySample(i.swatch,e) : ''}${e(i.name)}</h2><p>${e(i.description)}</p>${i.aliases?.length ? `<p class="doc-utility-aliases">Also available: ${i.aliases.map(alias=>`<code>${e(alias)}</code>`).join(' ')}</p>` : ''}${i.css?code('CSS',i.css):''}${i.html?code('HTML',i.html):''}${i.less?code('LESS',i.less):''}</article>`).join('');
     const inPage = demo && !isColorGroup ? jumpLinks([{title:'Quick reference',id:'class-reference'},{title:'Live example',id:'utility-example'}],'On this page') : '';
     const references = isColorGroup ? quick : inPage + utilityReference(items);
     await emit(url,doc(url,name,'Orca utility classes and their CSS for '+name.toLowerCase()+'.',paletteLink+references+example+`<div class="doc-utility-entries">${entries}</div>`,'CSS utilities'));
