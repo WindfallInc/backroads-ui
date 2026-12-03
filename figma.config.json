@@ -1,0 +1,7 @@
+{
+  "codeConnect": {
+    "include": ["docs/code-connect/*.figma.ts"],
+    "label": "Web Components",
+    "language": "html"
+  }
+}

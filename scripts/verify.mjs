@@ -21,6 +21,13 @@ const ids = new Set(all.map(item => item.figma));
 const errors = [];
 for (const design of manifest) {
   if (!ids.has(design.figma)) errors.push('Missing Figma family ' + design.name + ' (' + design.figma + ')');
+  if (design.implementation) {
+    for (const state of design.states) {
+      for (const [property, value] of Object.entries(state)) {
+        if (!design.implementation[property]?.[value]) errors.push(`Missing HTML mapping for ${design.name}: ${property}=${value}`);
+      }
+    }
+  }
 }
 for (const [group, entries] of Object.entries({ controls, travel, pilot })) {
   assert.equal(new Set(entries.map(i => i.id)).size, entries.length, 'Duplicate IDs in ' + group);

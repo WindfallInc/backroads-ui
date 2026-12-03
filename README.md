@@ -67,6 +67,14 @@ The primary entry point keeps Orca’s options, base, modifiers, plugins, custom
 
 When updating a consuming template, copy the current Alpine provider names and markup from the component reference. Use `step-change` and `suggestion` for event listeners, and `--font-sans`, `--font-serif`, or `--font-mono` for CSS font overrides. The `savedPlaces` store uses the existing browser storage key.
 
+## Figma handoff
+
+The Button, Select field, and Toast references map Figma properties to Orca classes and HTML behavior. Their Code Connect templates live in [docs/code-connect](docs/code-connect). Compile the templates locally with the Figma CLI.
+
+```sh
+npx --yes --package @figma/code-connect@2.1.1 figma connect parse --exit-on-unreadable-files
+```
+
 ## Verify and release
 
 ```sh

@@ -6,12 +6,17 @@ export const tripToastMessages = {
 
 // Register before Alpine.start(). Every instance owns its own interaction state.
 export function registerControls(Alpine) {
-  Alpine.data('tripToast', initialTone => ({
+  Alpine.data('tripToast', (initialTone, copy = {}) => ({
     tone: initialTone,
     saved: initialTone === 'saved',
     announcement: '',
     get message() {
+      if (this.tone === initialTone && copy.message != null) return copy.message;
       return tripToastMessages[this.tone] || '';
+    },
+    get actionLabel() {
+      if (this.tone === initialTone && copy.action != null) return copy.action;
+      return this.tone === 'error' ? 'Retry' : 'Undo';
     },
     show(tone) {
       this.tone = tone;

@@ -6,65 +6,188 @@
     "states": [
       {
         "Tone": "Primary",
-        "State": "Default"
+        "State": "Default",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Primary",
-        "State": "Hover"
+        "State": "Hover",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Primary",
-        "State": "Pressed"
+        "State": "Pressed",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Primary",
-        "State": "Focus"
+        "State": "Focus",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Primary",
-        "State": "Disabled"
+        "State": "Disabled",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Secondary",
-        "State": "Default"
+        "State": "Default",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Secondary",
-        "State": "Hover"
+        "State": "Hover",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Secondary",
-        "State": "Pressed"
+        "State": "Pressed",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Secondary",
-        "State": "Focus"
+        "State": "Focus",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Secondary",
-        "State": "Disabled"
+        "State": "Disabled",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Accent",
-        "State": "Default"
+        "State": "Default",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Accent",
-        "State": "Hover"
+        "State": "Hover",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Accent",
-        "State": "Pressed"
+        "State": "Pressed",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Accent",
-        "State": "Focus"
+        "State": "Focus",
+        "Icon placement": "Trailing"
       },
       {
         "Tone": "Accent",
-        "State": "Disabled"
+        "State": "Disabled",
+        "Icon placement": "Trailing"
+      },
+      {
+        "Tone": "Primary",
+        "State": "Default",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Primary",
+        "State": "Hover",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Primary",
+        "State": "Pressed",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Primary",
+        "State": "Focus",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Primary",
+        "State": "Disabled",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Secondary",
+        "State": "Default",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Secondary",
+        "State": "Hover",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Secondary",
+        "State": "Pressed",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Secondary",
+        "State": "Focus",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Secondary",
+        "State": "Disabled",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Accent",
+        "State": "Default",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Accent",
+        "State": "Hover",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Accent",
+        "State": "Pressed",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Accent",
+        "State": "Focus",
+        "Icon placement": "Leading"
+      },
+      {
+        "Tone": "Accent",
+        "State": "Disabled",
+        "Icon placement": "Leading"
       }
-    ]
+    ],
+    "implementation": {
+      "Tone": {
+        "Primary": "Use `button -primary`.",
+        "Secondary": "Use `button -secondary`.",
+        "Accent": "Use `button -accent`."
+      },
+      "State": {
+        "Default": "Use an `<a href>` for navigation or a `<button>` for an action.",
+        "Hover": "The browser applies `:hover`.",
+        "Pressed": "The browser applies `:active` while the control is pressed.",
+        "Focus": "The browser applies `:focus-visible` for visible keyboard focus.",
+        "Disabled": "Use the native `disabled` attribute on a `<button>`."
+      },
+      "Icon placement": {
+        "Trailing": "Place the icon after the label in the HTML.",
+        "Leading": "Place the icon before the label in the HTML."
+      },
+      "Show icon": {
+        "On": "Add `-with-icon` and include decorative icon markup.",
+        "Off": "Omit `-with-icon` and the icon markup."
+      },
+      "Label": {
+        "Text": "Use the visible text inside the link or button."
+      },
+      "Icon": {
+        "Icon/arrow": "Use the `arrow.svg` or `arrow-light.svg` image with `alt=\"\"`.",
+        "Icon/left": "Use `<i class=\"arrow-left\" aria-hidden=\"true\"></i>`."
+      },
+      "Leading icon": {
+        "Icon/left": "Use `<i class=\"arrow-left\" aria-hidden=\"true\"></i>`.",
+        "Icon/arrow": "Use the `arrow.svg` or `arrow-light.svg` image with `alt=\"\"`."
+      }
+    }
   },
   {
     "group": "Controls & forms",
@@ -299,7 +422,25 @@
       {
         "State": "Disabled"
       }
-    ]
+    ],
+    "implementation": {
+      "State": {
+        "Empty": "Use an initial `<option value=\"\">` prompt.",
+        "Focus": "The browser applies `:focus-visible`.",
+        "Selected": "Mark the initial `<option>` as `selected`. Read the current value from the select.",
+        "Expanded": "The browser opens and manages the native `<select>` picker.",
+        "Disabled": "Add the native `disabled` attribute to the `<select>`."
+      },
+      "Label": {
+        "Text": "Put the visible label and the `<select class=\"input\">` inside the same `<label class=\"field\">`."
+      },
+      "Value": {
+        "Text": "Use the empty prompt text in the first option."
+      },
+      "Selected option": {
+        "Text": "Use this as the visible text of the selected option. Give that option a stable submission value."
+      }
+    }
   },
   {
     "group": "Controls & forms",
@@ -480,7 +621,24 @@
       {
         "Tone": "Error"
       }
-    ]
+    ],
+    "implementation": {
+      "Tone": {
+        "Saved": "Use `toast -saved` and call `show('saved')` on the existing `tripToast` provider. The action is Undo.",
+        "Removed": "Use `toast -removed` and call `show('removed')`. The action is Undo.",
+        "Error": "Use `toast -error` and call `show('error')`. The action is Retry."
+      },
+      "Message": {
+        "Text": "Render the current message in the toast and announce updates through the adjacent `role=\"status\"` region."
+      },
+      "Action": {
+        "Text": "Label the `<button type=\"button\" class=\"plain-button\">` for its action. The trip example uses Undo or Retry."
+      },
+      "Show action": {
+        "On": "Include the action button and return focus to the trigger after the action.",
+        "Off": "Omit the action button for a confirmation that needs no follow-up."
+      }
+    }
   },
   {
     "group": "Controls & forms",

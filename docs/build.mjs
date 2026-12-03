@@ -96,11 +96,21 @@ const guides = makeGuides({ code, e, figma, palette, color });
 const guideGroups = ['Getting started', 'Core concepts', 'Integration'].map(title => ({
     title, items:guides.filter(guide => guide.category === title)
 }));
+function implementationTable(record) {
+    const rows = Object.entries(record.implementation).flatMap(([property, values]) =>
+        Object.entries(values).map(([value, implementation]) => {
+            const markup = implementation.split(/`([^`]+)`/).map((part, index) =>
+                index % 2 ? `<code>${e(part)}</code>` : e(part)).join('');
+            return `<tr><th scope="row">${e(property)}</th><td>${e(value)}</td><td>${markup}</td></tr>`;
+        }));
+    return `<h3>Figma to HTML</h3><div class="doc-table"><table aria-label="${e(record.name)} Figma to HTML"><thead><tr><th scope="col">Figma property</th><th scope="col">Design value</th><th scope="col">HTML and behavior</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
 function propertyTable(item) {
     const ids = [...String(item.figma ?? '').matchAll(/(\d+)[:-](\d+)/g)].map(m=>m[1]+':'+m[2]);
     const records = inventory.filter(r=>ids.includes(r.figma));
     if (!records.length) return '';
     return records.map(r=>{
+        if (r.implementation) return implementationTable(r);
         const properties = new Map();
         for (const state of r.states) for (const [key,value] of Object.entries(state)) {
             if (!properties.has(key)) properties.set(key,new Set());

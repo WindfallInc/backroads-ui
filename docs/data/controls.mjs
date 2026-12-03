@@ -77,7 +77,7 @@ function toastExample(tone) {
     <img class="control-icon" x-show="tone !== 'error'" src="assets/controls/check.svg" alt="">
     <img class="control-icon" x-show="tone === 'error'" src="assets/controls/toast-error.svg" alt="">
     <span x-text="message">${tripToastMessages[tone]}</span>
-    <button class="plain-button" type="button" @click="act()" x-text="tone === 'error' ? 'Retry' : 'Undo'">${tone === 'error' ? 'Retry' : 'Undo'}</button>
+    <button class="plain-button" type="button" @click="act()" x-text="actionLabel">${tone === 'error' ? 'Retry' : 'Undo'}</button>
   </div>
 </div>`;
 }
@@ -92,7 +92,7 @@ export const controls = [
   <a class="button -secondary -rounded -border-under -shadow-hover" href="${helpMapUrl}">View the highway map</a>
   <button type="button" class="button -primary -white" disabled>Unavailable</button>
 </div>`, '.booking-action { .button(); }',
-    'Use href for navigation and type="button" for an in-page action. With -with-icon, put the icon before or after the label in the HTML. Native disabled buttons leave the tab order. Default, hover, pressed and focus-visible styles work on every tone.'),
+    'Use href for navigation and type="button" for an in-page action. Choose a text link for an inline reference. With -with-icon, put the icon before or after the label in the HTML. Native disabled buttons leave the tab order. Default, hover, pressed and focus-visible styles work on every tone.'),
   guide('Icon button', action, 'A 44-pixel outlined tool for a compact action.',
     `<div class="control-row" x-data="{ saved: false, open: true }">
   <a class="icon-button -map" href="${helpMapUrl}" aria-label="Open Montana highway map (PDF)">${icon('map')}</a>
@@ -158,7 +158,7 @@ export const controls = [
     `<div class="stack">${field('Travel region', '<select class="input" name="region"><option value="">Choose a region</option><option>Central Montana</option><option>Glacier Country</option><option>Southeast Montana</option></select>')}
   ${field('Region unavailable', '<select class="input" disabled><option>Choose a region</option></select>')}
 </div>`,
-    '.region-picker { .field(); }', 'Keep the empty prompt and a visible label. Native options expose selected, expanded and disabled states without custom key handling.'),
+    '.region-picker { .field(); }', 'Use a native select for one choice from a list. Use radios when all choices should stay visible, or the Multiselect field when visitors can choose more than one. Keep the empty prompt and a visible label. The browser manages the picker and its keyboard behavior.'),
   guide('Multiselect field', forms, 'Choose multiple activities and remove them from the active selection.',
     `<fieldset class="group multiselect" x-data="{ selected: [], open: false }" x-id="['choices']"
     @click.outside="open = false" @keydown.escape.stop="if (open) { open = false; $refs.toggle.focus() }">
@@ -229,7 +229,7 @@ export const controls = [
   guide('Toast', feedback, 'Confirm a change or offer a way to recover when saving fails.',
     `<div class="control-row">${['saved', 'removed', 'error'].map(toastExample).join('\n')}</div>`,
     '.save-confirmation { .toast(); }',
-    'Saved and Removed share the same surface. Error provides a Retry action. Keep feedback visible until the visitor acts, announce updates politely and return focus to the initiating control after Undo or Retry.'),
+    'Use an inline error when a visitor needs to correct a field, or an advisory for information visitors need before acting. Saved and Removed share the same surface. Error provides a Retry action. Keep feedback visible until the visitor acts, announce updates politely and return focus to the initiating control after Undo or Retry.'),
   guide('Skeleton', feedback, 'Match the footprint of a pending row while a collection is loading.',
     `<div class="stack" x-data="{ loading: true }">
   <button type="button" class="button -secondary" @click="loading = !loading" x-text="loading ? 'Show loaded row' : 'Preview loading state'"></button>
