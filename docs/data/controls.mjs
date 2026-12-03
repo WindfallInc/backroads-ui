@@ -68,16 +68,17 @@ const suggested = [
 ];
 const asAttribute = (value) => JSON.stringify(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-function toastExample(tone) {
+function toastExample(tone, { message = tripToastMessages[tone], showAction = true } = {}) {
   const trigger = tone === 'removed' ? 'Remove this stop' : 'Save this stop';
-  return `<div class="stack" role="group" aria-label="${tone} toast" x-data="tripToast('${tone}')">
+  const copy = message === tripToastMessages[tone] ? '' : ', ' + asAttribute({ message });
+  const action = showAction ? `
+    <button class="plain-button" type="button" @click="act()" x-text="actionLabel">${tone === 'error' ? 'Retry' : 'Undo'}</button>` : '';
+  return `<div class="stack" role="group" aria-label="${tone} ${showAction ? 'toast' : 'confirmation'}" x-data="tripToast('${tone}'${copy})">
   <button class="button -secondary" type="button" x-ref="trigger" :aria-pressed="saved" @click="show('${tone}')">${trigger}</button>
   <div class="-sr-only" role="status" x-text="announcement"></div>
-  <div class="toast -${tone}" :class="{ '-saved': tone === 'saved', '-removed': tone === 'removed', '-error': tone === 'error' }" x-show="tone" x-cloak>
-    <img class="control-icon" x-show="tone !== 'error'" src="assets/controls/check.svg" alt="">
-    <img class="control-icon" x-show="tone === 'error'" src="assets/controls/toast-error.svg" alt="">
-    <span x-text="message">${tripToastMessages[tone]}</span>
-    <button class="plain-button" type="button" @click="act()" x-text="actionLabel">${tone === 'error' ? 'Retry' : 'Undo'}</button>
+  <div class="toast" :class="tone && '-' + tone" x-show="tone" x-cloak>
+    <span class="toast-icon" aria-hidden="true"></span>
+    <span x-text="message">${message}</span>${action}
   </div>
 </div>`;
 }
@@ -227,9 +228,12 @@ export const controls = [
   <button type="button" class="button -primary -white -compact" :disabled="step === 3" @click="step++">Next step</button></div>
 </div>`, '.trip-progress { .progress(); }', 'Associate the native progress element with a visible label. The visible step count conveys the same information without color.'),
   guide('Toast', feedback, 'Confirm a change or offer a way to recover when saving fails.',
-    `<div class="control-row">${['saved', 'removed', 'error'].map(toastExample).join('\n')}</div>`,
+    `<div class="control-row">${[
+      toastExample('saved', { message: 'Saved Southwest Montana to your trip', showAction: false }),
+      ...['saved', 'removed', 'error'].map(tone => toastExample(tone))
+    ].join('\n')}</div>`,
     '.save-confirmation { .toast(); }',
-    'Use an inline error when a visitor needs to correct a field, or an advisory for information visitors need before acting. Saved and Removed share the same surface. Error provides a Retry action. Keep feedback visible until the visitor acts, announce updates politely and return focus to the initiating control after Undo or Retry.'),
+    'Use an inline error for field corrections or an advisory for information visitors need before acting. Saved, Removed, and Error share the charcoal surface and use distinct icons. Omit the action for a simple confirmation. Offer Undo when saving or removing is reversible, and Retry when an operation fails. Announce updates politely and return focus to the initiating control after Undo or Retry.'),
   guide('Skeleton', feedback, 'Match the footprint of a pending row while a collection is loading.',
     `<div class="stack" x-data="{ loading: true }">
   <button type="button" class="button -secondary" @click="loading = !loading" x-text="loading ? 'Show loaded row' : 'Preview loading state'"></button>

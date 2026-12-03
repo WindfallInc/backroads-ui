@@ -48,25 +48,40 @@ async function checkButtonVariants(page, goto) {
 
 async function checkToasts(page, goto) {
   await goto(page, 'previews/controls-toast.html');
-  for (const [index, tone] of ['saved', 'removed', 'error'].entries()) {
-    const block = page.locator('.stack:has(> .toast)').nth(index);
+  const confirmation = page.getByRole('group', { name: 'saved confirmation' }).locator('.toast');
+  assert.match(await confirmation.innerText(), /Saved Southwest Montana to your trip/);
+  assert.equal(await confirmation.getByRole('button').count(), 0);
+
+  const accents = {
+    saved: ['save.svg', 'rgb(224, 71, 36)'],
+    removed: ['subtract.svg', 'rgb(209, 213, 219)'],
+    error: ['toast-error.svg', 'rgb(217, 153, 166)']
+  };
+  for (const [tone, [asset, accent]] of Object.entries(accents)) {
+    const block = page.getByRole('group', { name: tone + ' toast' });
     const current = block.locator('.toast');
     const toast = block.locator('.toast.-' + tone);
     const currentTrigger = block.getByRole('button', { name: tone === 'removed' ? 'Remove this stop' : 'Save this stop' });
     await toast.waitFor();
-    const background = tone === 'error' ? 'rgb(157, 50, 26)' : 'rgb(17, 24, 39)';
-    assert.equal(await styleValue(toast), background);
+    assert.equal(await styleValue(toast), 'rgb(21, 21, 21)');
     const bounds = await toast.boundingBox();
-    assert.equal(bounds.width, 320);
-    assert.equal(bounds.height, 56);
-    assert.equal(await styleValue(toast, 'borderRadius'), '12px');
+    assert.ok(bounds.width < 320);
+    assert.equal(bounds.height, 52);
+    assert.equal(await styleValue(toast, 'borderRadius'), '8px');
+    assert.notEqual(await styleValue(toast, 'boxShadow'), 'none');
     assert.equal(await styleValue(toast, 'color'), 'rgb(255, 255, 255)');
-    assert.ok(await toast.locator('img:visible').evaluate(el => el.complete && el.naturalWidth > 0));
+    const icon = toast.locator('.toast-icon');
+    assert.equal(await icon.getAttribute('aria-hidden'), 'true');
+    assert.equal(await styleValue(icon), accent);
+    const mask = await styleValue(icon, 'maskImage');
+    const url = mask.match(/^url\("(.+)"\)$/)?.[1];
+    assert.ok(url?.endsWith('/assets/controls/' + asset), mask);
+    assert.ok((await page.request.get(url)).ok(), asset);
     await toast.getByRole('button', { name: tone === 'error' ? 'Retry' : 'Undo' }).click();
     assert.ok(await currentTrigger.evaluate(el => el === document.activeElement));
     if (tone === 'error') {
       await current.getByRole('button', { name: 'Undo' }).waitFor();
-      assert.ok(await current.evaluate(el => el.classList.contains('-saved')));
+      assert.ok(await current.evaluate(el => el.classList.contains('-saved') && !el.classList.contains('-error')));
     } else {
       await current.waitFor({ state: 'hidden' });
       const savedBeforeChange = tone === 'removed';

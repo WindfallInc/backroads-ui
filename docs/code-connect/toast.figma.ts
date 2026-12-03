@@ -26,9 +26,8 @@ export default {
   example: figma.code`<div class="stack" x-data="tripToast('${tone}', ${overrides})">
   <button type="button" class="button -secondary" x-ref="trigger" :aria-pressed="saved" @click="show('${tone}')">${fallback.trigger}</button>
   <div class="-sr-only" role="status" x-text="announcement"></div>
-  <div class="toast -${tone}" :class="{ '-saved': tone === 'saved', '-removed': tone === 'removed', '-error': tone === 'error' }" x-show="tone" x-cloak>
-    <img class="control-icon" x-show="tone !== 'error'" src="assets/controls/check.svg" alt="">
-    <img class="control-icon" x-show="tone === 'error'" src="assets/controls/toast-error.svg" alt="">
+  <div class="toast" :class="tone && '-' + tone" x-show="tone" x-cloak>
+    <span class="toast-icon" aria-hidden="true"></span>
     <span x-text="message">${escapeHtml(message)}</span>${actionMarkup}
   </div>
 </div>`,

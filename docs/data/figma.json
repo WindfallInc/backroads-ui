@@ -624,9 +624,9 @@
     ],
     "implementation": {
       "Tone": {
-        "Saved": "Use `toast -saved` and call `show('saved')` on the existing `tripToast` provider. The action is Undo.",
-        "Removed": "Use `toast -removed` and call `show('removed')`. The action is Undo.",
-        "Error": "Use `toast -error` and call `show('error')`. The action is Retry."
+        "Saved": "Use `toast -saved` with a decorative `toast-icon` span for the orange bookmark. Call `show('saved')` on the `tripToast` provider. Offer Undo when useful.",
+        "Removed": "Use `toast -removed` for the neutral minus icon. Call `show('removed')` and offer Undo.",
+        "Error": "Use `toast -error` for the rose status icon. Call `show('error')` and offer Retry."
       },
       "Message": {
         "Text": "Render the current message in the toast and announce updates through the adjacent `role=\"status\"` region."
