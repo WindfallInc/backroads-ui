@@ -19,15 +19,17 @@ const selected = state === 'selected' || state === 'expanded'
   : '';
 const regions = [...new Set(['Central Montana', 'Glacier Country', 'Southeast Montana', ...(selected ? [selected] : [])])];
 const options = regions.map(region =>
-  `    <option${region === selected ? ' selected' : ''}>${escapeHtml(region)}</option>`).join('\n');
+  `      <option${region === selected ? ' selected' : ''}>${escapeHtml(region)}</option>`).join('\n');
 
 export default {
   id: 'select-field',
   example: figma.code`<label class="field">
   <span class="label">${label}</span>
-  <select class="input" name="region"${state === 'disabled' ? ' disabled' : ''}>
-    <option value="">${prompt}</option>
+  <span class="field-control -select">
+    <select class="input" name="region"${state === 'disabled' ? ' disabled' : ''}>
+      <option value="">${prompt}</option>
 ${options}
-  </select>
+    </select>
+  </span>
 </label>`,
 };

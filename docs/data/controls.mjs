@@ -1,4 +1,5 @@
 import { tripToastMessages } from '../../src/js/controls.js';
+import { icon } from './icon-reference.mjs';
 
 // The docs render these strings as live examples and escape the same strings for copying.
 const figmaNodes = {
@@ -33,7 +34,6 @@ const figmaNodes = {
   "Resource link": "4:869",
   "Button size": "12:2406"
 };
-const icon = (name) => `<img class="control-icon" src="assets/controls/${name}.svg" alt="">`;
 const field = (label, input) => `<label class="field"><span class="label">${label}</span>${input}</label>`;
 const id = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 const guide = (title, group, description, html, less, usage) => ({
@@ -49,7 +49,8 @@ const hashUrl = 'https://visitmt.com/things-to-do';
 const helpMapUrl = 'https://www.mdt.mt.gov/travinfo/docs/2025-MT-highway-map.pdf';
 const itineraryQuery = term => searchUrl + '?keyword=' + encodeURIComponent(term);
 const options = ['Hiking', 'Fishing', 'Wildlife watching'];
-const checkOptions = (model, values) => values.map(text => `<label class="check"><input type="checkbox" name="activities[]" value="${text}" x-model="${model}"> ${text}</label>`).join('\n');
+const checkBox = attributes => `<span class="check-box"><input type="checkbox" ${attributes}><span class="check-mark" aria-hidden="true"></span></span>`;
+const checkOptions = (model, values) => values.map(text => `<label class="check">${checkBox(`name="activities[]" value="${text}" x-model="${model}"`)} ${text}</label>`).join('\n');
 const seasons = (items, name, selected, mode = false) => `<fieldset class="group" x-data="{ selected: '${selected}' }" x-id="['choice']">
   <legend>${name}</legend>
   <div class="segments${mode ? ' -mode' : ''}">
@@ -86,10 +87,10 @@ function toastExample(tone, { message = tripToastMessages[tone], showAction = tr
 export const controls = [
   guide('Button', action, 'Use one primary action per block. Accent buttons use the darker Construction Orange shade for legible white text.',
     `<div class="control-row">
-  <a class="button -primary -white -with-icon" href="${itineraryUrl}">Plan your trip <i class="icon -arrow" aria-hidden="true"></i></a>
+  <a class="button -primary -white -with-icon" href="${itineraryUrl}">Plan your trip ${icon('arrow')}</a>
   <a class="button -secondary -with-icon" href="${hashUrl}">Things to do ${icon('arrow')}</a>
-  <a class="button -accent -white -with-icon" href="https://visitmt.com/events">See events ${icon('arrow-light')}</a>
-  <a class="button -primary -white -with-icon" href="${itineraryUrl}"><i class="icon -left" aria-hidden="true"></i> Back to trip ideas</a>
+  <a class="button -accent -white -with-icon" href="https://visitmt.com/events">See events ${icon('arrow')}</a>
+  <a class="button -primary -white -with-icon" href="${itineraryUrl}">${icon('left')} Back to trip ideas</a>
   <a class="button -secondary -rounded -border-under -shadow-hover" href="${helpMapUrl}">View the highway map</a>
   <button type="button" class="button -primary -white" disabled>Unavailable</button>
 </div>`, '.booking-action { .button(); }',
@@ -97,13 +98,13 @@ export const controls = [
   guide('Icon button', action, 'A 44-pixel outlined tool for a compact action.',
     `<div class="control-row" x-data="{ saved: false, open: true }">
   <a class="icon-button -map" href="${helpMapUrl}" aria-label="Open Montana highway map (PDF)">${icon('map')}</a>
-  <button class="icon-button -save" type="button" aria-label="Save this stop" :aria-pressed="saved" @click="saved = !saved">${icon('save')}</button>
+  <button class="icon-button -save" type="button" aria-label="Save this stop" :aria-pressed="saved" @click="saved = !saved">${icon('bookmark')}</button>
   <button class="icon-button -close" type="button" aria-label="Dismiss stop details" x-show="open" @click="open = false; $nextTick(() => $refs.reopen.focus())">${icon('close')}</button>
   <button class="plain-button" type="button" x-ref="reopen" x-show="!open" x-cloak @click="open = true; $nextTick(() => $root.querySelector('.-close').focus())">Show stop details</button>
-  <button class="icon-button -save" type="button" aria-label="Saving unavailable" disabled>${icon('save-disabled')}</button>
+  <button class="icon-button -save" type="button" aria-label="Saving unavailable" disabled>${icon('bookmark')}</button>
   <span class="hint" role="status" x-text="open ? 'Fort Benton riverfront' : ''"></span>
 </div>`,
-    '.map-action { .icon-button(); }', 'Give the link or button an accessible name. Decorative icon images use an empty alt attribute. For Save, expose the toggle state with aria-pressed.'),
+    '.map-action { .icon-button(); }', 'Give the link or button an accessible name. Hide decorative glyphs with aria-hidden="true". For Save, expose the toggle state with aria-pressed.'),
   guide('Text link', action, 'A descriptive, underlined link works in lines of copy and compact navigation.',
     `<div class="control-row">
   <a class="link" href="${itineraryUrl}">See all itineraries ${icon('arrow')}</a>
@@ -112,15 +113,15 @@ export const controls = [
     '.itinerary-link { .link(); }', 'Use the destination as the link text. Underlines persist on previously visited pages. Indicate a new window if the implementation opens one.'),
   guide('Badge', feedback, 'Identify a category, season, location or notice with a short label.',
     `<div class="control-row"><span class="badge">${icon('info')} Field notes</span>
-  <span class="badge -season">${icon('badge-sun')} Summer</span>
-  <span class="badge -location">${icon('badge-pin')} Central Montana</span>
-  <span class="badge -notice">${icon('badge-notice')} Seasonal closure</span></div>`,
+  <span class="badge -season">${icon('sun')} Summer</span>
+  <span class="badge -location">${icon('pin')} Central Montana</span>
+  <span class="badge -notice">${icon('info')} Seasonal closure</span></div>`,
     '.season-label { .badge(); background: @larch-gold-100; }',
     'Badges are static text. Keep the category meaningful in monochrome. Use a filter chip when the visitor can change a selection.'),
   guide('Filter chip', forms, 'Toggle a filter with both a visible checkmark and a programmatic selected state.',
     `<div class="control-row" x-data="{ selected: false, applied: true }">
   <button type="button" class="chip" :aria-pressed="selected" @click="selected = !selected">Small towns</button>
-  <button type="button" class="chip -removable" x-show="applied" aria-label="Remove wildlife filter" @click="applied = false; $nextTick(() => $refs.add.focus())">Wildlife ${icon('chip-remove')}</button>
+  <button type="button" class="chip -removable" x-show="applied" aria-label="Remove wildlife filter" @click="applied = false; $nextTick(() => $refs.add.focus())">Wildlife ${icon('close')}</button>
   <button type="button" class="chip" x-ref="add" x-cloak x-show="!applied" @click="applied = true; $nextTick(() => $root.querySelector('.-removable').focus())">Add wildlife filter</button>
   <button type="button" class="chip" disabled>Winter access</button>
 </div>`,
@@ -131,12 +132,12 @@ export const controls = [
   <div class="field"><label class="label" :for="$id('search-input')">Search Montana</label><span class="search-box">
     ${icon('search')}
     <input class="input" type="search" name="keyword" :id="$id('search-input')" x-model="query" x-ref="input" placeholder="Town, region or activity" required>
-    <button type="button" class="search-clear" aria-label="Clear search" x-show="query" x-cloak @click="query = ''; $refs.input.focus()">${icon('search-clear')}</button>
+    <button type="button" class="search-clear" aria-label="Clear search" x-show="query" x-cloak @click="query = ''; $refs.input.focus()">${icon('close')}</button>
   </span></div>
   <button class="button -primary -white" type="submit">Search</button>
 </form>
   <label class="field"><span class="label">Search in progress</span><span class="search-box -loading">${icon('search')}<input class="input" type="search" value="Lewistown" aria-busy="true" readonly></span></label>
-  <label class="field"><span class="label">Search unavailable</span><span class="search-box">${icon('search-disabled')}<input class="input" type="search" disabled placeholder="Town, region or activity"></span></label>
+  <label class="field"><span class="label">Search unavailable</span><span class="search-box">${icon('search')}<input class="input" type="search" disabled placeholder="Town, region or activity"></span></label>
 </div>`, '.destination-field { .field(); }', 'Enter submits the form. A persistent label identifies the search field after the placeholder disappears. Clear search restores focus to the field.'),
   guide('Text field', forms, 'A single-line field with a visible label, hint and corrective validation message.',
     `<div class="stack"><div class="field" x-data="{ invalid: false }" x-id="['email','email-help']">
@@ -156,8 +157,8 @@ export const controls = [
   <small :id="$id('limit')" :class="{ 'error': note.length > 240 }"><span x-text="note.length">0</span> / 240 characters<span x-show="note.length > 240" x-cloak> · Shorten your note to 240 characters.</span></small>
 </div>`, '.trip-notes { .field(); }', 'Flag notes longer than 240 characters and keep the counter visible and allow vertical resizing. Avoid announcing a new character count after every keystroke.'),
   guide('Select field', forms, 'Choose one region with the platform’s normal keyboard and touch behavior.',
-    `<div class="stack">${field('Travel region', '<select class="input" name="region"><option value="">Choose a region</option><option>Central Montana</option><option>Glacier Country</option><option>Southeast Montana</option></select>')}
-  ${field('Region unavailable', '<select class="input" disabled><option>Choose a region</option></select>')}
+    `<div class="stack">${field('Travel region', '<span class="field-control -select"><select class="input" name="region"><option value="">Choose a region</option><option>Central Montana</option><option>Glacier Country</option><option>Southeast Montana</option></select></span>')}
+  ${field('Region unavailable', '<span class="field-control -select"><select class="input" disabled><option>Choose a region</option></select></span>')}
 </div>`,
     '.region-picker { .field(); }', 'Use a native select for one choice from a list. Use radios when all choices should stay visible, or the Multiselect field when visitors can choose more than one. Keep the empty prompt and a visible label. The browser manages the picker and its keyboard behavior.'),
   guide('Multiselect field', forms, 'Choose multiple activities and remove them from the active selection.',
@@ -168,7 +169,7 @@ export const controls = [
     <template x-for="activity in selected" :key="activity">
       <button type="button" class="multiselect-choice" :aria-label="'Remove ' + activity"
         @click="selected = selected.filter(value => value !== activity); $refs.toggle.focus()">
-        <span x-text="activity"></span>${icon('selection-remove')}
+        <span x-text="activity"></span>${icon('close')}
       </button>
     </template>
     <button type="button" class="multiselect-toggle" x-ref="toggle" :aria-controls="$id('choices')" :aria-expanded="open" @click="open = !open">
@@ -182,10 +183,10 @@ export const controls = [
 </fieldset>`, '.activity-picker { .multiselect(); }', 'Open the list with Choose activities. Press Space to check options. Each selected activity has a remove button. Escape closes the list and returns focus to the toggle.'),
   guide('Checkbox', forms, 'One checkbox per independent choice. A group toggle can expose a mixed state.',
     `<fieldset class="group" x-data="{ choices: [] }"><legend>Amenities</legend>
-  <label class="check"><input type="checkbox" x-effect="$el.indeterminate = choices.length === 1; $el.checked = choices.length === 2"
-    @change="choices = $el.checked ? ['Family-friendly','Picnic tables'] : []"> Select all amenities</label>
+  <label class="check">${checkBox(`x-effect="$el.indeterminate = choices.length === 1; $el.checked = choices.length === 2"
+    @change="choices = $el.checked ? ['Family-friendly','Picnic tables'] : []"`)} Select all amenities</label>
   ${checkOptions('choices', ['Family-friendly','Picnic tables']).replaceAll('activities[]','amenities[]')}
-  <label class="check"><input type="checkbox" disabled> Seasonal amenities unavailable</label>
+  <label class="check">${checkBox('disabled')} Seasonal amenities unavailable</label>
 </fieldset>`, '.amenity-choice { .check(); }', 'Click the visible label or press Space. The native indeterminate property announces a partially selected group.'),
   guide('Radio', forms, 'Present two or more mutually exclusive options under one visible question.',
     `<fieldset class="group" x-data x-id="['distance']"><legend>Search distance</legend>
@@ -203,7 +204,7 @@ export const controls = [
     seasons(['Spring','Summer','Fall','Winter'].map(s=>[s,s]), 'Season', 'Spring'), '.season-options { .segments(); }',
     'Season changes update the content in place. The underline and selected radio identify the current season. Use ordinary links when each season has its own URL.'),
   guide('Date picker', forms, 'Use a native date field for event and itinerary dates.',
-    field('Date', '<input class="input" type="date" name="visit_date">'),
+    field('Date', '<span class="field-control -date"><input class="input" type="date" name="visit_date"></span>'),
     '.visit-date { .field(); }', 'The browser supplies the localized calendar, typed entry and keyboard behavior. Pilot receives the selected date as YYYY-MM-DD. Set real min and max dates when a listing limits availability.'),
   guide('Accordion', overlays, 'Hide supporting content behind a short, descriptive question or label.',
     `<details class="disclosure"><summary>Getting there</summary>
@@ -215,7 +216,7 @@ export const controls = [
   <nav class="pagination" aria-label="Itinerary pages">
     <button class="page-button -previous" type="button" aria-label="Previous page" :disabled="current === 1" @click="current--">${icon('left')}</button>
     <template x-for="(stop, index) in stops" :key="stop"><button class="page-button" type="button" :aria-label="'Page ' + (index + 1)" :aria-current="current === index + 1 ? 'page' : null" @click="current = index + 1" x-text="index + 1"></button></template>
-    <button class="page-button -next" type="button" aria-label="Next page" :disabled="current === stops.length" @click="current++">${icon('chevron')}</button>
+    <button class="page-button -next" type="button" aria-label="Next page" :disabled="current === stops.length" @click="current++">${icon('chevron-right')}</button>
   </nav><p class="hint" role="status" x-text="'Stop ' + current + ' of ' + stops.length + ': ' + stops[current - 1]"></p>
 </div>`, '.directory-pages { .pagination(); }', 'Use anchors with real page URLs for server-rendered results. For an in-page result set, keep focus in the pager and announce the updated page.'),
   guide('Progress', feedback, 'Show the current step and total in a short process.',
@@ -303,20 +304,20 @@ export const controls = [
     'Use native radio selection and preserve the visitor’s section when changing seasonal destinations in Pilot. Confirm the new mode with a visible label.'),
   guide('Stepper', forms, 'Increase or decrease an integer within a published range.',
     `<fieldset class="group" x-data="stepper(1, 1, 14)"><legend>Days on the road</legend>
-  <div class="stepper"><button type="button" class="icon-button -decrease" aria-label="Decrease days on the road" :disabled="value <= min" @click="change(-1)"><img class="control-icon" src="assets/controls/subtract-active.svg" alt=""></button>
+  <div class="stepper"><button type="button" class="icon-button -decrease" aria-label="Decrease days on the road" :disabled="value <= min" @click="change(-1)">${icon('minus')}</button>
   <output aria-live="polite" aria-atomic="true" x-text="value">1</output><input type="hidden" name="days" :value="value">
-  <button type="button" class="icon-button -increase" aria-label="Increase days on the road" :disabled="value >= max" @click="change(1)"><img class="control-icon" src="assets/controls/add.svg" alt=""></button></div>
+  <button type="button" class="icon-button -increase" aria-label="Increase days on the road" :disabled="value >= max" @click="change(1)">${icon('plus')}</button></div>
 </fieldset>
 <fieldset class="group" disabled><legend>Days on this fixed itinerary</legend>
-  <div class="stepper"><button class="icon-button" type="button" aria-label="Subtract one fixed day">${icon('subtract')}</button>
-  <output>3</output><button class="icon-button" type="button" aria-label="Add one fixed day">${icon('add-disabled')}</button></div>
+  <div class="stepper"><button class="icon-button" type="button" aria-label="Subtract one fixed day">${icon('minus')}</button>
+  <output>3</output><button class="icon-button" type="button" aria-label="Add one fixed day">${icon('plus')}</button></div>
 </fieldset>`, '.day-step { .icon-button(); }', 'Buttons disable at the configured bounds. Read step-change.detail.value to update other components. A labeled native number field also works when visitors need to enter large counts.'),
   guide('Search suggestions', forms, 'Offer matching places and stories as visitors type.',
     `<form class="stack suggestions" role="search" aria-label="Suggested destinations" method="get" action="${searchUrl}"
     x-data="suggestions(${asAttribute(suggested)})" x-id="['matches','option','query']" @submit="close()"
     @focusout="if (!$el.contains($event.relatedTarget)) close()" @click.outside="close()">
   <div class="field"><label class="-sr-only" :for="$id('query')">Search destinations</label>
-    <span class="search-box">${icon('suggest')}
+    <span class="search-box">${icon('search')}
     <input type="search" class="input" name="keyword" required autocomplete="off" :id="$id('query')"
       role="combobox" aria-autocomplete="list" :aria-controls="$id('matches')" :aria-expanded="open && matches.length > 0"
       :aria-activedescendant="open && active >= 0 ? $id('option', active+1) : null" x-model="query" placeholder="Try Fort Benton"
@@ -325,8 +326,8 @@ export const controls = [
   </div>
   <div role="listbox" aria-label="Matching destinations" :id="$id('matches')" x-cloak x-show="open && matches.length > 0">
     <template x-for="(item, index) in matches" :key="item.href"><div role="option" :id="$id('option',index+1)" :aria-selected="active === index" @mousedown.prevent @click="choose(index)">
-      <img class="control-icon" x-show="item.kind === 'Places'" src="assets/controls/pin.svg" alt="">
-      <img class="control-icon" x-show="item.kind !== 'Places'" src="assets/controls/route.svg" alt="">
+      ${icon('pin', "x-show=\"item.kind === 'Places'\"")}
+      ${icon('route', "x-show=\"item.kind !== 'Places'\"")}
       <span x-text="item.label"></span><small class="option-group" x-text="item.kind"></small>
     </div></template>
   </div>
@@ -335,18 +336,18 @@ export const controls = [
 </form>`, '.site-suggestions { .suggestions(); }', 'Pilot supplies trusted suggestion records with label, kind and href. Up and Down change the active result, Enter opens it and Escape closes the list. Submitting with no active option runs the full search.'),
   guide('Resource link', action, 'Describe the external resource and make the entire row clickable.',
     `<div class="stack">
-  <a class="resource" href="${helpMapUrl}"><span class="resource-mark">${icon('map-resource')}</span>
+  <a class="resource" href="${helpMapUrl}"><span class="resource-mark">${icon('map')}</span>
     <span><strong>Montana highway map</strong><small>Printable map · PDF</small></span>
     ${icon('arrow')}
   </a>
-  <a class="resource" href="https://www.511mt.net/"><span class="resource-mark">${icon('external-resource')}</span>
+  <a class="resource" href="https://www.511mt.net/"><span class="resource-mark">${icon('external')}</span>
     <span><strong>Montana road conditions</strong><small>Montana Department of Transportation</small></span>
     ${icon('external')}
   </a>
 </div>`, '.visitor-resource { .resource(); }',
     'Name the publishing organization for an external resource. A direct document link should identify its format and file size when known.'),
   guide('Button size', action, 'Choose a compact, standard or roomy touch target.',
-    `<div class="control-row">${sizes.map(([title,size])=>`<a class="button -primary -white${size?' -'+size:''} -with-icon" href="${itineraryUrl}">${title} ${icon('arrow-light')}</a>`).join('\n  ')}</div>`,
+    `<div class="control-row">${sizes.map(([title,size])=>`<a class="button -primary -white${size?' -'+size:''} -with-icon" href="${itineraryUrl}">${title} ${icon('arrow')}</a>`).join('\n  ')}</div>`,
     '.toolbar-action { .button(); min-height: 2.5rem; }',
     'Compact actions have a 40-pixel minimum height. Standard and roomy actions start at 48 and 56 pixels. Each size grows when text wraps or the visitor enlarges text.')
 ];

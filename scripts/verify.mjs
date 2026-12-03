@@ -49,6 +49,7 @@ for (const item of utilities) {
 
 const css = await readFile(path.join(dist, 'css/app.css'), 'utf8');
 assert.ok(!css.includes('construction-orange-550'));
+assert.doesNotMatch(css, /assets\/controls\/[^)]+\.svg|Ionicons/i, 'Component CSS must use Montana Icons');
 const utilityCss = await readFile(path.join(dist, 'css/utilities.css'), 'utf8');
 const bundledJs = await readFile(path.join(dist, 'js/backroads.js'), 'utf8');
 for (const [file, contents] of [['app.css', css], ['utilities.css', utilityCss], ['backroads.js', bundledJs]]) {
@@ -93,6 +94,9 @@ for (const filename of [...inventory].filter(n => n.endsWith('.html'))) {
   if (prefixed) errors.push(filename + ' uses a retired prefix: ' + prefixed[0]);
   const anchors = new Set(), links = [];
   const parser = new Parser({ onopentag(tag, attrs) {
+    if (tag === 'img' && /(?:^|\/)assets\/controls\//.test(attrs.src ?? '')) {
+      errors.push(filename + ' uses a control icon image: ' + attrs.src);
+    }
     if (attrs.class && (filename.startsWith('previews/') || filename.startsWith('examples/'))) {
       for (const name of attrs.class.split(/\s+/)) {
         if (name === 'alert' || /^[a-z][\w-]*--[a-z]/.test(name)) {

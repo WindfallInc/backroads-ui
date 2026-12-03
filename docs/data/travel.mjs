@@ -1,3 +1,5 @@
+import { icon } from './icon-reference.mjs';
+
 // CMS-facing renderers return semantic HTML used verbatim by the documentation previews.
 // Pass text and URLs as data. Render trusted rich text separately after server-side sanitizing.
 import { activityListings } from './page-listings.mjs';
@@ -144,7 +146,7 @@ export function directoryCard({title, href, image: src, address, categories = ''
 export function itineraryDay({title, day, description, stops = [], open = true}) {
   const list = stops.map(stop => `<li>${link(stop.title,stop.href)}</li>`).join('\n      ');
   return `<details class="panel -day"${open ? ' open' : ''}>
-  <summary>${day ? `<span class="card-eye">${escape(/^day/i.test(String(day)) ? day : 'Day ' + day)}</span> ` : ''}${escape(title)}</summary>
+  <summary class="-with-marker">${day ? `<span class="card-eye">${escape(/^day/i.test(String(day)) ? day : 'Day ' + day)}</span> ` : ''}${escape(title)}</summary>
   ${description ? `<p>${escape(description)}</p>` : ''}
   ${list ? `<ol>\n      ${list}\n  </ol>` : ''}
 </details>`;
@@ -174,7 +176,7 @@ export function gallery({photos: entries, title = 'Photo gallery'}) {
   <div class="gallery-tools" x-cloak><button class="button -secondary" type="button" @click="show($event.currentTarget)">Enlarge photo</button></div>
   <dialog x-ref="viewer" aria-label="${escape(title)}, enlarged view" @close="restore()">
     <header class="gallery-tools"><strong>${escape(title)}</strong>
-    <button class="icon-button -close" type="button" aria-label="Close viewer" x-ref="close" @click="$refs.viewer.close()">×</button></header>
+    <button class="icon-button -close" type="button" aria-label="Close viewer" x-ref="close" @click="$refs.viewer.close()">${icon('close')}</button></header>
     <img class="inset-media" :src="active.src || null" :alt="active.alt">
     <p><span x-text="active.caption"></span> <span role="status" x-text="position"></span></p>
     <div class="gallery-tools">${nav}</div>
@@ -283,8 +285,8 @@ const sampleEvent = {title:'Festival of Trees',href:VISIT+'/events/festival-of-t
 function eventSurfaces() {
   const options = Object.entries(eventCategories).map(([value, label]) => `<option value="${escape(value)}">${escape(label)}</option>`).join('');
   return `<details class="event-surfaces" x-data="{ category: 'default', label: 'Event' }">
-  <summary>Preview category colors</summary>
-  <label>Category <select x-model="category" @change="label = $event.target.selectedOptions[0].text">${options}</select></label>
+  <summary class="-with-marker">Preview category colors</summary>
+  <label>Category <span class="field-control -select"><select x-model="category" @change="label = $event.target.selectedOptions[0].text">${options}</select></span></label>
   <div class="card -event" :class="category === 'default' ? '' : '-' + category">
     <span class="card-eye" x-text="label">Event</span><strong>Category surface preview</strong>
   </div>
@@ -326,13 +328,13 @@ guide('3:1330','Saved place',itinerary,'Save a business in the current browser a
   <article class="card -saved-entry" x-show="$store.savedPlaces.has('symes-481')">
     ${image(photos.symes,'','card-image')}
     <div><strong>Symes Hot Springs</strong><p>Hot Springs</p></div>
-    <button type="button" class="button -saved" aria-label="Remove Symes Hot Springs" @click="$store.savedPlaces.toggle('symes-481'); $root.querySelector('button').focus()">×</button>
+    <button type="button" class="button -saved" aria-label="Remove Symes Hot Springs" @click="$store.savedPlaces.toggle('symes-481'); $root.querySelector('button').focus()">${icon('close')}</button>
   </article>
   <span role="status" x-text="$store.savedPlaces.has('symes-481') ? 'Saved to this trip.' : ''"></span>
 </div>`,selector('saved-action','.travel-action();'),'Use an immutable listing ID. The toggle keeps the same accessible name in both states. Offer a Remove button with the listing name in a saved-place list. Storage is local to the visitor’s browser.');
 guide('3:1360','Directory feedback',place,'Announce results, loading, an empty selection or a service error.',`<section class="stack" x-data="directoryFeedback">
   <label>Preview directory state
-    <select x-model="state"><option value="results">Results</option><option value="empty">No results</option><option value="loading">Loading</option><option value="error">Error</option></select>
+    <span class="field-control -select"><select x-model="state"><option value="results">Results</option><option value="empty">No results</option><option value="loading">Loading</option><option value="error">Error</option></select></span>
   </label>
   <div class="panel -feedback" :class="'-' + state">
     <h3 x-text="{results:'Places near Fort Benton',empty:'No places match those filters.',loading:'Loading places…',error:'Places could not be loaded.'}[state]">Places near Fort Benton</h3>
@@ -368,10 +370,10 @@ guide('5:501','Lodging card',place,'Introduce a lodging partner with a property 
 const regions = ['Glacier Country','Yellowstone Country','Southeast Montana','Central Montana','Southwest Montana','Missouri River Country'];
 const regionList = '<ol class="region-list">' + regions.map(name =>
   `<li${name === 'Central Montana' ? ' aria-current="location"' : ''}>${name}</li>`).join('') + '</ol>';
-guide('5:549','Region legend',itinerary,'Read the map key as an ordered list of Montana’s six tourism regions.',examples(`<details open class="panel -legend"><summary>Montana tourism regions</summary>
+guide('5:549','Region legend',itinerary,'Read the map key as an ordered list of Montana’s six tourism regions.',examples(`<details open class="panel -legend"><summary class="-with-marker">Montana tourism regions</summary>
   ${regionList}
   ${link('Visit Indian Country',VISIT+'/indian-country')}
-</details>`, `<details class="panel -legend -instate-light-bg"><summary>Travel region · Central Montana</summary>${regionList}</details>`),selector('legend-list','.travel-stack(.35rem);'),'Omit open for the compact legend. Include names alongside region numbers and colors.');
+</details>`, `<details class="panel -legend -instate-light-bg"><summary class="-with-marker">Travel region · Central Montana</summary>${regionList}</details>`),selector('legend-list','.travel-stack(.35rem);'),'Omit open for the compact legend. Include names alongside region numbers and colors.');
 guide('5:573','Guidebook callout',editorial,'Send visitors to the official guidebook order form.',examples(`<aside class="panel -guidebook">${image(photos.trip,'','inset-media')}<div>${eye('Trip planning')}<h3 class="card-title">Get the road trip pack.</h3>
   <p>Order a free Montana Highway Map and a guide to take along.</p>
   ${link('Order a guidebook',links.guide)}</div></aside>`, `<aside class="panel -guidebook -compact"><h3>Order a road trip pack</h3><p>A Montana Highway Map and road trip guide, delivered by mail.</p>${link('Order a guidebook',links.guide)}</aside>`),selector('guidebook-band','.-instate-light-bg();\n  .-padding-20();'),'Use the compact treatment in an itinerary sidebar. Link directly to the published order form.');

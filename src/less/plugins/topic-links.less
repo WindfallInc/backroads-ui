@@ -3,7 +3,7 @@
 
 .panel.-topic {
   background: @instate-light-bg;
-  &::after { content: '→' / ''; margin-inline-start: auto; color: @construction-orange-700; }
+  &::after { .montana-icon(@montana-icons[arrow]); margin-inline-start: auto; color: @construction-orange-700; }
   &.-utility {
     flex-direction: row;
     align-items: center;

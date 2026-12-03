@@ -1,4 +1,5 @@
 import {renderEventCard, directoryCard, eventCategories} from './travel.mjs';
+import { icon } from './icon-reference.mjs';
 
 // Menu labels, destinations and editorial thumbnails from the public VisitMT header.
 const navigationGroups = [
@@ -154,22 +155,6 @@ const links = rows => `<ul class="pilot-links">${rows.map(item => `<li>${link(it
 const picture = (src, alt = '', eager = false) => src ? `<img src="${url(src, true)}" alt="${escape(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">` : '';
 const moreLinks = [['Places to Go', mt + '/places-to-go'], ['Indian Country', mt + '/indian-country'],
   ['Seasons', mt + '/seasons'], ['Press Room', mt + '/press-room']];
-const icon = key => {
-  const paths = {
-    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
-    Facebook: '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M13 21V11c0-3 1-5 4-5h1m-8 7h7" stroke="white" stroke-width="2"/>',
-    X: '<path d="M4 3h4l12 18h-4zM20 3 4 21"/>',
-    YouTube: '<rect x="1" y="4" width="22" height="16" rx="4" fill="currentColor" stroke="none"/><path d="m10 8 6 4-6 4z" fill="white" stroke="none"/>',
-    Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
-    menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
-    search: '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
-    book: '<path d="M12 6c-3-2-7-2-10-1v14c4-1 8-1 10 1 2-2 6-2 10-1V5c-3-1-7-1-10 1zm0 0v14"/>',
-    phone: '<path d="m5 3 4 1 1 5-2 2c1 2 3 4 5 5l2-2 5 1 1 4c-1 3-5 3-8 1C7 17 3 12 2 7c0-2 1-4 3-4z"/>',
-    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>'
-  };
-  return `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`;
-};
-
 export function renderMegaMenu(key = 'things') {
   const group = navigationGroups.find(section => section.key === key) || navigationGroups[0];
   const aside = {things:'Montana Events',stay:'Lodging',plan:'Trip planning',stories:'More Stories'};
@@ -216,7 +201,7 @@ export function renderFooter() {
   <div class="site-footer-body">
     <a class="site-footer-logo" href="${mt}/">${picture(mt+'/images/montana-logo-horizontal-black.svg','VisitMT home')}</a>
     <div class="site-footer-identity">${link(['Contact Us',mt+'/contact-us'])}${link(['(800) 847-4868','tel:8008474868'])}
-      <nav aria-label="VisitMT social media"><ul class="pilot-links">${socials.map(([label, href])=>`<li><a href="${url(href)}" aria-label="${label}">${icon(label)}</a></li>`).join('')}</ul></nav>
+      <nav aria-label="VisitMT social media"><ul class="pilot-links">${socials.map(([label, href])=>`<li><a href="${url(href)}" aria-label="${label}">${icon(label.toLowerCase())}</a></li>`).join('')}</ul></nav>
     </div>
     <nav aria-label="VisitMT footer" class="site-footer-groups">${columns.map(column=>`<div>${column.map(i=>group(footerGroups[i])).join('')}</div>`).join('')}</nav>
   </div>
@@ -226,7 +211,7 @@ export function renderFooter() {
 
 export function renderContact() {
   return `<nav class="quick-contact" aria-label="Travel assistance">
-  <a href="${mt}/order-guidebooks">${icon('book')}Get Guidebooks</a>
+  <a href="${mt}/order-guidebooks">${icon('document')}Get Guidebooks</a>
   <a href="tel:8008474868">${icon('phone')}(800) 847-4868</a>
   <a href="${mt}/contact-us">${icon('mail')}Contact Us</a>
 </nav>`;
@@ -309,14 +294,14 @@ export const directoryFixtures = [
 ];
 
 function fieldSelect(label, key, placeholder, values) {
-  return `<label>${label} <select name="${key}" x-model="${key}"><option value="">${placeholder}</option>${[...new Set(values.filter(Boolean))].sort().map(value => `<option value="${escape(value)}">${escape(value)}</option>`).join('')}</select></label>`;
+  return `<label>${label} <span class="field-control -select"><select name="${key}" x-model="${key}"><option value="">${placeholder}</option>${[...new Set(values.filter(Boolean))].sort().map(value => `<option value="${escape(value)}">${escape(value)}</option>`).join('')}</select></span></label>`;
 }
 function catalogFilters(items, isEvent) {
   const categories = items.flatMap(item => item.categories || [item.category]);
   const panelId = "$id('filter-panel')";
   const toggle = `<button class="button -pilot" type="button" x-ref="filtersToggle" :aria-expanded="panel" :aria-controls="${panelId}" @click="toggleFilters()" x-text="panel ? 'Close filters' : 'Filters'">Filters</button>`;
   const clear = `<button class="button -pilot" type="button" @click="clear()">Clear</button>`;
-  const keyword = `<label>${isEvent ? 'Search' : 'Keyword'}<input type="search" name="keyword" x-model="keyword" placeholder="${isEvent ? 'Event name or keyword' : 'Search places and activities'}"></label>`;
+  const keyword = `<label>${isEvent ? 'Search' : 'Keyword'}<span class="field-control -search"><input type="search" name="keyword" x-model="keyword" placeholder="${isEvent ? 'Event name or keyword' : 'Search places and activities'}"></span></label>`;
   const category = fieldSelect(isEvent ? 'Category' : 'Type','category',isEvent ? 'All categories' : 'All types',categories);
   if (!isEvent) return `<form class="catalog-filters needs-alpine" @submit.prevent="apply()" x-id="['filter-panel']">
     <div class="pilot-fields catalog-fields">${keyword}
@@ -326,12 +311,12 @@ function catalogFilters(items, isEvent) {
     </div></form>`;
   const presets = [['featured','Featured'],['weekend','This weekend'],['week','Next week'],['month','Next month']];
   return `<form class="catalog-filters needs-alpine" @submit.prevent="apply()" @keydown.escape="if (panel && $refs.filtersToggle.offsetWidth) toggleFilters()" x-id="['filter-panel', 'date-error']">
-    <div class="catalog-presets" role="group" aria-label="Quick event filters">${presets.map(([value,label])=>`<button class="button -pilot -filter-preset" type="button" :aria-pressed="preset === '${value}'" @click="setPreset('${value}')">${value === 'featured' ? '<span aria-hidden="true">★</span> ' : ''}${label}</button>`).join('')}</div>
+    <div class="catalog-presets" role="group" aria-label="Quick event filters">${presets.map(([value,label])=>`<button class="button -pilot -filter-preset" type="button" :aria-pressed="preset === '${value}'" @click="setPreset('${value}')">${value === 'featured' ? icon('bookmark') + ' ' : ''}${label}</button>`).join('')}</div>
     <div class="catalog-options" :id="${panelId}" x-show="panel">
       <div class="pilot-fields" @input.debounce.250ms="apply()" @change="apply()">${keyword}
         ${fieldSelect('City','city','All cities and towns',items.map(i=>i.city))}${category}
-        <div class="catalog-dates"><span>Dates</span><details><summary x-text="from || until ? 'Date range' : 'All dates'">All dates</summary>
-          <div class="pilot-fields"><label>From <input type="date" name="from" x-model="from" @change="setDates()"></label><label>Through <input x-ref="until" type="date" name="until" x-model="until" @change="setDates()" :aria-invalid="error ? 'true' : 'false'" :aria-describedby="error ? $id('date-error') : null"></label></div>
+        <div class="catalog-dates"><span>Dates</span><details><summary class="-with-marker" x-text="from || until ? 'Date range' : 'All dates'">All dates</summary>
+          <div class="pilot-fields"><label>From <span class="field-control -date"><input type="date" name="from" x-model="from" @change="setDates()"></span></label><label>Through <span class="field-control -date"><input x-ref="until" type="date" name="until" x-model="until" @change="setDates()" :aria-invalid="error ? 'true' : 'false'" :aria-describedby="error ? $id('date-error') : null"></span></label></div>
         </details></div>
       </div><p class="catalog-error" :id="$id('date-error')" role="alert" x-text="error"></p>
     </div>
@@ -355,7 +340,7 @@ function record(item, isEvent) {
 function townFilters() {
   const choices = [['All',''],['Places to stay','Places to stay'],['Things to do','Things to do']];
   return `<fieldset class="catalog-town-filters needs-alpine"><legend>Filter by type</legend><div class="catalog-presets">
-    ${choices.map(([label,value])=>`<button class="button -pilot" type="button" :aria-pressed="category === '${value}'" @click="category = '${value}'; apply()"><span aria-hidden="true" x-show="category === '${value}'">✓ </span>${label}</button>`).join('')}
+    ${choices.map(([label,value])=>`<button class="button -pilot" type="button" :aria-pressed="category === '${value}'" @click="category = '${value}'; apply()">${icon('check', `x-show="category === '${value}'"`)} ${label}</button>`).join('')}
   </div></fieldset>`;
 }
 

@@ -7,15 +7,15 @@ import { serveDocs } from './serve.mjs';
 const iconManifest = JSON.parse(await readFile(new URL('../src/icons/montana-icons.json', import.meta.url), 'utf8'));
 const iconCodes = new Map(iconManifest.groups.flatMap(group => group.icons.map(icon => [icon.name, parseInt(icon.codepoint, 16)])));
 
-async function checkIcon(locator, name) {
+async function checkIcon(locator, name, pseudo = '::before') {
   const character = String.fromCodePoint(iconCodes.get(name));
-  const result = await locator.evaluate(async (node, glyph) => {
-    const style = getComputedStyle(node, '::before');
+  const result = await locator.evaluate(async (node, { glyph, pseudo }) => {
+    const style = getComputedStyle(node, pseudo);
     const loaded = await document.fonts.load('16px "Montana Icons"', glyph);
     return { family: style.fontFamily, content: style.content, loaded: loaded.length > 0 };
-  }, character);
+  }, { glyph: character, pseudo });
   assert.equal(result.family.replaceAll('"', ''), 'Montana Icons');
-  assert.equal(result.content, '"' + character + '"', name);
+  assert.equal(result.content.split(' / ')[0], '"' + character + '"', name);
   assert.ok(result.loaded, 'Montana Icons did not load for ' + name);
 }
 
@@ -28,6 +28,48 @@ async function checkIconCatalog(page, goto) {
   }
   await page.getByRole('button', { name: /Copy glyph -montana-solid U\+E053/ }).click();
   assert.match(await page.getByRole('status').filter({ hasText: /montana-solid/ }).textContent(), /montana-solid glyph (copied|selected)/);
+}
+
+async function checkControlIcons(page, goto) {
+  await goto(page, 'previews/controls-select-field.html');
+  const region = page.getByRole('combobox', { name: 'Travel region' });
+  const disabledRegion = page.getByRole('combobox', { name: 'Region unavailable' });
+  assert.ok(await disabledRegion.isDisabled());
+  for (const select of [region, disabledRegion]) {
+    await checkIcon(select.locator('..'), 'chevron', '::after');
+    assert.equal(await styleValue(select, 'backgroundImage'), 'none');
+  }
+  await region.focus();
+  assert.ok(await region.evaluate(el => document.activeElement === el));
+  await region.selectOption({ label: 'Central Montana' });
+  assert.equal(await region.inputValue(), 'Central Montana');
+
+  await goto(page, 'previews/controls-checkbox.html');
+  const group = page.getByRole('checkbox', { name: 'Select all amenities' });
+  const mark = group.locator('..').locator('.check-mark');
+  await page.getByRole('checkbox', { name: 'Family-friendly' }).press('Space');
+  assert.ok(await group.evaluate(el => el.indeterminate));
+  await checkIcon(mark, 'minus');
+  await group.press('Space');
+  assert.ok(await group.isChecked());
+  await checkIcon(mark, 'check');
+
+  await goto(page, 'previews/controls-date-picker.html');
+  const date = page.getByLabel('Date', { exact: true });
+  await checkIcon(date.locator('..'), 'calendar', '::after');
+  await date.fill('2026-12-03');
+  assert.equal(await date.inputValue(), '2026-12-03');
+
+  await goto(page, 'previews/controls-accordion.html');
+  const summary = page.locator('.disclosure > summary');
+  await checkIcon(summary, 'plus', '::after');
+  await summary.press('Enter');
+  await checkIcon(summary, 'minus', '::after');
+
+  await goto(page, 'previews/pilot-site-footer.html');
+  for (const [label, name] of [['Facebook', 'facebook'], ['Instagram', 'instagram'], ['YouTube', 'youtube'], ['X', 'x']]) {
+    await checkIcon(page.getByRole('link', { name: label, exact: true }).locator('.icon'), name);
+  }
 }
 
 const styleValue = (locator, property = 'backgroundColor') =>
@@ -316,6 +358,7 @@ try {
   await checkButtonVariants(page, goto);
   await checkToasts(page, goto);
   await checkIconCatalog(page, goto);
+  await checkControlIcons(page, goto);
   await checkCardsAndAccents(page, goto);
   await checkPilotViews(page, goto);
 
@@ -351,8 +394,7 @@ try {
     await p.close();
   }));
   if (issues.length) throw new Error([...new Set(issues)].join('\n'));
-  console.log('Tested modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
-  await context.close();
+  console.log('Tested icons, modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
 } finally {
   server.close();
   server.closeAllConnections();

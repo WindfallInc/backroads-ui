@@ -58,20 +58,68 @@ label.label {
     .control-focus();
   }
 }
-.field select.input {
-  appearance: none;
-  padding-inline-end: 2.75rem;
-  background-color: @white;
-  background-image: url("../../assets/controls/chevron.svg");
-  &,
-  &:disabled {
-    background-position: right 0.875rem center;
-    background-size: 1rem 1rem;
-    background-repeat: no-repeat;
+.field-control {
+  position: relative;
+  display: block;
+  max-inline-size: 100%;
+
+  &::after {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: @gray-900;
+    pointer-events: none;
   }
-  &:disabled {
-    background-image: url("../../assets/controls/chevron-disabled.svg");
+  &:has(> :disabled)::after {
+    color: @gray-600;
   }
+
+  &.-select {
+    > select {
+      appearance: none;
+      width: 100%;
+      max-inline-size: 100%;
+      padding-inline-end: 2.5rem;
+    }
+    &::after {
+      .montana-icon(@montana-icons[chevron]);
+    }
+  }
+
+  &.-search {
+    > input[type="search"] {
+      padding-inline-start: 2.1rem;
+    }
+    &::after {
+      .montana-icon(@montana-icons[search]);
+      inset-inline-end: auto;
+      inset-inline-start: 0.65rem;
+    }
+  }
+
+  @supports selector(input::-webkit-calendar-picker-indicator) {
+    &.-date {
+      > input::-webkit-calendar-picker-indicator {
+        opacity: 0;
+        inline-size: 1rem;
+        padding: 0;
+        margin: 0;
+      }
+      &::after {
+        .montana-icon(@montana-icons[calendar]);
+      }
+    }
+  }
+}
+.field > .field-control {
+  width: 100%;
+}
+@media (forced-colors: active) {
+  .field-control.-select > select { appearance: auto; }
+  .field-control.-date > input::-webkit-calendar-picker-indicator { opacity: 1; }
+  .field-control:is(.-select, .-date)::after { content: none; }
 }
 .field textarea.input {
   resize: vertical;
@@ -83,11 +131,16 @@ label.label {
   input.input {
     padding-inline-start: 2.5rem;
   }
-  > .control-icon {
+  > :is(.icon, .control-icon) {
     position: absolute;
     inset-inline-start: 0.75rem;
-    inset-block-start: 0.875rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    font-size: 1.125rem;
     pointer-events: none;
+  }
+  &:has(input:disabled) > .icon {
+    color: @gray-600;
   }
 }
 
@@ -120,9 +173,4 @@ label.label {
   height: 1rem;
   border: 2px dashed @pine;
   border-radius: 50%;
-}
-.field input[type="date"] {
-  background: @white url("../../assets/controls/calendar.svg") 0.75rem center
-    no-repeat;
-  padding-inline-start: 2.5rem;
 }

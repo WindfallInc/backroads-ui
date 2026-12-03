@@ -26,7 +26,7 @@ npm run docs:serve`)+ '<p>The local documentation opens at <a href="http://127.0
             section('Use the compiled distribution','<p>Copy <code>dist/css</code>, <code>dist/js</code> and <code>dist/assets</code> into your public asset directory. The standalone JavaScript bundle registers the Backroads behaviors and starts Alpine.</p>'+code('HTML',`<link rel="stylesheet" href="/backroads/css/app.css">
 <script defer src="/backroads/js/backroads.js"></script>
 
-<a class="button -primary -white" href="/events">See events</a>`)+ '<p>Change the public prefix to match the host. A copied component that references <code>assets/controls/</code> should resolve that path through your template’s asset helper.</p>')+
+<a class="button -primary -white" href="/events">See events</a>`)+ '<p>Change the public prefix to match the host. Keep the Montana Icons WOFF2 asset at the path referenced by the stylesheet.</p>')+
             section('Use only the utilities','<p><a href="../css/utilities.css" download="utilities.css">Download the utility CSS</a></p><p>For a Pilot template that already supplies its own components and base typography, load the standalone utility bundle. It includes the palette, grids, modifiers, responsive rules and focus treatments. It has no JavaScript dependency. The full stylesheet already includes these utilities, so choose one stylesheet for a given page.</p>'+code('HTML','<link rel="stylesheet" href="/backroads/css/utilities.css">')+code('JavaScript',"import '@windfall/backroads-ui/css/utilities';")+ '<p>To call a modifier from a custom component without emitting the entire utility sheet, import the LESS source by reference from a path relative to your own LESS entry. The package also exports <code>@windfall/backroads-ui/less/utilities</code> for bundlers that resolve package exports.</p>'+code('LESS',`@import (reference) "../node_modules/@windfall/backroads-ui/src/less/utilities.less";
 
 .visitor-note {
@@ -91,7 +91,10 @@ Alpine.start();`))+
 
 <button type="button" aria-label="Search">
   <i class="icon -search" aria-hidden="true"></i>
-</button>`)+ '<p>Hide decorative glyphs from assistive technology. Give an icon-only control its own accessible name.</p>')+
+</button>`)+ '<p>Hide decorative glyphs from assistive technology. Give an icon-only control its own accessible name.</p>'+
+                code('LESS',`.field-control.-select::after {
+  .montana-icon(@montana-icons[chevron]);
+}`))+
             section('Install in Figma',`<p>Install or replace the desktop font, then reopen Figma. Select <strong>Montana Icons → Regular</strong> for a text layer and paste a glyph from the catalog. Use 24 px to match the Interface symbols grid.</p><p><a href="../assets/fonts/montana-icons.ttf" download>Download TTF</a> · <a href="../assets/fonts/montana-icons.woff2" download>Download WOFF2</a> · <a href="${f('189-32')}">Figma glyph catalog</a> · <a href="${f('131-235')}">Source vectors</a></p>`)+
             section('Glyph catalog',iconGallery(e)+'<p>Social brand marks are sourced from <a href="https://github.com/simple-icons/simple-icons/tree/16.39.0">Simple Icons</a>.</p>')
         },

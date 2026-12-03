@@ -86,7 +86,6 @@ input[type="checkbox"] {
 		.-flex;
 		.-flex-align-center;
 		.-justify-center;
-		.-icon;
 		.-transition;
 	}
 
@@ -95,8 +94,9 @@ input[type="checkbox"] {
 		.-success;
 
 		&:after {
+			.montana-icon(@montana-icons[check]);
+			display: flex;
 			.-white;
-			content: "\f121";
 			.-transition;
 		}
 	}
@@ -208,6 +208,7 @@ label.switch {
 	.-block;
 
     &:after {
+      .montana-icon(@montana-icons[chevron]);
     	display: flex;
 			position: absolute;
 			align-items: center;
@@ -215,8 +216,6 @@ label.switch {
 			right: 10px;
 			top: 0;
 			bottom: 0;
-			.-icon;
-			content: "\f123";
 			font-size: 20px;
 			color: @light;
 			pointer-events: none;
@@ -334,11 +333,10 @@ select {
 }
 
 .select-wrapper:after {
+	.montana-icon(@montana-icons[chevron]);
 	position: absolute;
 	right: 8px;
 	top: 2px;
 	bottom: 0;
-	.-icon;
-	content: '\f3d0';
     pointer-events: none;
 }

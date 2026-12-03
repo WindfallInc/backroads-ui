@@ -7,6 +7,7 @@ import { describeMarkup } from './data/component-reference.mjs';
 import { demoStyles, examples } from './data/examples.mjs';
 import { gaps, spans, tracks } from './data/grid-reference.mjs';
 import { firstPageMarkup } from './data/handbook.mjs';
+import { icon } from './data/icon-reference.mjs';
 
 import { controls } from './data/controls.mjs';
 import { travel } from './data/travel.mjs';
@@ -164,7 +165,7 @@ function doc(file, title, description, contents, section = '', { isHome = false,
     return head(title, description, root) + `
 <body class="doc-body" x-data="docsShell" data-docs-root="${root}">
 <a class="doc-skip" href="#main-content">Skip to content</a>
-<header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">VisitMT</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch"><span aria-hidden="true" class="doc-search-glyph"></span> Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repoSource}">GitHub</a></div></div></header>
+<header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">VisitMT</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch">${icon('search')} Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repoSource}">GitHub</a></div></div></header>
 <div class="doc-layout"><aside class="doc-rail"><details class="doc-mobile-nav"><summary>Documentation menu</summary>${nav}</details><div class="doc-desktop-nav">${nav}</div></aside>
 <main class="doc-main${isHome?' doc-home':''}${appearance ? ' doc-' + e(appearance) : ''}" id="main-content" tabindex="-1">${isHome?'':`<div class="doc-crumb"><a href="${root}index.html">Backroads UI</a><span aria-hidden="true">/</span><span>${e(section||'Guide')}</span></div><header class="doc-heading"><h1>${e(title)}</h1></header>`}${contents}</main></div>
 <footer class="doc-footer"><span>Backroads UI · VisitMT</span><a href="${repoSource}">Source on GitHub</a><a href="${figma}">Design library</a></footer>${search()}</body></html>`;

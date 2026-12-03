@@ -53,7 +53,7 @@
   font-size: .8125rem;
   text-decoration: none;
 
-  &::after { content: '→' / ''; margin-inline-start: .5rem; }
+  &::after { .montana-icon(@montana-icons[arrow]); margin-inline-start: .5rem; }
 }
 .card-image {
   .-block();
@@ -251,7 +251,7 @@
 .card.-vertical {
   background-color: @instate-light-bg;
   .button { align-self: flex-start; }
-  .button::after { content: '→' / ''; margin-inline-start: .5rem; }
+  .button::after { .montana-icon(@montana-icons[arrow]); margin-inline-start: .5rem; }
 }
 .card.-event.-compact {
   display: flex;

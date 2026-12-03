@@ -432,7 +432,7 @@
         "Disabled": "Add the native `disabled` attribute to the `<select>`."
       },
       "Label": {
-        "Text": "Put the visible label and the `<select class=\"input\">` inside the same `<label class=\"field\">`."
+        "Text": "Put the visible label and the `.field-control.-select` wrapper inside the same `<label class=\"field\">`. The wrapper displays the Montana Icons chevron beside the native `<select class=\"input\">`."
       },
       "Value": {
         "Text": "Use the empty prompt text in the first option."

@@ -20,15 +20,12 @@
     border-color: transparent;
     border-radius: 0.5rem;
     background: @mist;
+    color: @ink;
+    > .icon { font-size: 1.125rem; }
     &:disabled {
       background: @white;
+      color: @muted;
     }
-  }
-  .-decrease:disabled img {
-    content: url("../../assets/controls/subtract.svg");
-  }
-  .-increase:disabled img {
-    content: url("../../assets/controls/add-disabled.svg");
   }
 }
 fieldset:disabled .stepper {

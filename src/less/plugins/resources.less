@@ -16,6 +16,7 @@
     height: 2.25rem;
     flex-shrink: 0;
     background: @paper;
+    .icon { font-size: 1.25rem; }
   }
   strong {
     display: block;
@@ -29,8 +30,9 @@
     line-height: 1.3125rem;
     margin-top: 3px;
   }
-  > .control-icon:last-child {
+  > :is(.icon, .control-icon):last-child {
     margin-inline-start: auto;
+    font-size: 1rem;
   }
   &:hover strong {
     text-decoration: underline;

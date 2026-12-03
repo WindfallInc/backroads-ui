@@ -9,7 +9,7 @@
 
   &[aria-pressed='true'] {
     .selected-travel-action();
-    &::before { content: '✓' / ''; }
+    &::before { .montana-icon(@montana-icons[check]); }
   }
 
   &.-cluster { border: 3px double @big-sky-blue; color: @big-sky-blue; background: @camas-blue-000; }

@@ -19,14 +19,11 @@
     display: none;
   }
   > summary::after {
-    content: "";
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
-    background: url("../../assets/controls/open.svg") center no-repeat;
+    .montana-icon(@montana-icons[plus]);
+    font-size: 1.125rem;
   }
   &[open] > summary::after {
-    background-image: url("../../assets/controls/disclosure-close.svg");
+    content: @montana-icons[minus] / "";
   }
   > :where(div, p) {
     padding: 0 1rem 1rem;
@@ -35,4 +32,16 @@
 }
 .disclosure > summary:focus-visible {
   .control-focus();
+}
+
+summary.-with-marker {
+  list-style: none;
+  &::-webkit-details-marker { display: none; }
+  &::before {
+    .montana-icon(@montana-icons[chevron-right]);
+    margin-inline-end: 0.35em;
+  }
+  [open] > &::before {
+    content: @montana-icons[chevron] / "";
+  }
 }

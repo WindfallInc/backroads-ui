@@ -25,13 +25,36 @@
       background-color: @mist;
     }
   }
-  input[type="checkbox"]:checked,
-  input:indeterminate {
-    background: @pine url("../../assets/controls/check-on.svg") center no-repeat;
-    border-color: @pine;
+  input[type="checkbox"]:not([role="switch"]) {
+    appearance: auto;
+    accent-color: @pine;
   }
-  input[type="checkbox"]:indeterminate {
-    background-image: url("../../assets/controls/check-mixed.svg");
+  .check-box {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    input[type="checkbox"] {
+      appearance: none;
+      &:is(:checked, :indeterminate) {
+        background: @pine;
+        border-color: @pine;
+      }
+    }
+  }
+  .check-mark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: @white;
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+  input:checked + .check-mark::before {
+    .montana-icon(@montana-icons[check]);
+  }
+  input:indeterminate + .check-mark::before {
+    .montana-icon(@montana-icons[minus]);
   }
   input[type="radio"] {
     border-radius: 50%;
@@ -45,8 +68,9 @@
     cursor: not-allowed;
   }
   @media (forced-colors: active) {
-    input {
+    input, .check-box input[type="checkbox"] {
       appearance: auto;
     }
+    .check-mark { display: none; }
   }
 }
