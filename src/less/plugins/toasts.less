@@ -26,9 +26,16 @@
   }
 
   .toast-icon {
-    .control-icon();
-    background-color: var(--toast-icon-color, @construction-orange-500);
-    mask: var(--toast-icon-image, url("../../assets/controls/save.svg")) center / contain no-repeat;
+    .montana-icon();
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--toast-icon-color, @construction-orange-500);
+    font-size: 1rem;
+
+    &::before {
+      content: var(--toast-icon-glyph, @montana-icons[bookmark]);
+    }
   }
 
   .plain-button {
@@ -47,11 +54,11 @@
 
   &.-removed {
     --toast-icon-color: @gray-300;
-    --toast-icon-image: url("../../assets/controls/subtract.svg");
+    --toast-icon-glyph: @montana-icons[minus];
   }
 
   &.-error {
     --toast-icon-color: @canyon-red-200;
-    --toast-icon-image: url("../../assets/controls/toast-error.svg");
+    --toast-icon-glyph: @montana-icons[info];
   }
 }

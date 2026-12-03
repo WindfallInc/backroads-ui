@@ -86,10 +86,10 @@ function toastExample(tone, { message = tripToastMessages[tone], showAction = tr
 export const controls = [
   guide('Button', action, 'Use one primary action per block. Accent buttons use the darker Construction Orange shade for legible white text.',
     `<div class="control-row">
-  <a class="button -primary -white -with-icon" href="${itineraryUrl}">Plan your trip ${icon('arrow-light')}</a>
+  <a class="button -primary -white -with-icon" href="${itineraryUrl}">Plan your trip <i class="icon -arrow" aria-hidden="true"></i></a>
   <a class="button -secondary -with-icon" href="${hashUrl}">Things to do ${icon('arrow')}</a>
   <a class="button -accent -white -with-icon" href="https://visitmt.com/events">See events ${icon('arrow-light')}</a>
-  <a class="button -primary -white -with-icon" href="${itineraryUrl}"><i class="arrow-left" aria-hidden="true"></i> Back to trip ideas</a>
+  <a class="button -primary -white -with-icon" href="${itineraryUrl}"><i class="icon -left" aria-hidden="true"></i> Back to trip ideas</a>
   <a class="button -secondary -rounded -border-under -shadow-hover" href="${helpMapUrl}">View the highway map</a>
   <button type="button" class="button -primary -white" disabled>Unavailable</button>
 </div>`, '.booking-action { .button(); }',

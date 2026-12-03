@@ -31,7 +31,7 @@ export function colorMatrix(colors, e, familyUrl) {
         if (!families.has(item.family)) families.set(item.family, []);
         families.get(item.family).push(item);
     }
-    return `<div class="doc-palette" x-data="copySwatches" style="--palette-shades:${shades.length}">
+    return `<div class="doc-palette" x-data="copyValues" style="--palette-shades:${shades.length}">
   <p class="doc-palette-instructions doc-js-only">Select a swatch to copy its hex value. Select a family name for its Orca classes.</p>
   <div>
     <div class="doc-palette-labels" aria-hidden="true"><span>Color family</span>${shades.map(shade => `<span>${e(shade)}</span>`).join('')}</div>
@@ -47,7 +47,7 @@ export function colorMatrix(colors, e, familyUrl) {
         <span class="doc-sr">Copy ${e(label)} ${e(shade)} </span>
         ${colorUtilitySample(hex,e)}
         <span class="doc-palette-shade" aria-hidden="true">${e(shade)}</span>
-        <span class="doc-palette-hex">${hex}</span><span class="doc-palette-done" aria-hidden="true">Copied</span>
+        <span class="doc-palette-hex" data-copy-value>${hex}</span><span class="doc-palette-done" aria-hidden="true">Copied</span>
       </button>`;
       }).join('')}
     </div>`;

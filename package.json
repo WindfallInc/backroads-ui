@@ -17,6 +17,7 @@
   "scripts": {
     "build": "npm run production && npm run docs:build",
     "build:assets": "node scripts/copy-assets.mjs",
+    "build:icons": "uv run scripts/build-icon-font.py",
     "dev": "npm run development && npm run docs:build",
     "development": "mix && npm run build:assets",
     "watch": "mix watch",

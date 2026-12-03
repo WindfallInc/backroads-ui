@@ -85,14 +85,15 @@ document.addEventListener('alpine:init', () => {
         },
         destroy() { clearTimeout(this.timer); }
     }));
-    window.Alpine.data('copySwatches', () => ({
+    window.Alpine.data('copyValues', () => ({
         copied: null, announcement: '', timer: null,
         async copy(button) {
-            const value = button.querySelector('.doc-palette-hex');
+            const value = button.querySelector('[data-copy-value]');
+            const label = button.dataset.copyLabel || value.textContent;
             this.announcement = '';
             const success = await copyText(value);
             this.copied = success ? button : null;
-            this.announcement = success ? `${value.textContent} copied.` : `${value.textContent} selected. Use your keyboard copy command.`;
+            this.announcement = success ? `${label} copied.` : `${label} selected. Use your keyboard copy command.`;
             clearTimeout(this.timer);
             this.timer = setTimeout(() => { this.copied = null; this.announcement = ''; }, 2400);
         },

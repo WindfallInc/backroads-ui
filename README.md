@@ -67,6 +67,12 @@ The primary entry point keeps Orca’s options, base, modifiers, plugins, custom
 
 When updating a consuming template, copy the current Alpine provider names and markup from the component reference. Use `step-change` and `suggestion` for event listeners, and `--font-sans`, `--font-serif`, or `--font-mono` for CSS font overrides. The `savedPlaces` store uses the existing browser storage key.
 
+## Montana Icons
+
+Use `<i class="icon -montana" aria-hidden="true"></i>` with the component or utility stylesheet. To use live glyphs in Figma, install [the desktop TTF](src/assets/fonts/montana-icons.ttf), apply Montana Icons Regular to a text layer, and copy a glyph from the [local catalog](http://127.0.0.1:4173/guides/icons.html).
+
+Update the Figma SVG exports in [the icon manifest](src/icons/montana-icons.json) when the artwork changes. Add new code points without renumbering existing ones. Run `npm run build:icons` with uv installed to rebuild the fonts and LESS map, then run `npm run build`.
+
 ## Figma handoff
 
 The Button, Select field, and Toast references map Figma properties to Orca classes and HTML behavior. Their Code Connect templates live in [docs/code-connect](docs/code-connect). Compile the templates locally with the Figma CLI.

@@ -1,8 +1,33 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { serveDocs } from './serve.mjs';
+
+const iconManifest = JSON.parse(await readFile(new URL('../src/icons/montana-icons.json', import.meta.url), 'utf8'));
+const iconCodes = new Map(iconManifest.groups.flatMap(group => group.icons.map(icon => [icon.name, parseInt(icon.codepoint, 16)])));
+
+async function checkIcon(locator, name) {
+  const character = String.fromCodePoint(iconCodes.get(name));
+  const result = await locator.evaluate(async (node, glyph) => {
+    const style = getComputedStyle(node, '::before');
+    const loaded = await document.fonts.load('16px "Montana Icons"', glyph);
+    return { family: style.fontFamily, content: style.content, loaded: loaded.length > 0 };
+  }, character);
+  assert.equal(result.family.replaceAll('"', ''), 'Montana Icons');
+  assert.equal(result.content, '"' + character + '"', name);
+  assert.ok(result.loaded, 'Montana Icons did not load for ' + name);
+}
+
+async function checkIconCatalog(page, goto) {
+  await goto(page, 'guides/icons.html');
+  const cards = page.locator('.doc-icon-card');
+  assert.equal(await cards.count(), iconCodes.size);
+  await checkIcon(page.locator('.doc-icon-card .icon.-montana'), 'montana');
+  await checkIcon(page.locator('.doc-icon-card .icon.-montana-solid'), 'montana-solid');
+  await page.getByRole('button', { name: /Copy glyph -montana-solid U\+E053/ }).click();
+  assert.match(await page.getByRole('status').filter({ hasText: /montana-solid/ }).textContent(), /montana-solid glyph (copied|selected)/);
+}
 
 const styleValue = (locator, property = 'backgroundColor') =>
   locator.evaluate(async (element, key) => {
@@ -38,7 +63,8 @@ async function checkButtonVariants(page, goto) {
   });
   const compact = page.locator('button.-compact').last(), roomy = page.locator('button.-roomy').last();
   assert.ok((await roomy.boundingBox()).height > (await compact.boundingBox()).height);
-  assert.ok(await compact.locator('.arrow-left').evaluate(el => el.offsetWidth > 0 && getComputedStyle(el).maskImage !== 'none'));
+  await checkIcon(compact.locator('.arrow-left'), 'left');
+  await checkIcon(page.getByRole('link', { name: 'Back to trip ideas' }).locator('.icon'), 'left');
   for (const tone of ['primary', 'secondary', 'accent']) {
     await compact.evaluate((el, value) => { el.className = 'button -compact -' + value; el.disabled = true; }, tone);
     assert.equal(await styleValue(compact, 'pointerEvents'), 'none');
@@ -53,11 +79,11 @@ async function checkToasts(page, goto) {
   assert.equal(await confirmation.getByRole('button').count(), 0);
 
   const accents = {
-    saved: ['save.svg', 'rgb(224, 71, 36)'],
-    removed: ['subtract.svg', 'rgb(209, 213, 219)'],
-    error: ['toast-error.svg', 'rgb(217, 153, 166)']
+    saved: ['bookmark', 'rgb(224, 71, 36)'],
+    removed: ['minus', 'rgb(209, 213, 219)'],
+    error: ['info', 'rgb(217, 153, 166)']
   };
-  for (const [tone, [asset, accent]] of Object.entries(accents)) {
+  for (const [tone, [glyph, accent]] of Object.entries(accents)) {
     const block = page.getByRole('group', { name: tone + ' toast' });
     const current = block.locator('.toast');
     const toast = block.locator('.toast.-' + tone);
@@ -72,11 +98,8 @@ async function checkToasts(page, goto) {
     assert.equal(await styleValue(toast, 'color'), 'rgb(255, 255, 255)');
     const icon = toast.locator('.toast-icon');
     assert.equal(await icon.getAttribute('aria-hidden'), 'true');
-    assert.equal(await styleValue(icon), accent);
-    const mask = await styleValue(icon, 'maskImage');
-    const url = mask.match(/^url\("(.+)"\)$/)?.[1];
-    assert.ok(url?.endsWith('/assets/controls/' + asset), mask);
-    assert.ok((await page.request.get(url)).ok(), asset);
+    assert.equal(await styleValue(icon, 'color'), accent);
+    await checkIcon(icon, glyph);
     await toast.getByRole('button', { name: tone === 'error' ? 'Retry' : 'Undo' }).click();
     assert.ok(await currentTrigger.evaluate(el => el === document.activeElement));
     if (tone === 'error') {
@@ -291,6 +314,7 @@ try {
 
   await checkButtonVariants(page, goto);
   await checkToasts(page, goto);
+  await checkIconCatalog(page, goto);
   await checkCardsAndAccents(page, goto);
   await checkPilotViews(page, goto);
 

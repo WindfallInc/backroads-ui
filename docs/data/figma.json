@@ -180,12 +180,12 @@
         "Text": "Use the visible text inside the link or button."
       },
       "Icon": {
-        "Icon/arrow": "Use the `arrow.svg` or `arrow-light.svg` image with `alt=\"\"`.",
-        "Icon/left": "Use `<i class=\"arrow-left\" aria-hidden=\"true\"></i>`."
+          "Icon/arrow": "Use `<i class=\"icon -arrow\" aria-hidden=\"true\"></i>`.",
+          "Icon/left": "Use `<i class=\"icon -left\" aria-hidden=\"true\"></i>`."
       },
       "Leading icon": {
-        "Icon/left": "Use `<i class=\"arrow-left\" aria-hidden=\"true\"></i>`.",
-        "Icon/arrow": "Use the `arrow.svg` or `arrow-light.svg` image with `alt=\"\"`."
+          "Icon/left": "Use `<i class=\"icon -left\" aria-hidden=\"true\"></i>`.",
+          "Icon/arrow": "Use `<i class=\"icon -arrow\" aria-hidden=\"true\"></i>`."
       }
     }
   },

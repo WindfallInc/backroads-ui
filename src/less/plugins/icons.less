@@ -1,0 +1,33 @@
+@import "montana-icon-codepoints";
+
+@montana-icons-font-url: "../../assets/fonts/montana-icons.woff2";
+
+@font-face {
+  font-family: "Montana Icons";
+  src: url("@{montana-icons-font-url}") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+.montana-icon() {
+  display: inline-block;
+  flex-shrink: 0;
+  font-family: "Montana Icons";
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  font-synthesis: none;
+  line-height: 1;
+  text-transform: none;
+}
+
+.icon {
+  .montana-icon();
+
+  each(@montana-icons, {
+    &.-@{key}::before {
+      content: @value;
+    }
+  });
+}

@@ -2,6 +2,7 @@ import { colorMatrix } from './color-reference.mjs';
 import { foundationSamples } from './foundations.mjs';
 import { handbook } from './handbook.mjs';
 import { gaps, spans, tracks } from './grid-reference.mjs';
+import { iconGallery, iconNames } from './icon-reference.mjs';
 
 // Editorial guidance for people integrating the shipped framework.
 export const gridMarkup = `<div class="row:grid -gap-100">
@@ -79,6 +80,20 @@ Alpine.start();`))+
   <div class="six columns">Trail information</div>
   <div class="six columns">Visitor center</div>
 </div>`))
+        },
+        {id:'icons',title:'Montana Icons',description:`Browse ${iconNames.length} interface glyphs and use the same font in Orca and Figma.`,keywords:iconNames.join(' '),content:
+            section('Use an icon','<p>The component and utility stylesheets both include Montana Icons. Combine <code>icon</code> with a glyph modifier. Use <code>font-size</code> for its size and <code>color</code> for its color.</p>'+code('HTML',`<i class="icon -montana" aria-hidden="true"></i>
+<i class="icon -montana-solid" aria-hidden="true"></i>
+
+<button type="button" class="button -primary -with-icon">
+  <i class="icon -left" aria-hidden="true"></i> Back to trip ideas
+</button>
+
+<button type="button" aria-label="Search">
+  <i class="icon -search" aria-hidden="true"></i>
+</button>`)+ '<p>Hide decorative glyphs from assistive technology. Give an icon-only control its own accessible name.</p>')+
+            section('Install in Figma',`<p>Install the desktop font, select <strong>Montana Icons → Regular</strong> for a Figma text layer, and paste a glyph from the catalog. Use 24 px to match the Interface symbols grid.</p><p><a href="../assets/fonts/montana-icons.ttf" download>Download TTF</a> · <a href="../assets/fonts/montana-icons.woff2" download>Download WOFF2</a> · <a href="${f('189-32')}">Figma glyph catalog</a> · <a href="${f('131-235')}">Source vectors</a></p>`)+
+            section('Glyph catalog',iconGallery(e)+'<p>The Montana outline and solid glyphs use the same boundary from the <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">U.S. Census Bureau cartographic boundary files</a>.</p>')
         },
         {id:'color',title:'Color and type',description:'Montana Serif leads the story. Montana Sans handles the work of planning a trip.',appearance:'foundations',keywords:'typography type scale swatches shades nested corners',content:
             `<nav class="doc-foundation-links" aria-label="Foundations references"><a href="#brand-palette">All shades</a><a href="#typography">Typography</a><a href="../guides/accessibility.html">WCAG 2.2 AA guide</a><a href="${f('77-4648')}">Color and focus</a><a href="${f('5-26')}">View in Figma</a></nav>`+
