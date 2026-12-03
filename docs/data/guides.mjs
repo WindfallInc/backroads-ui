@@ -40,7 +40,7 @@ import '@windfall/backroads-ui/css';
 registerBackroads(Alpine);
 window.Alpine = Alpine;
 Alpine.start();`))+
-            section('Pick an implementation','<p>Open a <a href="../components/index.html">component reference</a> for its live behavior, HTML, LESS and Figma properties. The <a href="../patterns/index.html">page examples</a> show components composed into complete visitor tasks.</p>')
+            section('Pick an implementation','<p>Open a <a href="../components/index.html">component reference</a> for its live behavior, HTML, LESS and Figma properties. The <a href="../patterns/index.html">page examples</a> show components composed into complete visitor tasks. See <a href="./states.html#maui">Maui class variants</a> to apply existing classes at runtime.</p>')
         },
         {id:'architecture',title:'Orca architecture',description:'Follow Orca’s directory structure, modifier conventions and plugin boundaries when extending Backroads.',content:
             section('How the build fits together',table(['Source','Responsibility'],[
@@ -96,7 +96,7 @@ Alpine.start();`))+
   .montana-icon(@montana-icons[chevron]);
 }`))+
             section('Install in Figma',`<p>Install or replace the desktop font, then reopen Figma. Select <strong>Montana Icons → Regular</strong> for a text layer and paste a glyph from the catalog. Use 24 px to match the Interface symbols grid.</p><p><a href="../assets/fonts/montana-icons.ttf" download>Download TTF</a> · <a href="../assets/fonts/montana-icons.woff2" download>Download WOFF2</a> · <a href="${f('189-32')}">Figma glyph catalog</a> · <a href="${f('131-235')}">Source vectors</a></p>`)+
-            section('Glyph catalog',iconGallery(e)+'<p>Social brand marks are sourced from <a href="https://github.com/simple-icons/simple-icons/tree/16.39.0">Simple Icons</a>.</p>')
+            section('Glyph catalog',iconGallery(e)+'<p>The social outlines use <a href="https://github.com/tabler/tabler-icons/tree/v3.46.0">Tabler Icons</a> artwork. <a href="../js/licenses/tabler-icons.txt">MIT license</a>.</p>')
         },
         {id:'color',title:'Color and type',description:'Montana Serif leads the story. Montana Sans handles the work of planning a trip.',appearance:'foundations',keywords:'typography type scale swatches shades nested corners',content:
             `<nav class="doc-foundation-links" aria-label="Foundations references"><a href="#brand-palette">All shades</a><a href="#typography">Typography</a><a href="../guides/accessibility.html">WCAG 2.2 AA guide</a><a href="${f('77-4648')}">Color and focus</a><a href="${f('5-26')}">View in Figma</a></nav>`+

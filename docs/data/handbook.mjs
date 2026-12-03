@@ -55,7 +55,7 @@ export function handbook({section, table, code}) {
 }`)+
                 '<p>Use the <a href="../utilities/index.html">utility index</a> to check the rendered CSS, responsive conditions, and available examples.</p>')
         },
-        {id:'states',title:'Hover, focus, and state',description:'Match visual changes to native control state and keyboard behavior.',content:
+        {id:'states',title:'Hover, focus, and state',description:'Match visual changes to native control state and keyboard behavior.',keywords:'Maui class variants double colon runtime',content:
             section('Choose the selector for the job',table(['Pattern','Use it for'],[
                 ['<code>-primary-hover</code>','Change foreground color when a pointer hovers.'],
                 ['<code>-on-focus</code>','Apply the built-in focus ring when a control receives focus.'],
@@ -70,6 +70,20 @@ export function handbook({section, table, code}) {
   &:hover { .-primary(); }
   &:focus-visible { .focus-ring(); }
 }`))+
+            section('Use Maui class variants',
+                '<p>Load Maui alongside Orca when you want to apply existing classes at runtime. The browser bundle starts automatically. In <code>-orange-700::hover</code>, Maui adds the <code>-orange-700</code> class during hover and removes it when hover ends.</p>'+
+                code('HTML',`<link rel="stylesheet" href="/backroads/css/app.css">
+<script defer src="https://cdn.jsdelivr.net/gh/WindfallInc/Maui@cefe493265b5c2cb13d05f8f5ac493b64facb5a8/maui.min.js"></script>
+
+<a class="button -secondary -shadow-medium::hover" href="/events">See events</a>`)+
+                '<p>Stack conditions to require each one. <code>-shadow-medium::md::hover</code> adds the shadow while hovered at 768 px and above. Maui’s <code>::md</code> is a minimum-width condition. Orca’s <code>md:six</code> is a literal grid class that applies at 1024 px and below.</p>'+
+                code('HTML',`<div class="row:grid">
+  <div class="eight md:six sm:twelve">
+    <a class="button -secondary -shadow-medium::md::hover" href="/events">See events</a>
+  </div>
+</div>`)+
+                '<p>Keep keyboard focus indicators and use native attributes for control state. If a class is active and its style is overridden, check CSS specificity and stylesheet order. See the <a href="https://github.com/WindfallInc/Maui/blob/cefe493265b5c2cb13d05f8f5ac493b64facb5a8/README.md#default-variants">Maui variant reference</a> for the supported conditions and configuration.</p>',
+                'maui')+
             section('Test feedback after the action',
                 '<p>Open a <a href="../components/controls-toast.html">toast</a> and activate Undo or Retry. For validation, keep the message near the input and link it with <code>aria-describedby</code>. The <a href="../components/controls-text-field.html">text field example</a> shows how to do this.</p>')
         },

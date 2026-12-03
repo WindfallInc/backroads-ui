@@ -27,7 +27,7 @@ LESS = ROOT / "src/less/plugins/montana-icon-codepoints.less"
 UPM = 1200
 ASCENT = 1000
 DESCENT = 200
-VERSION = "1.001"
+VERSION = "1.002"
 LINE_CAPS = {"butt": pathops.LineCap.BUTT_CAP, "round": pathops.LineCap.ROUND_CAP}
 LINE_JOINS = {"miter": pathops.LineJoin.MITER_JOIN, "round": pathops.LineJoin.ROUND_JOIN}
 
