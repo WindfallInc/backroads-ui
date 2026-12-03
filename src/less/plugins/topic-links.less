@@ -1,8 +1,9 @@
 .panel.-topic { border-radius: 12px; text-decoration: none; }
-.panel.-topic strong { .travel-title(); text-decoration: underline; text-decoration-thickness: 1px; }
+.panel.-topic strong { .travel-title(); }
 
 .panel.-topic {
   background: @instate-light-bg;
+  &:hover { color: @rust; }
   &::after { .montana-icon(@montana-icons[arrow]); margin-inline-start: auto; color: @construction-orange-700; }
   &.-utility {
     flex-direction: row;

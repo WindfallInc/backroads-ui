@@ -105,12 +105,15 @@ export const controls = [
   <span class="hint" role="status" x-text="open ? 'Fort Benton riverfront' : ''"></span>
 </div>`,
     '.map-action { .icon-button(); }', 'Give the link or button an accessible name. Hide decorative glyphs with aria-hidden="true". For Save, expose the toggle state with aria-pressed.'),
-  guide('Text link', action, 'A descriptive, underlined link works in lines of copy and compact navigation.',
-    `<div class="control-row">
-  <a class="link" href="${itineraryUrl}">See all itineraries ${icon('arrow')}</a>
-  <a class="link -external" href="https://www.511mt.net/">Montana road conditions ${icon('external')}</a>
+  guide('Text link', action, 'Use an inline link in body copy or a standalone link for a destination.',
+    `<div class="stack">
+  <p>Check <a href="https://www.511mt.net/">Montana road conditions</a> before leaving.</p>
+  <div class="control-row">
+    <a class="link" href="${itineraryUrl}">See all itineraries ${icon('arrow')}</a>
+    <a class="link -external" href="${helpMapUrl}">Montana highway map ${icon('external')}</a>
+  </div>
 </div>`,
-    '.itinerary-link { .link(); }', 'Use the destination as the link text. Underlines persist on previously visited pages. Indicate a new window if the implementation opens one.'),
+    '.itinerary-link { .link(); }', 'Use a plain anchor in body copy and the link class for standalone destinations. Inline links have a thicker underline on hover. Indicate a new window if the implementation opens one.'),
   guide('Badge', feedback, 'Identify a category, season, location or notice with a short label.',
     `<div class="control-row"><span class="badge">${icon('info')} Field notes</span>
   <span class="badge -season">${icon('sun')} Summer</span>

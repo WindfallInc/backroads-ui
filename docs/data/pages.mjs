@@ -106,7 +106,7 @@ function itinerary() {
   return mainHeading('Three days in Central Montana','Trip ideas / Central Montana','Start with coffee in Helena. Follow the Rocky Mountain Front to Choteau, then spend an evening on the Missouri in Fort Benton.') +
     section(locationPreview({name:'Fort Benton',region:'Central Montana',latitude:47.8187,longitude:-110.6673,href:town('Fort Benton')}),'-paper -compact') +
     section(`<div class="page-split"><div><p class="pilot-kicker">On this drive</p>${heading('Helena to Lewistown')}<p class="page-lead">427 miles · 3 days</p><p>Hot springs, food and dinosaurs</p>
-      <p><a href="#day-one">View day one</a></p><h3>Before you go</h3>${links([resourceLinks[2],['Order a guidebook',mt+'/order-guidebooks']])}</div>
+      <div><a href="#day-one">View day one</a></div><h3>Before you go</h3>${links([resourceLinks[2],['Order a guidebook',mt+'/order-guidebooks']])}</div>
       <div class="page-days" aria-label="Daily itinerary">${days.map((day,i)=>`<div id="day-${['one','two','three'][i]}">${itineraryDay(day)}</div>`).join('')}</div></div>`);
 }
 
@@ -150,7 +150,7 @@ function listing() {
   const nearby=townListings.slice(0,4).map(item=>travelCard({kind:'image-link',title:item.title,image:item.image,href:item.href,eyebrow:item.category,action:''}));
   return section(`<div class="page-split -listing"><div><h1 class="page-title">Symes Hot Springs Hotel &amp; Mineral Baths</h1>
       <p class="pilot-kicker">Restaurant · Hotel/motel · Hot springs resort | Hot Springs</p><p class="page-lead">The Symes has welcomed guests since 1928. Its outdoor mineral pools are open year-round. Stay in the hotel, an apartment or a cabin.</p>
-      <p>32 rooms · 7 apartments · 9 cabins</p><p>${link(['Own or manage this listing?','https://business.visitmt.com/'])}</p>
+      <p>32 rooms · 7 apartments · 9 cabins</p><div>${link(['Own or manage this listing?','https://business.visitmt.com/'])}</div>
       <h2 class="page-heading">Contact the hotel</h2><address>${links([['209 Wall St., Hot Springs, MT 59845',map],['Hotel website','https://www.symeshotsprings.com'],['symes@hotsprgs.net','mailto:symes@hotsprgs.net'],['406-741-2361','tel:+14067412361'],['Hot Springs, Montana',sources['hot-springs']]])}</address></div>
       <div>${gallery({photos})}</div></div>`) +
     section(`<nav aria-label="Listing information">${links([['Activities','#activities'],['Services','#services'],['Directions','#directions']])}</nav>

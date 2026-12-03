@@ -351,7 +351,7 @@ for(const [name,items] of utilityEntries){
     const url=utilityPage(name);
     const isColorGroup=items.some(item=>item.swatch);
     const quick=isColorGroup ? `<nav aria-label="On this page" class="doc-anchors -colors">${items.map(i=>`<a href="#${i.anchor}">${i.swatch ? colorUtilitySample(i.swatch,e) : ''}<span>${e(i.shade || i.name)}</span></a>`).join('')}</nav>` : '';
-    const paletteLink=isColorGroup ? `<p class="doc-palette-back"><a href="./colors.html">See the full color palette</a></p>` : '';
+    const paletteLink=isColorGroup ? `<div class="doc-palette-back"><a href="./colors.html">See the full color palette</a></div>` : '';
     const demo = examples[name];
     let example = '';
     if (demo) {

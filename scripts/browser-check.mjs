@@ -79,6 +79,29 @@ const styleValue = (locator, property = 'backgroundColor') =>
     return getComputedStyle(element)[key];
   }, property);
 
+async function checkLinkUnderlines(page, goto) {
+  for (const [url, inline, standalone] of [
+    ['guides/first-page.html', '.doc-prose p a', '.doc-desktop-nav a'],
+    ['previews/controls-text-link.html', '#doc-specimen p a', '#doc-specimen a.link'],
+  ]) {
+    await goto(page, url);
+    const proseLink = page.locator(inline).first();
+    const controlLink = page.locator(standalone).first();
+    assert.equal(await styleValue(proseLink, 'textDecorationLine'), 'underline');
+    const restingThickness = await styleValue(proseLink, 'textDecorationThickness');
+    await proseLink.hover();
+    assert.equal(await styleValue(proseLink, 'textDecorationLine'), 'underline');
+    assert.notEqual(await styleValue(proseLink, 'textDecorationThickness'), restingThickness);
+    await controlLink.hover();
+    assert.equal(await styleValue(controlLink, 'textDecorationLine'), 'none');
+  }
+
+  await goto(page, 'examples/home.html');
+  const footerLink = page.locator('.site-footer-group a').first();
+  await footerLink.hover();
+  assert.equal(await styleValue(footerLink, 'textDecorationLine'), 'none');
+}
+
 async function checkButtonVariants(page, goto) {
   await goto(page, 'previews/controls-button.html');
   for (const tone of ['primary', 'secondary', 'accent']) {
@@ -356,6 +379,7 @@ try {
   assert.ok(await catalog.locator('.catalog-results > .module-grid > li:not([hidden])').count() > 0);
 
   await checkButtonVariants(page, goto);
+  await checkLinkUnderlines(page, goto);
   await checkToasts(page, goto);
   await checkIconCatalog(page, goto);
   await checkControlIcons(page, goto);

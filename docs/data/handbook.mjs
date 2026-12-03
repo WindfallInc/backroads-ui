@@ -107,7 +107,7 @@ export function handbook({section, table, code}) {
             section('Defaults for semantic HTML',table(['Element','Default in the full stylesheet'],[
                 ['Body','Sans family, ink color, and a unitless 1.5 line height.'],
                 ['Headings','Serif family at regular weight. H1 through H3 scale with the viewport, while H4 through H6 use fixed rem sizes.'],
-                ['Links','Underlined and colored by the link role, with a separate hover role.'],
+                ['Links','Use the link color role. Links in body copy are underlined, with a thicker underline on hover.'],
                 ['Lists','The reset removes default markers. Use <code>-disc</code> or add markers in your prose styles when the list needs them.'],
                 ['Images and video','Media is constrained to its container width. Supply dimensions and alternative text in your own markup.']
             ]))+

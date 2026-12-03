@@ -12,8 +12,14 @@ h3 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.25rem); }
 h4 { font-size: 1.35rem; }
 h5 { font-size: 1.125rem; }
 h6 { font-size: 1rem; }
-a { color: @link; text-decoration: underline; text-underline-offset: .16em; }
+a { color: @link; text-decoration: none; }
 a:hover { color: @hover; }
+:where(p, blockquote) a:where([href]):not(:where(nav a)),
+:where(.rich) :where(li, dd, figcaption) a:where([href]):not(:where(nav a)) {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  &:hover { text-decoration-thickness: .14em; }
+}
 strong, b { font-weight: 700; }
 em, i { font-style: italic; }
 code, kbd, pre, samp { font-family: var(--font-mono); }

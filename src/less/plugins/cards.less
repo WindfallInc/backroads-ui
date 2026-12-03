@@ -15,7 +15,7 @@
   }
   :where(p) { margin: .5rem 0 0; }
   &:visited { color: @gray-900; }
-  &:hover .card-action { text-decoration: underline; }
+  &:hover .card-action { color: @construction-orange-800; }
 
   &.-with-image {
     padding-top: 220px;
@@ -229,6 +229,7 @@
     color: inherit;
   }
   .card-action { color: inherit; }
+  &:hover .card-action { color: @gray-200; }
 }
 
 // Linked story tiles in Pilot collections.
@@ -245,7 +246,7 @@
   img { width: 100%; height: auto; aspect-ratio: 5/3; .-object-cover(); }
   .card-body { display: grid; align-content: start; gap: .45rem; padding: 1rem; }
   strong { .-serif(); line-height: 1.15; font-size: 1.55rem; font-weight: 400; }
-  &:hover strong { text-decoration: underline; }
+  &:hover strong { color: @rust; }
 }
 
 .card.-vertical {
