@@ -14,7 +14,7 @@ export const gridMarkup = `<div class="row:grid -gap-100">
   </aside>
 </div>`;
 
-export function makeGuides({code,e,figma,palette,color}) {
+export function makeGuides({code,e,figma,palette,color,previewFrame}) {
     const f = id => figma + '?node-id=' + id;
     const section = (title, body, id) => `<section${id ? ` id="${e(id)}"` : ''}><h2>${title}</h2>${body}</section>`;
     const table = (headers,rows) => `<div class="doc-table"><table><thead><tr>${headers.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
@@ -149,6 +149,6 @@ Alpine.start();`))+
             section('Record conformance evidence',`<p>The <a href="${f('90-283')}">release verification guide</a> maps all applicable Level A and AA checks. A component preview gives the team a place to test its behavior. A conformance claim requires assessment of the complete rendered implementation.</p><p><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 standard</a> · <a href="https://www.w3.org/WAI/WCAG22/quickref/">W3C quick reference</a> · <a href="${f('102-3949')}">Backroads accessibility guide in Figma</a></p>`)
         }
     ];
-    guides.push(...handbook({section, table, code}));
+    guides.push(...handbook({section, table, code, previewFrame}));
     return guides.map(item=>({category:'Core concepts',...item,content:'<div class="doc-prose">'+item.content+'</div>'}));
 }

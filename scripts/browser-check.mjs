@@ -102,6 +102,26 @@ async function checkLinkUnderlines(page, goto) {
   assert.equal(await styleValue(footerLink, 'textDecorationLine'), 'none');
 }
 
+async function checkMauiPreviews(page, goto) {
+  await goto(page, 'guides/states.html#maui');
+  const hover = page.frameLocator('iframe[title="Maui hover live example"]').getByRole('link', { name: 'See events' });
+  const breakpoint = page.frameLocator('iframe[title="Maui breakpoint and hover live example"]').getByRole('link', { name: 'See events' });
+  const responsiveExample = page.locator('#maui .doc-example').filter({ has: page.getByTitle('Maui breakpoint and hover live example') });
+
+  await hover.hover();
+  const shadow = await styleValue(hover, 'boxShadow');
+  assert.notEqual(shadow, 'none');
+  await breakpoint.hover();
+  assert.equal(await styleValue(breakpoint, 'boxShadow'), shadow);
+  assert.equal(await styleValue(hover, 'boxShadow'), 'none');
+  assert.equal(await breakpoint.locator('..').getAttribute('class'), 'eight md:six sm:twelve');
+
+  await responsiveExample.getByRole('button', { name: '390 px' }).click();
+  await page.waitForFunction(() => document.querySelector('iframe[title="Maui breakpoint and hover live example"]').clientWidth === 390);
+  await breakpoint.hover();
+  assert.equal(await styleValue(breakpoint, 'boxShadow'), 'none');
+}
+
 async function checkButtonVariants(page, goto) {
   await goto(page, 'previews/controls-button.html');
   for (const tone of ['primary', 'secondary', 'accent']) {
@@ -380,6 +400,7 @@ try {
 
   await checkButtonVariants(page, goto);
   await checkLinkUnderlines(page, goto);
+  await checkMauiPreviews(page, goto);
   await checkToasts(page, goto);
   await checkIconCatalog(page, goto);
   await checkControlIcons(page, goto);

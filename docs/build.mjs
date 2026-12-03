@@ -6,7 +6,7 @@ import { color, colorLabel, colorMatrix, colorUtilitySample, palette } from './d
 import { describeMarkup } from './data/component-reference.mjs';
 import { demoStyles, examples } from './data/examples.mjs';
 import { gaps, spans, tracks } from './data/grid-reference.mjs';
-import { firstPageMarkup } from './data/handbook.mjs';
+import { firstPageMarkup, mauiExamples } from './data/handbook.mjs';
 import { icon } from './data/icon-reference.mjs';
 
 import { controls } from './data/controls.mjs';
@@ -93,7 +93,7 @@ function links(items, root, active) {
     return items.map(({ title, url }) => `<a href="${e(root + url)}"${active === url ? ' aria-current="page"' : ''}>${e(title)}</a>`).join('');
 }
 const inventory = JSON.parse(await readFile(path.join(here,'data/figma.json'),'utf8'));
-const guides = makeGuides({ code, e, figma, palette, color });
+const guides = makeGuides({ code, e, figma, palette, color, previewFrame });
 const guideGroups = ['Getting started', 'Core concepts', 'Integration'].map(title => ({
     title, items:guides.filter(guide => guide.category === title)
 }));
@@ -276,6 +276,12 @@ await writeFile(path.join(dist,'docs/site.css'),styled.css);
 const extraAssets = path.join(here,'static');
 try { await access(extraAssets); await cp(extraAssets,dist,{recursive:true}); } catch (err) { if (err.code!=='ENOENT') throw err; }
 await emit('previews/orca-grid.html',head('Orca grid','A responsive itinerary and visitor information grid.','../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="Orca grid example">${gridMarkup}</main></body></html>`);
+for (const { title, path: file, html } of Object.values(mauiExamples)) {
+    const root = rootFrom(file);
+    await emit(file, head(title, 'Try a Maui class variant with Orca.', root, true, true)+
+        `<body class="doc-preview-body"><main id="doc-specimen" aria-label="${e(title)} example">${html}</main>`+
+        `<script defer src="${root}docs/vendor/maui.min.js"></script></body></html>`);
+}
 await emit('examples/first-page.html',firstPageMarkup.replace(/="\.\/(css|js)\//g,'="../$1/'));
 await emit('index.html',doc('index.html','Overview','The VisitMT design system built with Orca, LESS and Alpine.js.',home(),'',{isHome:true}));
 index('Overview','index.html','Backroads UI','installation introduction design system');
