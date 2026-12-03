@@ -23,8 +23,9 @@ async function checkIconCatalog(page, goto) {
   await goto(page, 'guides/icons.html');
   const cards = page.locator('.doc-icon-card');
   assert.equal(await cards.count(), iconCodes.size);
-  await checkIcon(page.locator('.doc-icon-card .icon.-montana'), 'montana');
-  await checkIcon(page.locator('.doc-icon-card .icon.-montana-solid'), 'montana-solid');
+  for (const name of ['montana', 'montana-solid', 'instagram', 'facebook', 'youtube', 'pinterest', 'x']) {
+    await checkIcon(cards.locator(`.icon.-${name}`), name);
+  }
   await page.getByRole('button', { name: /Copy glyph -montana-solid U\+E053/ }).click();
   assert.match(await page.getByRole('status').filter({ hasText: /montana-solid/ }).textContent(), /montana-solid glyph (copied|selected)/);
 }

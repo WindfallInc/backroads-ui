@@ -5,7 +5,7 @@
 #   "skia-pathops==0.9.2",
 # ]
 # ///
-"""Build the Montana Icons fonts and LESS code points from the Figma exports."""
+"""Build the Montana Icons fonts and LESS code points from the icon manifest."""
 
 import json
 from pathlib import Path
@@ -27,13 +27,16 @@ LESS = ROOT / "src/less/plugins/montana-icon-codepoints.less"
 UPM = 1200
 ASCENT = 1000
 DESCENT = 200
+VERSION = "1.001"
+LINE_CAPS = {"butt": pathops.LineCap.BUTT_CAP, "round": pathops.LineCap.ROUND_CAP}
+LINE_JOINS = {"miter": pathops.LineJoin.MITER_JOIN, "round": pathops.LineJoin.ROUND_JOIN}
 
 
 def svg_paths(svg):
-    """Yield the artwork from a 24px Figma SVG export."""
+    """Yield the artwork from a 24px SVG."""
     root = ElementTree.fromstring(svg)
     if root.get("viewBox") != "0 0 24 24" or root.get("fill") != "none":
-        raise ValueError("Expected an unfilled 24px Figma export")
+        raise ValueError("Expected an unfilled 24px SVG")
     namespace = "{http://www.w3.org/2000/svg}"
     full_viewport_clips = set()
     for clip in root.findall(f".//{namespace}clipPath"):
@@ -55,9 +58,9 @@ def svg_paths(svg):
                 (set(child.attrib) == {"clip-path"} and child.get("clip-path") in full_viewport_clips)
             ):
                 yield from visit(child)
-            elif tag == "path" and set(child.attrib) == {
-                "d", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"
-            } and child.get("stroke") != "none":
+            elif tag == "path" and child.get("stroke") not in {None, "none"} and {
+                "d", "stroke", "stroke-width"
+            } <= set(child.attrib) <= {"d", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"}:
                 yield child
             elif tag == "path" and "fill" in child.attrib and child.get("fill") != "none" and set(
                 child.attrib
@@ -75,12 +78,14 @@ def make_glyph(svg):
         path = pathops.Path()
         parse_path(source.attrib["d"], path.getPen())
         if "stroke" in source.attrib:
-            if source.get("stroke-linecap") != "round" or source.get("stroke-linejoin") != "round":
-                raise ValueError("Expected round caps and joins on the exported icon")
+            cap = source.get("stroke-linecap", "butt")
+            join = source.get("stroke-linejoin", "miter")
+            if cap not in LINE_CAPS or join not in LINE_JOINS:
+                raise ValueError(f"Unsupported stroke cap or join: {cap}, {join}")
             path.stroke(
                 float(source.attrib["stroke-width"]),
-                pathops.LineCap.ROUND_CAP,
-                pathops.LineJoin.ROUND_JOIN,
+                LINE_CAPS[cap],
+                LINE_JOINS[join],
                 4,
             )
         elif source.get("fill-rule") == "evenodd":
@@ -128,6 +133,7 @@ def build():
         codes.append(f'  {name}: "\\{code:x}";')
 
     font = FontBuilder(UPM, isTTF=True)
+    font.font["head"].fontRevision = float(VERSION)
     font.setupGlyphOrder(list(glyphs))
     font.setupCharacterMap(cmap)
     font.setupGlyf(glyphs)
@@ -136,10 +142,10 @@ def build():
     font.setupNameTable({
         "familyName": family,
         "styleName": "Regular",
-        "uniqueFontIdentifier": "Montana Icons Regular 1.000",
+        "uniqueFontIdentifier": f"{family} Regular {VERSION}",
         "fullName": family,
         "psName": "MontanaIcons-Regular",
-        "version": "Version 1.000",
+        "version": f"Version {VERSION}",
     })
     font.setupOS2(
         sTypoAscender=ASCENT,
