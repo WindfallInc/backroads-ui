@@ -1,3 +1,5 @@
+import { multiselectCombobox } from './multiselect.js';
+
 export const tripToastMessages = {
   saved: 'Added to your trip',
   removed: 'Stop removed',
@@ -6,6 +8,7 @@ export const tripToastMessages = {
 
 // Register before Alpine.start(). Every instance owns its own interaction state.
 export function registerControls(Alpine) {
+  Alpine.data('multiselectCombobox', multiselectCombobox);
   Alpine.data('tripToast', (initialTone, copy = {}) => ({
     tone: initialTone,
     saved: initialTone === 'saved',

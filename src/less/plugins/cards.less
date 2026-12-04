@@ -243,6 +243,7 @@
   border-radius: .75rem;
   text-decoration: none;
 
+  &:has(> img) { grid-template-rows: auto 1fr; }
   img { width: 100%; height: auto; aspect-ratio: 5/3; .-object-cover(); }
   .card-body { display: grid; align-content: start; gap: .45rem; padding: 1rem; }
   strong { .-serif(); line-height: 1.15; font-size: 1.55rem; font-weight: 400; }
@@ -286,6 +287,7 @@
 .card.-directory {
   .card-title { .-main-font-semibold(); }
   .button { border-radius: .5rem; min-height: 2.375rem; background: @timberline-green; }
+  > .button { margin-block-start: auto; }
 }
 .card.-navigation {
   box-shadow: 0 2px 5px fade(@ink, 10%);
@@ -296,4 +298,13 @@
   .card-action { color: @ink; width: 100%; }
   .card-action::after { float: right; }
   &:hover .card-image { box-shadow: 0 4px 12px fade(@ink, 18%); }
+}
+
+.card.-empty {
+  min-block-size: 8rem;
+  border: 1px dashed @gray-500;
+  .-gray-100-bg();
+}
+@media (max-width: 42rem) {
+  .card.-empty { display: none; }
 }

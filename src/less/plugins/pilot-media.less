@@ -1,0 +1,21 @@
+.pilot-cover,
+.pilot-picture img,
+.pilot-image img {
+  .-block();
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.pilot-cover {
+  .-object-cover();
+  aspect-ratio: 4 / 3;
+}
+
+.pilot-pair.-flush .pilot-cover { block-size: 100%; }
+
+.pilot-picture {
+  margin: 0;
+  min-inline-size: 0;
+  &.-responsive { max-inline-size: 568px; }
+  figcaption { padding-block: .5rem; }
+}

@@ -1,3 +1,35 @@
-.rich :where(p,h3,aside) { margin: 0 0 .75rem; }
-.rich h3 { .travel-title(2.5rem); }
-.rich aside { .travel-side-accent(@sapphire-green; .2rem); padding-inline-start: 1rem; }
+.rich {
+  max-inline-size: @rich-measure;
+  font-size: clamp(@body-font-size, calc(1rem + .28vw), 1.125rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+  :where(p) { text-wrap: pretty; }
+
+  :where(p, ul, ol, dl, blockquote, figure, aside, pre, h1, h2, h3, h4, h5, h6)
+    + :where(p, ul, ol, dl, blockquote, figure, aside, pre) {
+    margin-block-start: 1em;
+  }
+
+  :where(p, ul, ol, dl, blockquote, aside, pre) + :where(h2, h3, h4, h5, h6) {
+    margin-block-start: 1.35em;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) + :where(p, ul, ol) {
+    margin-block-start: .55em;
+  }
+
+  :where(ul, ol):not([class]) { padding-inline-start: 1.5em; }
+  :where(ul):not([class]) { list-style: disc; }
+  :where(ol):not([class]) { list-style: decimal; }
+  :where(ul, ol):not([class]) > li + li { margin-block-start: .35em; }
+  :where(li) > :where(ul, ol):not([class]) { margin-block-start: .35em; }
+
+  :where(aside, blockquote) {
+    .travel-side-accent(@sapphire-green; .2rem);
+    padding-inline-start: 1rem;
+  }
+
+  :where(figcaption) { font-size: .9em; line-height: 1.45; }
+  :where(pre) { white-space: pre-wrap; }
+}

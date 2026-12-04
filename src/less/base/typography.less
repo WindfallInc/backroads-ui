@@ -1,4 +1,9 @@
-body { .-main-font(); color: @ink; line-height: 1.5; }
+body {
+  .-main-font();
+  color: @ink;
+  font-size: @body-font-size;
+  line-height: @body-leading;
+}
 h1, h2, h3, h4, h5, h6 {
   .-serif();
   margin: 0;
@@ -15,8 +20,9 @@ h6 { font-size: 1rem; }
 a { color: @link; text-decoration: none; }
 a:hover { color: @hover; }
 :where(p, blockquote) a:where([href]):not(:where(nav a)),
-:where(.rich) :where(li, dd, figcaption) a:where([href]):not(:where(nav a)) {
+:where(.rich) :where(li, dd, figcaption, aside) a:where([href]):not(:where(nav a, .button)) {
   text-decoration: underline;
+  text-decoration-thickness: .085em;
   text-underline-offset: .16em;
   &:hover { text-decoration-thickness: .14em; }
 }

@@ -1,0 +1,30 @@
+.pilot-flip {
+  .-instate-light-bg();
+  summary {
+    display: grid;
+    .-relative();
+    align-items: end;
+    isolation: isolate;
+    gap: .25rem;
+    cursor: pointer;
+    .-padding-15();
+    .-white();
+    .-gray-900-bg();
+    min-block-size: 14rem;
+    font-size: 1.4rem;
+    img {
+      .-absolute-all();
+      .-object-cover();
+      inline-size: 100%;
+      block-size: 100%;
+      z-index: -2;
+    }
+    &::after {
+      content: '';
+      .-absolute-all();
+      background: fade(@gray-900, 65%);
+      z-index: -1;
+    }
+  }
+  .pilot-flip-action { font-size: 1rem; text-decoration: underline; }
+}

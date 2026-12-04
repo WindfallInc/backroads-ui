@@ -31,9 +31,11 @@ for (const design of manifest) {
 for (const [group, entries] of Object.entries({ controls, travel, pilot })) {
   assert.equal(new Set(entries.map(i => i.id)).size, entries.length, 'Duplicate IDs in ' + group);
   for (const item of entries) {
-    for (const prop of ['title', 'description', 'html', 'less', 'usage']) {
+    for (const prop of ['title', 'description', 'html', 'usage']) {
       if (!item[prop]?.length) errors.push('Missing ' + prop + ' for ' + item.id);
     }
+    if (item.styleFile) await access(path.join(root, 'src/less', item.styleFile));
+    if (!item.less && !item.styleFile) errors.push('Missing LESS reference for ' + item.id);
     for (const directory of ['components', 'previews']) {
       await access(path.join(dist, directory, group + '-' + item.id + '.html'));
     }
@@ -61,7 +63,7 @@ assert.equal((await renderRecipes('utilities')).css, (await renderRecipes('app')
 const fixture = ['@import (reference) "src/less/app.less";',
   '.check-modifiers { .-flex-center(); .-padding-20(); .-rounded(); .focus-ring(); }',
   '.check-corners { .nested-radius(24px; 8px); }',
-  ...all.map(i => '/* ' + i.id + ' */\n' + i.less),
+  ...all.filter(i => i.less).map(i => '/* ' + i.id + ' */\n' + i.less),
   ...utilityRecipes.map(i => '/* ' + i.name + ' */\n' + i.less)
 ].join('\n');
 const sample = await less.render(fixture, { filename: path.join(root, 'backroads-doc-examples.less') });

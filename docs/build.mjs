@@ -1,5 +1,6 @@
 import { mkdir, writeFile, copyFile, cp, access, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { color, colorLabel, colorMatrix, colorUtilitySample, palette } from './data/color-reference.mjs';
@@ -17,13 +18,20 @@ import { makeGuides, gridMarkup } from './data/guides.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, '../dist');
+const compiledAssets = ['css/app.css', 'css/utilities.css', 'js/backroads.js'];
+const assetVersions = new Map(await Promise.all(compiledAssets.map(async file => {
+    const bytes = await readFile(path.join(dist, file));
+    return [file, createHash('sha256').update(bytes).digest('hex').slice(0, 12)];
+})));
+const versionedAsset = file => file + '?v=' + assetVersions.get(file);
 const repo = 'https://github.com/WindfallInc/backroads-ui';
 const repoSource = repo+'/tree/feature/backroads-ui';
+const pilotSource = 'https://github.com/WindfallInc/visitmt_pilot/blob/cfcbe6d1159df736970e42e9ce53faa1ced9dfce/';
 const figma = 'https://www.figma.com/design/LO0OKk3wyADhBLi4y05B2K/Backroads-UI';
 const groups = [
     { title: 'Controls and forms', id: 'controls', description: 'Inputs, actions, feedback and accessible interaction patterns.', items: controls },
     { title: 'Travel components', id: 'travel', description: 'Cards, itineraries, maps and information for travelers.', items: travel },
-    { title: 'Pilot modules', id: 'pilot', description: 'Page sections for VisitMT navigation, discovery and publishing.', items: pilot }
+    { title: 'Pilot Components', id: 'pilot', description: 'Live Backroads examples of VisitMT’s Pilot templates for publishing, navigation and travel.', items: pilot }
 ];
 const componentPath = (group, item) => `components/${group.id}-${item.id}.html`;
 const guidePath = item => `guides/${item.id}.html`;
@@ -103,6 +111,11 @@ function implementationTable(record) {
         }));
     return `<h3>Figma to HTML</h3><div class="doc-table"><table aria-label="${e(record.name)} Figma to HTML"><thead><tr><th scope="col">Figma property</th><th scope="col">Design value</th><th scope="col">HTML and behavior</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
+function sourceLinks(item) {
+    if (!item.sources?.length) return '';
+    const files = item.sources.map(file => `<li><a href="${e(pilotSource + file)}"><code>${e(file.replace(/^resources\/views\//, ''))}</code></a></li>`);
+    return `<details class="doc-properties"><summary>VisitMT source templates</summary><ul>${files.join('')}</ul></details>`;
+}
 function propertyTable(item) {
     const ids = [...String(item.figma ?? '').matchAll(/(\d+)[:-](\d+)/g)].map(m=>m[1]+':'+m[2]);
     const records = inventory.filter(r=>ids.includes(r.figma));
@@ -150,9 +163,9 @@ function search() {
 function head(title, description, root, app = false, preview = false) {
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0f254d"><title>${e(title)} | Backroads UI</title><meta name="description" content="${e(description)}"><link rel="icon" href="data:,">
-${app ? `<link rel="stylesheet" href="${root}css/${app === 'utilities' ? 'utilities' : 'app'}.css">` : `<link rel="stylesheet" href="${root}docs/site.css"><script defer src="${root}docs/search-index.js"></script><script defer src="${root}docs/site.js"></script>`}
+${app ? `<link rel="stylesheet" href="${root}${versionedAsset(app === 'utilities' ? 'css/utilities.css' : 'css/app.css')}">` : `<link rel="stylesheet" href="${root}docs/site.css"><script defer src="${root}docs/search-index.js"></script><script defer src="${root}docs/site.js"></script>`}
 ${preview ? `<link rel="stylesheet" href="${root}docs/preview.css"><script defer src="${root}docs/preview.js"></script>`:''}
-${app === 'utilities' ? '' : `<script defer src="${root}js/backroads.js"></script>`}</head>`;
+${app === 'utilities' ? '' : `<script defer src="${root}${versionedAsset('js/backroads.js')}"></script>`}</head>`;
 }
 function doc(file, title, description, contents, section = '', { isHome = false } = {}) {
     const root = rootFrom(file);
@@ -307,10 +320,13 @@ for (const g of groups) {
         if (lookups.has(url)) throw new Error('Duplicate component page: '+url);
         lookups.set(url,item);
         const content = mediaUrls(item.html,'../');
+        const styles = item.styleFile
+            ? await readFile(path.join(here, '../src/less', item.styleFile), 'utf8') : '';
+        const wrapper = item.page ? 'div' : 'main';
         const limit = Number(item.previewWidth);
         const demo = Number.isFinite(limit) && limit>0
             ? `<div class="doc-specimen-width" style="max-inline-size:${Math.round(limit)}px">${content}</div>` : content;
-        await emit(preview,head(item.title,item.description,'../',true,true)+`<body class="doc-preview-body"><main id="doc-specimen" aria-label="${e(item.title)} example">${demo}</main></body></html>`);
+        await emit(preview,head(item.title,item.description,'../',true,true)+`<body class="doc-preview-body"><${wrapper} id="doc-specimen"${item.page ? '' : ` aria-label="${e(item.title)} example"`}>${demo}</${wrapper}></body></html>`);
         const spec = describeMarkup(item.html);
         const related = g.items.filter(other => other !== item && other.group === item.group).slice(0,3);
         const contents=jumpLinks([{title:'Preview',id:'preview-title'},{title:'Usage',id:'usage'},{title:'Markup',id:'markup-reference'},{title:'Code',id:'implementation'}], 'On this page') + `
@@ -318,12 +334,12 @@ for (const g of groups) {
   <div class="doc-section-heading"><h2 id="preview-title">Live example</h2><a href="../${preview}">Open standalone</a></div>
   ${previewFrame(item.title,'../'+preview)}
 </section>
-<section class="doc-section doc-prose" id="usage"><div class="doc-section-heading"><h2>Usage</h2>${item.figma?`<a href="${e(designURL(item.figma))}">View in Figma</a>`:''}</div>${usageText(item.usage || item.description)}${propertyTable(item)}</section>
+<section class="doc-section doc-prose" id="usage"><div class="doc-section-heading"><h2>Usage</h2>${item.figma?`<a href="${e(designURL(item.figma))}">View in Figma</a>`:''}</div>${usageText(item.usage || item.description)}${propertyTable(item)}${sourceLinks(item)}</section>
 ${markupReference(spec)}
-<section class="doc-section" id="implementation"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less):''}</section>
+<section class="doc-section" id="implementation"><h2>Implementation</h2>${code('HTML',item.html)}${item.less?code('LESS',item.less):''}${styles?code(item.styleFile,styles):''}</section>
 ${related.length ? `<section class="doc-section"><h2>Related components</h2>${itemCards(related,'../',other=>componentPath(g,other))}</section>` : ''}`;
         await emit(url,doc(url,item.title,item.description,contents,g.title));
-        index(item.title,url,g.title,[item.description,item.group,...spec.providers].join(' '));
+        index(item.title,url,g.title,[item.description,item.group,...spec.providers,...(item.sources || []).map(file=>file.split('/').at(-1).replace('.blade.php',''))].join(' '));
     }
 }
 const utilIndex='utilities/index.html';

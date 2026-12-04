@@ -25,7 +25,7 @@ const typeScale = [
     ['H2', 'serif', 400, 42, 46, 'Three days in Central Montana'],
     ['H3', 'serif', 400, 30, 34, 'Along the Missouri'],
     ['H4', 'sans', 700, 21, 26, 'What to know before you go'],
-    ['Body', 'sans', 400, 17, 25, 'Fort Benton sits on a bend in the Missouri River.'],
+    ['Body', 'sans', 400, 17, 26, 'Fort Benton sits on a bend in the Missouri River.'],
     ['Small', 'sans', 400, 15, 21, 'Give yourself time to stop in town.'],
     ['Label', 'sans', 700, 13, 17, 'See the itinerary'],
     ['Meta', 'sans', 500, 12, 17, 'Central Montana'],

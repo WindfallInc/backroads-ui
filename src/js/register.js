@@ -1,6 +1,7 @@
 import { registerControls } from './controls.js';
 import { registerTravel } from './travel.js';
 import { registerPilot } from './pilot.js';
+import { registerPilotExamples } from './pilot-examples.js';
 
 const registered = new WeakSet();
 
@@ -10,5 +11,6 @@ export function registerBackroads(Alpine) {
   registerControls(Alpine);
   registerTravel(Alpine);
   registerPilot(Alpine);
+  registerPilotExamples(Alpine);
   registered.add(Alpine);
 }

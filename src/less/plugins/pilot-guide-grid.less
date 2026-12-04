@@ -1,0 +1,16 @@
+.pilot-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  list-style: none;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+
+  a { display: grid; gap: .45rem; }
+  img {
+    inline-size: 100%;
+    block-size: 9rem;
+    .-object-contain();
+    object-position: center bottom;
+  }
+}

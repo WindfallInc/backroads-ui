@@ -134,6 +134,11 @@ function catalog() {
       this.keyword = this.category = this.region = this.city = this.from = this.until = this.preset = '';
       this.apply(true);
     },
+    setView(view) {
+      if (this.view === view) return;
+      this.view = view;
+      this.announcement = (view === 'map' ? 'Map view. ' : 'Grid view. ') + this.countText();
+    },
     toggleFilters() {
       this.panel = !this.panel;
       if (!this.panel) this.$nextTick(() => this.$refs.filtersToggle?.focus());
@@ -181,6 +186,20 @@ function newsletter() {
           method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
           credentials: 'same-origin'
         });
+        if (response.status === 422) {
+          const { errors = {} } = await response.json();
+          const invalid = fields.filter(field => {
+            const message = errors[field.name];
+            this.errors[field.name] = Array.isArray(message) ? message[0] || '' :
+              typeof message === 'string' ? message : '';
+            return this.errors[field.name];
+          });
+          if (invalid.length) {
+            this.status = 'Check the highlighted fields.';
+            this.$nextTick(() => invalid[0].focus());
+            return;
+          }
+        }
         if (!response.ok) throw new Error('Signup did not complete.');
         this.status = 'You are signed up for the Montana newsletter.';
         form.reset();

@@ -1,0 +1,11 @@
+.pilot-text-wrap {
+  display: flow-root;
+  .pilot-picture {
+    float: inline-start;
+    inline-size: min(45%, 28rem);
+    margin-inline-end: 1rem;
+  }
+  @media (max-width: 36rem) {
+    .pilot-picture { float: none; inline-size: 100%; margin-inline-end: 0; }
+  }
+}

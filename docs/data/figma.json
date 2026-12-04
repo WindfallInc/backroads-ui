@@ -1320,7 +1320,7 @@
     "states": []
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Site header",
     "figma": "3:1465",
     "states": [
@@ -1333,7 +1333,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Mega menu",
     "figma": "3:1514",
     "states": [
@@ -1384,7 +1384,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Site footer",
     "figma": "3:1577",
     "states": [
@@ -1397,7 +1397,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Campaign hero",
     "figma": "3:1600",
     "states": [
@@ -1410,7 +1410,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Editorial highlight",
     "figma": "3:1623",
     "states": [
@@ -1423,7 +1423,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Story collection",
     "figma": "3:1734",
     "states": [
@@ -1436,7 +1436,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Directory filters",
     "figma": "3:1788",
     "states": [
@@ -1449,7 +1449,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Directory results",
     "figma": "3:1991",
     "states": [
@@ -1472,7 +1472,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Events search",
     "figma": "3:2042",
     "states": [
@@ -1491,7 +1491,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Newsletter signup",
     "figma": "3:2089",
     "states": [
@@ -1504,7 +1504,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Editorial introduction",
     "figma": "3:2112",
     "states": [
@@ -1517,7 +1517,7 @@
     ]
   },
   {
-    "group": "Pilot modules",
+    "group": "Pilot Components",
     "name": "Quick contact bar",
     "figma": "35:4428",
     "states": [

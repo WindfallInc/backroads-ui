@@ -36,6 +36,7 @@ export function registerTravel(Alpine) {
   registerSavedPlaces(Alpine);
 
   Alpine.data('gallery', () => ({
+    viewerOpen: false,
     photos: [],
     current: 0,
     opener: null,
@@ -54,9 +55,11 @@ export function registerTravel(Alpine) {
     show(trigger) {
       this.opener = trigger;
       this.$refs.viewer.showModal();
+      this.viewerOpen = true;
       this.$nextTick(() => this.$refs.close.focus());
     },
     restore() {
+      this.viewerOpen = false;
       if (this.opener?.isConnected) this.opener.focus();
       this.opener = null;
     }

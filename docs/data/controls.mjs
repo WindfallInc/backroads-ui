@@ -58,6 +58,48 @@ const seasons = (items, name, selected, mode = false) => `<fieldset class="group
   </div>
   <p class="hint" role="status" x-text="${mode ? "selected === 'sun' ? 'Showing warm-weather activities.' : 'Showing snow activities.'" : "'Showing ' + selected.toLowerCase() + ' activities.'"}"></p>
 </fieldset>`;
+const searchActivities = [
+  ...options,
+  'Biking', 'Camping', 'Cross-country skiing', 'Paddling', 'Scenic drives'
+].map(label => ({ label, value: id(label) }));
+
+function activityCombobox() {
+  return `<div class="field multiselect -combobox" x-data="multiselectCombobox(${asAttribute(searchActivities)})"
+    x-id="['activity-search', 'activity-list', 'activity-option']"
+    @click.outside="close()" @focusout="if (!$el.contains($event.relatedTarget)) close()">
+  <label class="label" :for="$id('activity-search')">Search activities</label>
+  <div class="multiselect-control">
+    <template x-for="item in selected" :key="item.value">
+      <button type="button" class="multiselect-choice" :aria-label="'Remove ' + item.label" @click="remove(item)">
+        <span x-text="item.label"></span>${icon('close')}
+      </button>
+    </template>
+    <input type="text" class="multiselect-search" role="combobox" aria-autocomplete="list" autocomplete="off"
+      x-ref="input" :id="$id('activity-search')" :aria-controls="$id('activity-list')"
+      :aria-expanded="open && matches.length > 0"
+      :aria-activedescendant="open && active >= 0 ? $id('activity-option', active) : null"
+      :value="query" placeholder="Filter activities" @click="open = true" @input="update($event.target.value)"
+      @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter="accept($event)"
+      @keydown.escape="escape($event)" @keydown.tab="close()">
+    <button type="button" class="multiselect-toggle" tabindex="-1" aria-label="Toggle activity options"
+      @mousedown.prevent @click="toggleList()">${icon('chevron')}</button>
+  </div>
+  <ul class="multiselect-options" role="listbox" aria-label="Matching activities" aria-multiselectable="true"
+    :id="$id('activity-list')" x-ref="list" x-show="open && matches.length" x-cloak>
+    <template x-for="(item, index) in matches" :key="item.value">
+      <li role="option" :id="$id('activity-option', index)" :aria-selected="isSelected(item.value)"
+        :class="{ '-active': active === index }" @mousedown.prevent @click="choose(item)">
+        <span x-text="item.label"></span><span x-show="isSelected(item.value)">${icon('check')}</span>
+      </li>
+    </template>
+  </ul>
+  <p class="hint" x-show="open && !matches.length" x-cloak>No matching activities.</p>
+  <template x-for="item in selected" :key="item.value">
+    <input type="hidden" name="activities[]" :value="item.value">
+  </template>
+  <p class="-sr-only" role="status" x-text="announcement"></p>
+</div>`;
+}
 const sizes = [['Compact', 'compact'], ['Standard', ''], ['Roomy', 'roomy']];
 const tabs = ['Overview', 'Stops', 'Map'];
 const tripStops = ['Fort Benton riverfront', 'Great Falls', 'First Peoples Buffalo Jump', 'Lewistown', 'Judith Gap'];
@@ -164,8 +206,9 @@ export const controls = [
   ${field('Region unavailable', '<span class="field-control -select"><select class="input" disabled><option>Choose a region</option></select></span>')}
 </div>`,
     '.region-picker { .field(); }', 'Use a native select for one choice from a list. Use radios when all choices should stay visible, or the Multiselect field when visitors can choose more than one. Keep the empty prompt and a visible label. The browser manages the picker and its keyboard behavior.'),
-  guide('Multiselect field', forms, 'Choose multiple activities and remove them from the active selection.',
-    `<fieldset class="group multiselect" x-data="{ selected: [], open: false }" x-id="['choices']"
+  guide('Multiselect field', forms, 'Choose multiple activities with a checkbox list or a searchable combobox.',
+    `<div class="stack">
+<fieldset class="group multiselect" x-data="{ selected: [], open: false }" x-id="['choices']"
     @click.outside="open = false" @keydown.escape.stop="if (open) { open = false; $refs.toggle.focus() }">
   <legend>Activities</legend>
   <div class="multiselect-control">
@@ -183,7 +226,9 @@ export const controls = [
     ${checkOptions('selected', options)}
   </div>
   <small class="-sr-only" role="status" x-text="selected.length + ' selected'"></small>
-</fieldset>`, '.activity-picker { .multiselect(); }', 'Open the list with Choose activities. Press Space to check options. Each selected activity has a remove button. Escape closes the list and returns focus to the toggle.'),
+</fieldset>
+${activityCombobox()}
+</div>`, '.activity-picker { .multiselect(); }', 'Use one variant per field. The checkbox list suits a short set of options. In the combobox, type to filter, use Up and Down to move and press Enter to toggle a match. Escape closes the list. Remove a selection with its chip. In a form, the hidden activities[] fields submit the selected values. Validate them in Pilot.'),
   guide('Checkbox', forms, 'One checkbox per independent choice. A group toggle can expose a mixed state.',
     `<fieldset class="group" x-data="{ choices: [] }"><legend>Amenities</legend>
   <label class="check">${checkBox(`x-effect="$el.indeterminate = choices.length === 1; $el.checked = choices.length === 2"

@@ -49,3 +49,57 @@
   border: 1px solid @line;
   border-radius: 0.5rem;
 }
+
+.multiselect.-combobox {
+  .multiselect-search {
+    .control-type();
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+    min-block-size: 2rem;
+    padding-inline: .5rem;
+    border: 0;
+    background: transparent;
+    color: @gray-900;
+
+    &::placeholder { color: @gray-600; opacity: 1; }
+    &:focus-visible { outline: none; }
+  }
+
+  .multiselect-toggle {
+    flex: 0 0 auto;
+    min-inline-size: 2rem;
+    justify-content: center;
+    color: @gray-900;
+  }
+
+  .multiselect-choice {
+    max-inline-size: 100%;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .multiselect-options {
+    max-block-size: 14rem;
+    overflow: auto;
+    margin: 0;
+    padding: .25rem;
+    list-style: none;
+  }
+
+  [role="option"] {
+    .-just-flex();
+    .-align-items-center();
+    .-space-between();
+    .-pointer();
+    gap: .5rem;
+    min-block-size: 2.25rem;
+    padding: .375rem .5rem;
+
+    &[aria-selected="true"] { background: @mist; }
+    &.-active,
+    &:hover {
+      background: @gray-100;
+      text-decoration: underline;
+    }
+  }
+}

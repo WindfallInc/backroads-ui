@@ -166,16 +166,16 @@ export function gallery({photos: entries, title = 'Photo gallery'}) {
   return `<section class="gallery" aria-label="${escape(title)}" x-data="gallery">
   <figure>
     <img class="inset-media" src="${escape(first.src)}" alt="${escape(first.alt)}" :src="active.src || ${escape(JSON.stringify(first.src))}" :alt="active.alt">
-    <figcaption><span x-text="active.caption">${escape(first.caption)}</span> <span role="status" x-text="position">Photo 1 of ${items.length}</span></figcaption>
+    <figcaption><span x-text="active.caption">${escape(first.caption)}</span> <span role="status" :aria-live="viewerOpen ? 'off' : 'polite'" x-text="position">Photo 1 of ${items.length}</span></figcaption>
   </figure>
-  <div class="gallery-thumbs" aria-label="Select a photo">
+  <div class="gallery-thumbs" role="group" aria-label="Select a photo">
     ${thumbs}
   </div>
   <div class="gallery-tools" x-cloak><button class="button -secondary" type="button" @click="show($event.currentTarget)">Enlarge photo</button></div>
   <dialog x-ref="viewer" aria-label="${escape(title)}, enlarged view" @close="restore()">
     <header class="gallery-tools"><strong>${escape(title)}</strong>
     <button class="icon-button -close" type="button" aria-label="Close viewer" x-ref="close" @click="$refs.viewer.close()">${icon('close')}</button></header>
-    <img class="inset-media" :src="active.src || null" :alt="active.alt">
+    <img class="inset-media" src="${escape(first.src)}" alt="${escape(first.alt)}" :src="active.src" :alt="active.alt">
     <p><span x-text="active.caption"></span> <span role="status" x-text="position"></span></p>
     <div class="gallery-tools">${nav}</div>
     <div class="gallery-thumbs">${items.map((item,index) => `<button type="button" aria-label="Show ${escape(item.caption || 'photo ' + (index+1))}" :aria-pressed="current === ${index}" @click="select(${index})">${image(item.src,'','gallery-thumbnail')}</button>`).join('\n    ')}</div>
@@ -354,10 +354,13 @@ guide('3:1398','Topic link',editorial,'Send a visitor to an activity page using 
 guide('5:400','Photo gallery',editorial,'Build a thumbnail gallery with an enlarged native dialog.',gallery({photos:editorialPhotos,title:'Montana in photographs'}),selector('gallery-frame','.travel-surface(20px; 8px);'),'Choose a thumbnail to change the photo. Enlarge photo opens a dialog. Previous and Next wrap through the set. Escape or Close returns focus to the opener. The thumbnails remain image links without JavaScript.');
 guide('5:418','Rich text',editorial,'Style an editorial lead, readable body copy and a related aside.',`<div class="rich">
   ${eye('Central Montana')}<h3>Follow the Missouri to Fort Benton.</h3>
-  <p>Start at the riverfront. The levee runs past the old bridge, the hotel and the storefronts along Front Street.</p>
-  <h4>A night on the river</h4><p>The Grand Union Hotel opened in Fort Benton in 1882. It overlooks the Missouri River at the corner of 14th and Front streets.</p>
+  <p>Start at the riverfront. The levee runs past the old bridge, the hotel and the storefronts along Front Street. Walk it first thing in the morning, when the streets are quiet and the river is the busiest thing in town.</p>
+  <p>Leave yourself enough time to get sidetracked. A stop for coffee can turn into a conversation about which road to take out of town. Take that road if you can.</p>
+  <h4>A night on the river</h4>
+  <p>The <a href="${links.hotel}">Grand Union Hotel</a> opened in 1882. It overlooks the Missouri River at the corner of 14th and Front streets.</p>
+  <ul><li>Walk the levee from downtown.</li><li>Cross the old bridge for a view back toward town.</li><li>Leave time for a stop along Front Street.</li></ul>
   <aside><strong>Along the way</strong><p>Make time for a walk along the levee in Fort Benton.</p>${link('Visit Fort Benton',links.town)}</aside>
-</div>`,selector('editorial-aside','.travel-side-accent(@timberline-green; .25rem);\n  padding-inline-start: 1rem;'),'Choose the heading level that fits the page outline. Sanitize rich text at the CMS boundary and keep editor-authored links descriptive.');
+</div>`,selector('editorial-aside','.travel-side-accent(@timberline-green; .25rem);\n  padding-inline-start: 1rem;'),'Wrap long-form CMS content in .rich to use the reading width and paragraph rhythm. Choose heading levels that fit the page outline, sanitize the authored HTML and keep link text descriptive.');
 guide('5:449','Practical information',place,'Pair short field labels with the corresponding trip or property details.',examples(practicalInfo({title:'Trip at a glance',rows:[['Duration','3 days'],['Region','Central Montana'],['Interests','Hot springs, food and dinosaurs']]}),
   practicalInfo({title:'Property details', property:true, rows:[['Property','Hotel'],['Town','Fort Benton'],['Amenities','Restaurant, parking and Wi-Fi']]})),selector('fact-list','.travel-stack(.5rem);'),'Use a definition list for facts. Suppress empty rows before rendering. The same layout works for a property’s published amenities.');
 guide('5:471','Partner contact',place,'Make a property’s address, phone, email and website easy to act on.',examples(`<section class="panel -partner"><h3>Contact the hotel</h3>

@@ -1,0 +1,9 @@
+.pilot-masonry {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-auto-rows: minmax(5rem, 14vw);
+  gap: .5rem;
+  a:first-child { grid-row: span 2; }
+  a:only-child { grid-column: 1 / -1; }
+  img { inline-size: 100%; block-size: 100%; .-object-cover(); }
+}

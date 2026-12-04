@@ -4,10 +4,19 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
   gap: 1rem;
 }
-.module-grid > li {
-  min-width: 0;
+.module-grid,
+.page-card-grid {
+  .-align-stretch();
+
+  > li {
+    min-inline-size: 0;
+    display: grid;
+    .-align-stretch();
+  }
 }
 
 .module-grid.-list {
   grid-template-columns: 1fr;
+
+  > li { display: block; }
 }

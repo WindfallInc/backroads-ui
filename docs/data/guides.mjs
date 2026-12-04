@@ -49,7 +49,7 @@ Alpine.start();`))+
                 ['<code>base/</code> and <code>base.less</code>','Reset, default typography and the classic row and column system.'],
                 ['<code>modifiers.less</code>','Small, reusable declarations. Reach for an existing modifier before adding a component rule.'],
                 ['<code>utilities.less</code>','Standalone entry for the utility-only stylesheet. Use it in an existing application that owns its base and component styles.'],
-                ['<code>plugins/</code>','Orca layout and UI plugins, then Backroads controls, travel components and Pilot modules.'],
+                ['<code>plugins/</code>','Orca layout and UI plugins, then Backroads controls, travel components and Pilot components.'],
                 ['<code>src/js/register.js</code>','Registers named behavior factories on the Alpine instance supplied by the host.'],
                 ['<code>docs/data/</code>','The HTML shown in each component reference also runs in its live preview.']
             ]))+
@@ -100,6 +100,7 @@ Alpine.start();`))+
         },
         {id:'color',title:'Color and type',description:'Backroads color roles, brand palette and typography specimens.',keywords:'typography type scale swatches shades nested corners',content:
             foundationSamples({ color, e, section, figmaUrl: f('5-26') })+
+            section('Body copy','<p>The base uses Montana Sans at 17 px with 26 px line spacing at the default browser size. Wrap long-form CMS content in <code>.rich</code> for 17 to 18 px text, a reading width of about 62 characters and spacing for paragraphs, lists and headings.</p><p><a href="../components/travel-rich-text.html">Try the rich text example</a></p>')+
             section('Brand palette',colorMatrix(palette,e,family => `../utilities/${family}-shades.html`),'brand-palette')+
             section('Readability on real surfaces','<p>Normal text needs a 4.5:1 contrast ratio against its background. Large text uses 3:1. Required control boundaries and visual states generally use 3:1 against adjacent colors. Choose pairs based on their measured contrast. A palette shade alone cannot establish a pass.</p>'+code('LESS',`.event-category {
   background: @treasure-state-gold-500;
@@ -133,7 +134,7 @@ Alpine.start();`))+
     <p>{{ $town }}</p>
   @endif
 </article>`)+ '<p>When an editor can add several blocks to a page, keep every input ID and its label unique. Preserve source order and pass dates, labels and images as data. Keep JavaScript expressions in trusted templates.</p>')+
-            section('Connect the real service','<p>Connect live results, pagination and form submissions to your Pilot routes. Validate fields and destinations on the server, preserve input on errors and announce the final result in the page. See the <a href="../collections/pilot.html">Pilot module references</a> for behavior and markup.</p>')
+            section('Connect the real service','<p>Connect live results, pagination and form submissions to your Pilot routes. Validate fields and destinations on the server, preserve input on errors and announce the final result in the page. See the <a href="../collections/pilot.html">Pilot component references</a> for behavior and markup.</p>')
         },
         {id:'accessibility',category:'Integration',title:'Accessibility',description:'Use WCAG 2.2 Level AA as the release target for each component, template and complete visitor task.',content:
             section('Check the finished journey','<p>Test the rendered page with real content at narrow and wide viewport sizes. Include every step needed to finish the task, from the first link to the final confirmation. Record the browser, assistive technology, template, result and any fix.</p>'+table(['Task','Acceptance check'],[

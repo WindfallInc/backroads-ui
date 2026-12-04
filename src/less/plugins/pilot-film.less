@@ -1,0 +1,10 @@
+.pilot-film {
+  inline-size: min(55rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  overflow: auto;
+  .-padding-15();
+  border: 0;
+  .-white-bg();
+  &::backdrop { background: fade(@gray-900, 85%); }
+  form { margin-block-end: .75rem; }
+}

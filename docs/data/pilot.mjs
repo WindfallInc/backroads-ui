@@ -1,3 +1,4 @@
+import { buildPilotLibrary } from './pilot-library.mjs';
 import {renderEventCard, directoryCard, eventCategories} from './travel.mjs';
 import { icon } from './icon-reference.mjs';
 
@@ -179,7 +180,7 @@ export function renderHeader({ openMenu = '' } = {}) {
   const search = `<form class="nav-search" role="search" action="${mt}/search" method="get"><label>Search VisitMT <input type="search" name="keyword" required></label><button class="button -pilot" type="submit">Search</button></form>`;
   return `<header class="site-header" x-data="navigation"${openMenu ? ' x-init="mobileOpen = true"' : ''} @toggle.capture="opened($event)" @keydown.escape.stop="close()" @click.outside="dismiss()" @focusout="if (!$el.contains($event.relatedTarget)) dismiss()" x-id="['primary-nav']">
   <div class="nav" :data-menu-open="mobileOpen ? 'true' : 'false'">
-    <a class="nav-home" href="${mt}/" aria-label="VisitMT home">${picture(mt+'/images/logo.svg', '', true)}</a>
+    <a class="nav-home" href="${mt}/" aria-label="VisitMT home">${picture('assets/pilot/logo.svg', '', true)}</a>
     <button type="button" class="nav-toggle" x-ref="menu" :aria-controls="$id('primary-nav')" :aria-expanded="mobileOpen" @click="toggleMobile()">${icon('menu')}<span>Menu</span></button>
     <nav class="nav-links" aria-label="VisitMT primary" :id="$id('primary-nav')">
       <a class="nav-resident" href="${mt}/montana">Montanans</a>
@@ -191,15 +192,18 @@ export function renderHeader({ openMenu = '' } = {}) {
 </header>`;
 }
 
-export function renderFooter() {
+const footerNewsletter = {eyebrow:'Newsletter',title:'Get Montana in your inbox',description:'Seasonal itineraries, upcoming events and planning tips from Visit Montana.',button:'Subscribe'};
+
+export function renderFooter({newsletter = false} = {}) {
   const columns = [[0,1], [2], [3,4], [5]];
   const group = ({title, href, links: destinations}) => `<section class="site-footer-group">
     <h2 class="site-footer-heading">${href ? link([title,href]) : escape(title)}</h2>${links(destinations)}</section>`;
   const socials = [['Facebook','https://www.facebook.com/visitmontana'],['X','https://twitter.com/visitmontana'],['YouTube','https://www.youtube.com/@visit.montana'],['Instagram','https://www.instagram.com/visitmontana/']];
-  return `<footer class="site-footer">
-  <div aria-hidden="true" class="site-footer-horizon">${picture(mt+'/images/accent-left.svg')}${picture(mt+'/images/accent-right.svg')}</div>
+  return `${newsletter ? renderNewsletter(footerNewsletter) : ''}
+<footer class="site-footer">
+  <div aria-hidden="true" class="site-footer-horizon">${picture('assets/pilot/accent-left.svg')}${picture('assets/pilot/accent-right.svg')}</div>
   <div class="site-footer-body">
-    <a class="site-footer-logo" href="${mt}/">${picture(mt+'/images/montana-logo-horizontal-black.svg','VisitMT home')}</a>
+    <a class="site-footer-logo" href="${mt}/">${picture('assets/pilot/montana-logo-horizontal-black.svg','VisitMT home')}</a>
     <div class="site-footer-identity">${link(['Contact Us',mt+'/contact-us'])}${link(['(800) 847-4868','tel:8008474868'])}
       <nav aria-label="VisitMT social media"><ul class="pilot-links">${socials.map(([label, href])=>`<li><a href="${url(href)}" aria-label="${label}">${icon(label.toLowerCase())}</a></li>`).join('')}</ul></nav>
     </div>
@@ -259,9 +263,9 @@ export function renderNewsletter(options = {}) {
   const {eyebrow='The Montana newsletter',title='News from the road',description='Get Montana stories, local events and trip ideas in your inbox.',button='Sign up'} = options;
   const action = url(options.action || '');
   const csrf = options.csrf ? `<input type="hidden" name="_token" value="${escape(options.csrf)}">` : '';
-  return `<section class="newsletter" x-data="newsletter" x-id="['name-error','email-error']"><div><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}<p>${escape(description)}</p></div>
+  return `<section class="newsletter" x-data="newsletter" x-id="['name-label','email-label','name-error','email-error']"><div><p class="pilot-kicker">${escape(eyebrow)}</p>${heading(2,title)}<p>${escape(description)}</p></div>
   <form ${action ? `action="${action}" method="post"` : 'data-demo method="dialog"'} @submit.prevent="submit($event)">
-    ${csrf}<div class="pilot-fields"><label>Name <input name="name" autocomplete="name" placeholder="Your name" required :aria-invalid="!!errors.name" :aria-describedby="errors.name ? $id('name-error') : null" @input="if (errors.name) validate($event.target)"><span class="catalog-error" :id="$id('name-error')" x-text="errors.name"></span></label><label>Email address <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required :aria-invalid="!!errors.email" :aria-describedby="errors.email ? $id('email-error') : null" @input="if (errors.email) validate($event.target)"><span class="catalog-error" :id="$id('email-error')" x-text="errors.email"></span></label></div>
+    ${csrf}<div class="pilot-fields"><label><span :id="$id('name-label')">Name</span> <input name="name" :aria-labelledby="$id('name-label')" autocomplete="name" placeholder="Your name" required :aria-invalid="!!errors.name" :aria-describedby="errors.name ? $id('name-error') : null" @input="if (errors.name) validate($event.target)"><span class="catalog-error" :id="$id('name-error')" x-text="errors.name"></span></label><label><span :id="$id('email-label')">Email address</span> <input name="email" :aria-labelledby="$id('email-label')" type="email" autocomplete="email" placeholder="you@example.com" required :aria-invalid="!!errors.email" :aria-describedby="errors.email ? $id('email-error') : null" @input="if (errors.email) validate($event.target)"><span class="catalog-error" :id="$id('email-error')" x-text="errors.email"></span></label></div>
     <button class="button -primary -white -with-icon" type="submit" :disabled="busy">${escape(button)} ${icon('arrow')}</button>
     <p role="status" aria-live="polite" x-text="status"></p>
   </form></section>`;
@@ -334,7 +338,7 @@ function record(item, isEvent) {
   const categoryKey = Object.hasOwn(eventCategories, item.category) ? item.category
     : Object.keys(eventCategories).find(key => eventCategories[key] === item.category) || 'default';
   const card = isEvent ? renderEventCard({...item, category:categoryKey, categoryLabel:item.categoryLabel || eventCategories[categoryKey]}) : directoryCard({...item, address:item.address || item.city,categories:item.categories || [item.category].filter(Boolean)});
-  return `<li ${attrs}>${isEvent ? card : `<div x-show="view === 'grid'">${card}</div>${panel}`}</li>`;
+  return `<li ${attrs}>${isEvent ? card : `<div class="catalog-card" x-show="view === 'grid'">${card}</div>${panel}`}</li>`;
 }
 
 function townFilters() {
@@ -349,7 +353,7 @@ function catalogView({items, pageSize, showFilters, today, isEvent, mapBounds, t
   const label = isEvent ? 'Montana events' : 'Business directory';
   const safeBounds = Array.isArray(mapBounds) && mapBounds.length === 4 && mapBounds.every(Number.isFinite) ? mapBounds : [-116.05,44.35,-104.02,49.0];
   const mapSrc = 'https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(safeBounds.join(','))+'&layer=mapnik';
-  const mapView = isEvent || town ? '' : `<div class="catalog-view needs-alpine" role="group" aria-label="Directory view"><button class="button -pilot" type="button" :aria-pressed="view === 'grid'" @click="view = 'grid'">Grid</button><button class="button -pilot" type="button" :aria-pressed="view === 'map'" @click="view = 'map'">Map</button></div>`;
+  const mapView = isEvent || town ? '' : `<div class="catalog-view needs-alpine" role="group" aria-label="Directory view"><button class="button -pilot" type="button" :aria-pressed="view === 'grid'" @click="setView('grid')">Grid</button><button class="button -pilot" type="button" :aria-pressed="view === 'map'" @click="setView('map')">Map</button></div>`;
   const embed = isEvent || town ? '' : `<template x-if="view === 'map' && matches.length"><div class="catalog-map"><iframe title="Directory area map" loading="lazy" src="${url(mapSrc)}"></iframe><p>Open an individual result on the map using the list below.</p></div></template>`;
   return `<section class="catalog ${isEvent ? '-events' : ''}" aria-label="${label}" x-data="catalog" data-unit="${unit}" data-page-size="${Math.max(1, Number(pageSize) || 6)}"${today ? ` data-today="${escape(today)}"` : ''}>
   ${showFilters ? (town ? townFilters() : catalogFilters(items,isEvent)) : ''}
@@ -386,21 +390,28 @@ const recipes = {
   'newsletter-signup': '.newsletter-block .newsletter {\n  .-instate-light-bg();\n  .-padding-20();\n}',
   'editorial-introduction': '.trip-introduction .pilot-kicker {\n  .-caps();\n  .-space-1();\n  .-sapphire-green();\n}'
 };
+const bladeSources = {
+  'site-header': ['common/header'],
+  'site-footer': ['common/footer'],
+  'newsletter-signup': ['common/newsletter-signup'],
+};
 const moduleEntry = (id,title,figma,selector,description,usage,html,less) => ({
-  id,title,figma,group:'Pilot modules',description,usage,html,
+  id,title,figma,group:'Existing site patterns',description,usage,html,
+  sources: bladeSources[id]?.map(name => 'resources/views/components/' + name + '.blade.php'),
   less:less || recipes[id] || `.trip-page ${selector} {\n  .-margin-bottom();\n}`
 });
 export const pilot = [
   moduleEntry('site-header','Site header','3:1465','.site-header','The current VisitMT masthead with a resident link, four primary disclosures, search and More.','Pair with the page skip link and main landmark. The compact menu follows container width. Escape closes the open panel and restores focus.',renderHeader()),
   moduleEntry('mega-menu','Mega menu','3:1514','.mega','An editorial navigation panel with linked photo tiles and current calendar destinations.','The header supplies the native details disclosure. Render its panel with Things To Do, Where To Stay, Plan Your Trip or Montana Stories.',renderHeader({ openMenu: 'Things To Do' })),
-  moduleEntry('site-footer','Site footer','3:1577','.site-footer','Public VisitMT sections, visitor resources, contact, social and legal links.','Use one footer landmark at the end of the page. The directory stacks into a single column at narrow widths.',renderFooter()),
+  moduleEntry('site-footer','Site footer','3:1577','.site-footer','Newsletter signup, public VisitMT sections, visitor resources, contact, social and legal links.','Use one footer landmark at the end of the page. The directory stacks into a single column at narrow widths.',renderFooter({newsletter:true})),
   moduleEntry('campaign-hero','Campaign hero','3:1600','.feature.-campaign','An editorial headline and call to action beside a full-bleed photograph.','Choose an h1 for the main page title or h2 for a campaign module. Supply meaningful alt text when the image communicates extra information.',renderCampaignHero()),
   moduleEntry('editorial-highlight','Editorial highlight','3:1623','.feature.-highlight','A photo and a story from a Montana community, with one direct action.','Use the headline for the story and the action label for the destination. Preserve the reading order when the panel stacks.',renderEditorialHighlight()),
   moduleEntry('story-collection','Story collection','3:1734','.story-collection','A short collection of linked stories drawn from the Pilot editorial feed.','Every tile has one link with a descriptive title. Use empty image alt text when the neighboring text supplies the full link purpose.',renderStoryCollection()),
   moduleEntry('directory-filters','Directory filters','3:1788','.catalog-filters','Search the Hot Springs directory by keyword, type and region.','The filter and results modules share a catalog root. Search applies the selected criteria and announces the count. Clear restores the original records.',renderDirectory({previewFilters:true})),
-  moduleEntry('directory-results','Directory results','3:1991','.catalog-results','A result count, directory cards, a map with linked text alternatives and a load-more control.','Provide the area bounds and each verified coordinate or address from Pilot. Results remain readable without JavaScript. New rows receive focus after Load more.',renderDirectory({showFilters:false})),
+  moduleEntry('directory-results','Directory results','3:1991','.catalog-results','A result count, directory cards, a map with linked text alternatives and a load-more control.','Provide the area bounds and each verified coordinate or address from Pilot. Cards match the tallest card in their row. Results remain readable without JavaScript. New rows receive focus after Load more.',renderDirectory({showFilters:false})),
   moduleEntry('events-search','Events search','3:2042','.catalog.-events','Featured events, three date presets and an inline filter panel above the current calendar card pattern.','Filter by keyword, city, category or inclusive date range. The example calendar is anchored to Dec. 2, 2026. New Pilot records default to the current Montana date.',renderEvents({previewFilters:true})),
-  moduleEntry('newsletter-signup','Newsletter signup','3:2089','.newsletter','A labeled signup form with native validation and an announced response.','The docs validate locally. For a real signup supply your same-origin action and CSRF token. The endpoint must return success only after processing the request.',renderNewsletter()),
+  moduleEntry('newsletter-signup','Newsletter signup','3:2089','.newsletter','A labeled signup form with native validation and an announced response.','The docs validate locally. For a real signup supply your same-origin action and CSRF token. The endpoint must return success only after processing the request.',renderNewsletter(footerNewsletter)),
   moduleEntry('editorial-introduction','Editorial introduction','3:2112','.editorial-intro','A section title, a short introduction and a related destination link.','Set the heading level to fit the page hierarchy. Use an action label that names the destination.',renderEditorialIntro()),
-  moduleEntry('quick-contact-bar','Quick contact bar','35:4428','.quick-contact','Guidebook, phone and contact actions for the edge of a VisitMT page.','For a persistent dock, place the scrollable main and the bar in a dock-layout wrapper. At short heights the document flows normally. Verify focus and zoom at 320 CSS pixels.',renderContact(),'.visitor-help {\n  .-flex-center();\n  .-padding-horizontal();\n}')
+  moduleEntry('quick-contact-bar','Quick contact bar','35:4428','.quick-contact','Guidebook, phone and contact actions for the edge of a VisitMT page.','For a persistent dock, place the scrollable main and the bar in a dock-layout wrapper. At short heights the document flows normally. Verify focus and zoom at 320 CSS pixels.',renderContact(),'.visitor-help {\n  .-flex-center();\n  .-padding-horizontal();\n}'),
+  ...buildPilotLibrary({renderHeader, renderFooter: () => renderFooter({newsletter:true}), renderNewsletter, renderDirectory, renderEvents, directoryFixtures})
 ];

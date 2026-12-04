@@ -1,0 +1,15 @@
+.pilot-tile {
+  .pilot-photo-overlay();
+  img { .pilot-overlay-image(); }
+  &:focus-visible { .focus-ring(); }
+  aspect-ratio: 4 / 3;
+  align-items: end;
+  text-decoration: none;
+  span {
+    .-serif();
+    font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+    line-height: 1.1;
+    .-padding-15();
+  }
+  &:hover, &:focus-visible { .-white(); text-decoration: underline; }
+}

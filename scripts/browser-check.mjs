@@ -266,6 +266,18 @@ async function checkPilotViews(page, goto) {
       await page.waitForFunction(() => document.querySelectorAll('details.nav-item[open]').length === 1);
     }
     await goto(page, 'previews/pilot-directory-results.html');
+    const cards = page.locator('.catalog-card .card:visible');
+    const measureCards = () => cards.evaluateAll(elements => elements.map(element => {
+      const card = element.getBoundingClientRect();
+      const action = element.querySelector('.button').getBoundingClientRect();
+      return { top: Math.round(card.top), height: Math.round(card.height), action: Math.round(action.bottom) };
+    }));
+    assert.equal(await cards.count(), 3);
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('.catalog-card img'))
+      .filter(image => image.getClientRects().length).every(image => image.complete));
+    const bounds = await measureCards();
+    if (width === 1280) assert.deepEqual(bounds, Array(3).fill(bounds[0]));
+    else assert.equal(new Set(bounds.map(card => card.top)).size, bounds.length);
     await page.getByRole('button', { name: 'Map', exact: true }).click();
     await page.locator('.module-grid.-list').waitFor();
     assert.ok(await page.locator('.catalog-map iframe').isVisible());
@@ -281,6 +293,68 @@ async function checkPilotViews(page, goto) {
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
     }
   }
+}
+
+
+async function checkBodyCopy(page, goto) {
+  for (const [width, expected] of [[320, 17], [1280, 18]]) {
+    await page.setViewportSize({ width, height: 800 });
+    await goto(page, 'previews/travel-rich-text.html');
+    const copy = page.locator('.rich');
+    assert.equal(await styleValue(page.locator('body'), 'lineHeight'), '26px');
+    assert.equal(await styleValue(copy, 'fontSize'), expected + 'px');
+    assert.equal(await styleValue(copy.locator('ul'), 'listStyleType'), 'disc');
+  }
+}
+
+async function checkPilotRemediation(page, goto) {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await goto(page, 'previews/pilot-quick-contact-bar.html');
+  await page.getByRole('link', { name: 'Contact Us' }).waitFor();
+
+  await goto(page, 'previews/pilot-address-fields.html');
+  const city = page.getByRole('textbox', { name: 'City', exact: true });
+  const country = page.getByRole('combobox', { name: 'Country', exact: true });
+  for (const control of [city, country]) {
+    assert.equal(await styleValue(control, 'minHeight'), '48px');
+    assert.equal(await styleValue(control, 'borderRadius'), '8px');
+  }
+  await page.getByRole('button', { name: 'Check address fields' }).click();
+  assert.equal(await city.getAttribute('aria-invalid'), 'true');
+  assert.ok(await city.evaluate(element => document.activeElement === element));
+  await country.selectOption('CA');
+  await page.getByRole('combobox', { name: 'Province' }).waitFor();
+  await page.getByRole('textbox', { name: 'Postal code' }).waitFor();
+
+  await goto(page, 'previews/pilot-tile-slider.html');
+  const previous = page.getByRole('button', { name: 'Previous', exact: true });
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  assert.equal(await previous.getAttribute('aria-disabled'), 'true');
+  assert.equal(await next.getAttribute('aria-controls'), await page.locator('.pilot-track').getAttribute('id'));
+  await next.click();
+  await page.waitForFunction(() => document.querySelector('.pilot-track').scrollLeft > 0);
+  assert.notEqual(await previous.getAttribute('aria-disabled'), 'true');
+
+  await goto(page, 'previews/pilot-navigation-cards.html');
+  await page.getByRole('button', { name: 'Page 2' }).press('Enter');
+  await page.getByRole('status').filter({ hasText: 'Page 2 of 2. One destination.' }).waitFor();
+
+  await goto(page, 'previews/pilot-shot-show.html');
+  const anchors = await page.locator('#doc-specimen a[href^="#"]').evaluateAll(links =>
+    links.map(link => ({ hash: link.hash, exists: Boolean(document.getElementById(link.hash.slice(1))) })));
+  assert.equal(anchors.length, 2);
+  assert.ok(anchors.every(anchor => anchor.exists));
+  assert.equal(anchors[0].hash, anchors[1].hash);
+
+  await goto(page, 'previews/pilot-ch-hero.html');
+  const open = page.getByRole('button', { name: 'Play Montana footage' });
+  await open.click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByText('Read the video description').click();
+  await dialog.getByText(/An aerial view/).waitFor();
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.ok(await open.evaluate(element => element === document.activeElement));
 }
 
 const require = createRequire(import.meta.url);
@@ -394,6 +468,24 @@ try {
   await page.getByRole('button', { name: 'Remove Symes Hot Springs' }).click();
   await page.getByRole('button', { name: /Save .*to trip/i, pressed: false }).waitFor();
 
+  await goto(page, 'previews/controls-multiselect-field.html');
+  const multiselect = page.getByRole('combobox', { name: 'Search activities' });
+  await multiselect.fill('fish');
+  await multiselect.press('ArrowDown');
+  assert.equal(await multiselect.getAttribute('aria-activedescendant'),
+    await page.getByRole('option', { name: 'Fishing' }).getAttribute('id'));
+  await multiselect.press('Enter');
+  await page.getByRole('button', { name: 'Remove Fishing' }).waitFor();
+  await multiselect.fill('camp');
+  await page.getByRole('option', { name: 'Camping' }).click();
+  const selection = page.locator('.multiselect.-combobox input[type="hidden"]');
+  assert.deepEqual(await selection.evaluateAll(fields => fields.map(field => [field.name, field.value])),
+    [['activities[]', 'fishing'], ['activities[]', 'camping']]);
+  await multiselect.press('Escape');
+  assert.equal(await multiselect.getAttribute('aria-expanded'), 'false');
+  await page.getByRole('button', { name: 'Remove Fishing' }).click();
+  assert.equal(await selection.inputValue(), 'camping');
+
   await goto(page, 'previews/controls-search-suggestions.html');
   const combo = page.getByRole('combobox');
   await combo.fill('Fort');
@@ -422,6 +514,8 @@ try {
   await checkControlIcons(page, goto);
   await checkCardsAndAccents(page, goto);
   await checkPilotViews(page, goto);
+  await checkPilotRemediation(page, goto);
+  await checkBodyCopy(page, goto);
 
   const directories = ['guides','utilities','collections','components','previews'];
   const sections = await Promise.all(directories.map(async directory => {
