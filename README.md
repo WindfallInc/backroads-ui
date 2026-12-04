@@ -24,7 +24,7 @@ For grids, colors, typography helpers, spacing and focus styles, include only `d
 
 ## Use the distribution
 
-Copy `dist/css`, `dist/js` and `dist/assets` to your site together. Include the compiled stylesheet and the deferred standalone bundle once.
+Copy `dist/css`, `dist/js` and `dist/assets` to your site together. Both stylesheets load Montana Sans and Montana Serif from `dist/assets/fonts`. Include the compiled stylesheet and the deferred standalone bundle once.
 
 ```html
 <link rel="stylesheet" href="/backroads/css/app.css">

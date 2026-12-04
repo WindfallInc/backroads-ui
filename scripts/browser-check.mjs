@@ -7,6 +7,21 @@ import { serveDocs } from './serve.mjs';
 const iconManifest = JSON.parse(await readFile(new URL('../src/icons/montana-icons.json', import.meta.url), 'utf8'));
 const iconCodes = new Map(iconManifest.groups.flatMap(group => group.icons.map(icon => [icon.name, parseInt(icon.codepoint, 16)])));
 
+async function checkMontanaWebfonts(page, goto) {
+  for (const path of ['guides/color.html', 'examples/first-page.html', 'previews/utility-typography.html']) {
+    await goto(page, path);
+    for (const [family, range] of [['Montana Sans Variable', '100 1000'], ['Montana Serif Variable', '400 700']]) {
+      for (const style of ['normal', 'italic']) {
+        const loaded = await page.evaluate(async ({ family, style, range }) => {
+          const faces = await document.fonts.load(`${style} 600 24px "${family}"`);
+          return faces.some(face => face.status === 'loaded' && face.style === style && face.weight === range);
+        }, { family, style, range });
+        assert.ok(loaded, `${family} ${style} did not load on ${path}`);
+      }
+    }
+  }
+}
+
 async function checkIcon(locator, name, pseudo = '::before') {
   const character = String.fromCodePoint(iconCodes.get(name));
   const result = await locator.evaluate(async (node, { glyph, pseudo }) => {
@@ -398,6 +413,7 @@ try {
   await clear.click();
   assert.ok(await catalog.locator('.catalog-results > .module-grid > li:not([hidden])').count() > 0);
 
+  await checkMontanaWebfonts(page, goto);
   await checkButtonVariants(page, goto);
   await checkLinkUnderlines(page, goto);
   await checkMauiPreviews(page, goto);
@@ -439,7 +455,7 @@ try {
     await p.close();
   }));
   if (issues.length) throw new Error([...new Set(issues)].join('\n'));
-  console.log('Tested icons, modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
+  console.log('Tested webfonts, icons, modifier combinations, toast actions, side accents, Pilot views, keyboard navigation, filtering and ' + names.length + ' views at 320px and 1280px.');
 } finally {
   server.close();
   server.closeAllConnections();

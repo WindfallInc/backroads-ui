@@ -53,6 +53,6 @@ export function foundationSamples(color, e) {
       <dd class="doc-type-sample -${family}" style="--type-size:${size / 16}rem;--type-leading:${leading / size};--type-weight:${weight}">${e(example)}</dd>
     </div>`).join('')}
   </dl>
-  <p class="doc-font-note">The specimens use the project’s fallback fonts when licensed Montana webfonts are unavailable. The labels show the Figma sizes and line heights.</p>
+  <p class="doc-font-note">Montana Sans supports weights 100–1000 and Montana Serif supports weights 400–700. Both are available in upright and italic.</p>
 </section>`;
 }

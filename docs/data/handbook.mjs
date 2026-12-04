@@ -121,10 +121,10 @@ ${mauiExamples.hover.html}`)+
             section('Choose a primitive or a role',table(['Token','Use it when'],[
                 ['<code>@big-sky-blue-500</code>','You need a specific brand shade. See the <a href="../utilities/colors.html">color matrix</a>.'],
                 ['<code>@primary</code> or <code>@paper</code>','A component should follow a project theme role. Backroads resolves these aliases in <code>options.less</code>.'],
-                ['<code>--font-sans</code> or <code>--font-serif</code>','A host that supplies licensed webfonts needs to change the default font stack.']
+                ['<code>--font-sans</code> or <code>--font-serif</code>','Override the supplied Montana font stacks for a host theme.']
             ]))+
-            section('Set font stacks at the host',
-                '<p>Define your licensed <code>@font-face</code> sources in the host and override the CSS variables after Backroads. Fallback fonts keep the page readable before the fonts arrive. The <a href="../guides/color.html#typography">type specimens</a> show the design scale.</p>'+
+            section('Use the Montana webfonts',
+                '<p>Both stylesheets load Montana Sans and Montana Serif from <code>assets/fonts/</code>. Keep that directory alongside <code>css/</code> when copying the distribution. The <a href="../guides/color.html#typography">type specimens</a> show the design scale. To change the font stacks, set the corresponding CSS variables after Backroads.</p>'+
                 code('CSS',`:root {
   --font-sans: "Montana Sans Variable", Arial, sans-serif;
   --font-serif: "Montana Serif Variable", Georgia, serif;
