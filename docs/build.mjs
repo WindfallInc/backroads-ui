@@ -154,7 +154,7 @@ ${app ? `<link rel="stylesheet" href="${root}css/${app === 'utilities' ? 'utilit
 ${preview ? `<link rel="stylesheet" href="${root}docs/preview.css"><script defer src="${root}docs/preview.js"></script>`:''}
 ${app === 'utilities' ? '' : `<script defer src="${root}js/backroads.js"></script>`}</head>`;
 }
-function doc(file, title, description, contents, section = '', { isHome = false, appearance = '' } = {}) {
+function doc(file, title, description, contents, section = '', { isHome = false } = {}) {
     const root = rootFrom(file);
     const nav = sidebar(file);
     return head(title, description, root) + `
@@ -162,7 +162,7 @@ function doc(file, title, description, contents, section = '', { isHome = false,
 <a class="doc-skip" href="#main-content">Skip to content</a>
 <header class="doc-top"><div class="doc-top-inner"><a class="doc-wordmark" href="${root}index.html" aria-label="Backroads UI home">Backroads <span>UI</span></a><span class="doc-top-section">VisitMT</span><div class="doc-top-actions"><button type="button" class="doc-search-trigger doc-js-only" @click="showSearch">${icon('search')} Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><a class="doc-source" href="${repoSource}">GitHub</a></div></div></header>
 <div class="doc-layout"><aside class="doc-rail"><details class="doc-mobile-nav"><summary>Documentation menu</summary>${nav}</details><div class="doc-desktop-nav">${nav}</div></aside>
-<main class="doc-main${isHome?' doc-home':''}${appearance ? ' doc-' + e(appearance) : ''}" id="main-content" tabindex="-1">${isHome?'':`<div class="doc-crumb"><a href="${root}index.html">Backroads UI</a><span aria-hidden="true">/</span><span>${e(section||'Guide')}</span></div><header class="doc-heading"><h1>${e(title)}</h1></header>`}${contents}</main></div>
+<main class="doc-main${isHome?' doc-home':''}" id="main-content" tabindex="-1">${isHome?'':`<div class="doc-crumb"><a href="${root}index.html">Backroads UI</a><span aria-hidden="true">/</span><span>${e(section||'Guide')}</span></div><header class="doc-heading"><h1>${e(title)}</h1></header>`}${contents}</main></div>
 <footer class="doc-footer"><span>Backroads UI · VisitMT</span><a href="${repoSource}">Source on GitHub</a><a href="${figma}">Design library</a></footer>${search()}</body></html>`;
 }
 async function emit(file, html) {
@@ -220,7 +220,7 @@ function guideContents(guide, next) {
         sections.push({ title, id });
         return `<section id="${e(id)}"><h2>${title}</h2>`;
     });
-    return (guide.appearance === 'foundations' ? '' : jumpLinks(sections, 'On this page')) + content +
+    return jumpLinks(sections, 'On this page') + content +
         (next ? `<nav class="doc-next" aria-label="Next guide"><a href="../${guidePath(next)}">Next: ${e(next.title)}</a></nav>` : '');
 }
 function cssSummary(item) {
@@ -285,7 +285,7 @@ for (const group of guideGroups) {
     for (const [i,g] of group.items.entries()) {
         const url=guidePath(g);
         const next = group.items[i + 1];
-        await emit(url,doc(url,g.title,g.description,guideContents(g,next),g.appearance === 'foundations' ? 'Foundations' : group.title,{appearance:g.appearance}));
+        await emit(url,doc(url,g.title,g.description,guideContents(g,next),group.title));
         index(g.title,url,group.title,[g.description,g.keywords].filter(Boolean).join(' '));
     }
 }

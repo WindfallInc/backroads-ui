@@ -1,3 +1,5 @@
+import { colorUtilitySample } from './color-reference.mjs';
+
 const colorRoles = [
     ['In-state light background', 'paper'],
     ['Ink · Gray 900', 'ink'],
@@ -34,25 +36,21 @@ const toHex = value => '#' + (value.length === 4
     ? [...value.slice(1)].map(channel => channel.repeat(2)).join('')
     : value.slice(1)).toUpperCase();
 
-function swatch(label, color, e, outlined = false) {
+function swatch(label, color, e) {
     const hex = toHex(color);
-    return `<li class="doc-swatch${outlined ? ' -outlined' : ''}"><span class="doc-swatch-sample" style="--swatch:${hex}" aria-hidden="true"></span><strong>${e(label)}</strong><span class="doc-swatch-value">${hex}</span></li>`;
+    return `<li class="doc-swatch">${colorUtilitySample(hex,e)}<strong>${e(label)}</strong><span class="doc-swatch-value">${hex}</span></li>`;
 }
 
-export function foundationSamples(color, e) {
-    return `
-<section id="color-roles" aria-labelledby="color-roles-title">
-  <h2 class="doc-sr" id="color-roles-title">Color roles</h2>
-  <ul class="doc-swatches -roles" role="list">${colorRoles.map(([label, token]) => swatch(label, color(token), e, token === 'paper' || token === 'white')).join('')}</ul>
-</section>
-<section class="doc-type" id="typography" aria-labelledby="typography-title">
-  <h2 id="typography-title">Typography</h2>
+export function foundationSamples({ color, e, section, figmaUrl }) {
+    return section('Color roles', `
+  <ul class="doc-swatches" role="list">${colorRoles.map(([label, token]) => swatch(label, color(token), e)).join('')}</ul>
+  <p><a href="${e(figmaUrl)}">View Foundations in Figma</a></p>`, 'color-roles')+
+        section('Typography', `
   <dl class="doc-type-scale">${typeScale.map(([label, family, weight, size, leading, example]) => `
     <div class="doc-type-style">
       <dt><span>${label}</span><small>${size} / ${leading} px</small></dt>
       <dd class="doc-type-sample -${family}" style="--type-size:${size / 16}rem;--type-leading:${leading / size};--type-weight:${weight}">${e(example)}</dd>
     </div>`).join('')}
   </dl>
-  <p class="doc-font-note">Montana Sans supports weights 100–1000 and Montana Serif supports weights 400–700. Both are available in upright and italic.</p>
-</section>`;
+  <p class="doc-font-note">Montana Sans supports weights 100–1000 and Montana Serif supports weights 400–700. Both are available in upright and italic.</p>`, 'typography');
 }

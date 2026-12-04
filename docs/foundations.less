@@ -1,55 +1,10 @@
-.doc-foundations {
-  @import (reference) "../src/less/options";
-
-  --doc-type-serif: @font-serif;
-  --doc-type-sans: @font-sans;
-  --doc-type-mono: @font-mono;
-  --doc-foundation-accent: @rust;
-  --doc-foundation-line: @line;
-  --doc-foundation-muted: @muted;
-  background: @paper;
-  color: @ink;
-
-  .doc-crumb {
-    color: @rust;
-    font: 400 .6875rem/1rem var(--doc-type-mono);
-    letter-spacing: .03em;
-    text-transform: uppercase;
-
-    a { color: inherit; }
-  }
-
-  .doc-heading {
-    margin: 1.65rem 0 1.25rem;
-
-    h1 {
-      font: 400 clamp(2.5rem, 5vw, 3.75rem)/1.067 var(--doc-type-serif);
-      letter-spacing: 0;
-    }
-  }
-}
-
-.doc-foundation-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1.15rem;
-  margin: 0 0 2rem;
-  font: 400 1rem/1.5 var(--doc-type-sans);
-
-  a { color: var(--doc-foundation-accent); }
-}
-
-.doc-foundations .doc-swatches {
+.doc-prose .doc-swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
-  gap: .75rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem clamp(.8rem, 1.6vw, 1.375rem);
+  margin: 0 0 1rem;
   padding: 0;
   list-style: none;
-}
-
-.doc-swatches.-roles {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2rem clamp(.8rem, 1.6vw, 1.375rem);
 }
 
 .doc-swatches .doc-swatch {
@@ -58,43 +13,19 @@
   gap: .4rem;
   margin: 0;
   min-width: 0;
-  font: 700 .8125rem/1.0625rem var(--doc-type-sans);
+  font: 650 .88rem/1.35 @sans;
 
   strong { font-weight: inherit; }
+  .doc-color-sample { height: 3.875rem; }
 }
-
-.doc-swatch-sample {
-  display: block;
-  height: 3.875rem;
-  background: var(--swatch);
-}
-
-.doc-swatch.-outlined .doc-swatch-sample { border: 1px solid var(--doc-foundation-line); }
 
 .doc-swatch-value {
-  font: 400 .6875rem/1rem var(--doc-type-mono);
-  letter-spacing: .03em;
-  color: var(--doc-foundation-muted);
-}
-
-.doc-foundations .doc-type {
-  container-type: inline-size;
-  margin: 2rem 0 3rem;
-  padding: 2rem 0 0;
-  border-top: 1px solid var(--doc-foundation-line);
-
-  h2 {
-    margin: 0 0 1.65rem;
-    color: var(--doc-foundation-accent);
-    font: 400 .6875rem/1rem var(--doc-type-mono);
-    letter-spacing: .03em;
-    text-transform: uppercase;
-  }
+  font: 400 .75rem/1.4 @mono;
+  color: @muted;
 }
 
 .doc-type-scale {
-  display: grid;
-  gap: 1.75rem;
+  container-type: inline-size;
   margin: 0;
 }
 
@@ -103,18 +34,17 @@
   grid-template-columns: min(20%, 12.5rem) minmax(0, 1fr);
   align-items: center;
   gap: 1.25rem;
+  border-block-start: 1px solid @line-warm;
+  padding-block: 1rem;
 
   dt { display: grid; gap: .15rem; }
-  dt span {
-    font: 400 .6875rem/1rem var(--doc-type-mono);
-    letter-spacing: .03em;
-    color: var(--doc-foundation-accent);
-    text-transform: uppercase;
-  }
-  dt small { font: 500 .75rem/1.0625rem var(--doc-type-sans); color: var(--doc-foundation-muted); }
+  dt span { font: 650 .88rem/1.35 @sans; color: @navy; }
+  dt small { font: 400 .75rem/1.4 @mono; color: @muted; }
 }
 
 .doc-type-sample {
+  @import (reference) "../src/less/options";
+
   min-width: 0;
   margin: 0;
   overflow-wrap: anywhere;
@@ -123,24 +53,23 @@
   line-height: var(--type-leading);
   font-weight: var(--type-weight);
 
-  &.-serif { font-family: var(--doc-type-serif); }
-  &.-sans { font-family: var(--doc-type-sans); }
-  &.-mono { font-family: var(--doc-type-mono); letter-spacing: .03em; white-space: pre-wrap; }
+  &.-serif { font-family: @font-serif; }
+  &.-sans { font-family: @font-sans; }
+  &.-mono { font-family: @font-mono; letter-spacing: .03em; white-space: pre-wrap; }
 }
 
 .doc-font-note {
-  margin-top: 1.75rem;
-  color: var(--doc-foundation-muted);
+  margin-top: .75rem;
+  color: @muted;
   font-size: .875rem;
 }
 
 @media (max-width: 950px) {
-  .doc-swatches.-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .doc-prose .doc-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 500px) {
-  .doc-swatches.-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
+  .doc-prose .doc-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doc-type-style { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
   .doc-type-style dt { display: flex; gap: .55rem; align-items: baseline; }
-  .doc-type-scale { gap: 1.25rem; }
 }

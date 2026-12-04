@@ -98,9 +98,8 @@ Alpine.start();`))+
             section('Install in Figma',`<p>Install or replace the desktop font, then reopen Figma. Select <strong>Montana Icons → Regular</strong> for a text layer and paste a glyph from the catalog. Use 24 px to match the Interface symbols grid.</p><p><a href="../assets/fonts/montana-icons.ttf" download>Download TTF</a> · <a href="../assets/fonts/montana-icons.woff2" download>Download WOFF2</a> · <a href="${f('189-32')}">Figma glyph catalog</a> · <a href="${f('131-235')}">Source vectors</a></p>`)+
             section('Glyph catalog',iconGallery(e)+'<p>The social outlines use <a href="https://github.com/tabler/tabler-icons/tree/v3.46.0">Tabler Icons</a> artwork. <a href="../js/licenses/tabler-icons.txt">MIT license</a>.</p>')
         },
-        {id:'color',title:'Color and type',description:'Montana Serif leads the story. Montana Sans handles the work of planning a trip.',appearance:'foundations',keywords:'typography type scale swatches shades nested corners',content:
-            `<nav class="doc-foundation-links" aria-label="Foundations references"><a href="#brand-palette">All shades</a><a href="#typography">Typography</a><a href="../guides/accessibility.html">WCAG 2.2 AA guide</a><a href="${f('77-4648')}">Color and focus</a><a href="${f('5-26')}">View in Figma</a></nav>`+
-            foundationSamples(color,e)+
+        {id:'color',title:'Color and type',description:'Backroads color roles, brand palette and typography specimens.',keywords:'typography type scale swatches shades nested corners',content:
+            foundationSamples({ color, e, section, figmaUrl: f('5-26') })+
             section('Brand palette',colorMatrix(palette,e,family => `../utilities/${family}-shades.html`),'brand-palette')+
             section('Readability on real surfaces','<p>Normal text needs a 4.5:1 contrast ratio against its background. Large text uses 3:1. Required control boundaries and visual states generally use 3:1 against adjacent colors. Choose pairs based on their measured contrast. A palette shade alone cannot establish a pass.</p>'+code('LESS',`.event-category {
   background: @treasure-state-gold-500;
@@ -109,7 +108,7 @@ Alpine.start();`))+
 
 .event-category:focus-visible {
   .focus-ring();
-}`)+`<p><a href="${f('77-4648')}">Figma color and focus pairings</a></p>`)+
+}`)+`<p><a href="./accessibility.html">WCAG 2.2 AA guide</a> · <a href="${f('77-4648')}">Figma color and focus pairings</a></p>`)+
             section('Nest rounded surfaces','<p>Subtract the inset between the outer and inner edges from the outer radius. An outer radius of 20 px and an 8 px inset gives the child a 12 px radius. Include a parent border in the inset when measuring from its outer edge.</p>'+code('LESS',`.lodging-photo {
   padding: 8px;
   border-radius: 20px;
