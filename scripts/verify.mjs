@@ -7,7 +7,6 @@ import less from 'less';
 import { controls } from '../docs/data/controls.mjs';
 import { travel } from '../docs/data/travel.mjs';
 import { pilot } from '../docs/data/pilot.mjs';
-import { pages } from '../docs/data/pages.mjs';
 import { utilities } from '../docs/data/utilities.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -40,8 +39,6 @@ for (const [group, entries] of Object.entries({ controls, travel, pilot })) {
     }
   }
 }
-assert.equal(new Set(pages.map(p => p.id)).size, 7, 'Expected seven VisitMT page patterns');
-for (const page of pages) await access(path.join(dist, 'examples', page.id + '.html'));
 assert.ok(utilities.length > 0);
 for (const item of utilities) {
   assert.ok(item.html && (item.css || item.less), 'Missing utility reference for ' + item.name);
@@ -80,6 +77,9 @@ async function files(rel = '') {
 }
 
 const inventory = new Set(await files());
+assert.ok([...inventory].every(name => !/^(examples|patterns)\//.test(name)), 'Retired page routes remain in the distribution');
+const searchIndex = await readFile(path.join(dist, 'docs/search-index.js'), 'utf8');
+assert.doesNotMatch(searchIndex, /"url":"(?:examples|patterns)\//, 'Retired page routes remain in search');
 for (const match of css.matchAll(/url\(\s*["']?([^"'()\s]*assets\/[^"'()\s]+)/g)) {
   const target = new URL(match[1], origin + base + 'css/app.css');
   if (target.origin !== origin) continue;
@@ -97,7 +97,7 @@ for (const filename of [...inventory].filter(n => n.endsWith('.html'))) {
     if (tag === 'img' && /(?:^|\/)assets\/controls\//.test(attrs.src ?? '')) {
       errors.push(filename + ' uses a control icon image: ' + attrs.src);
     }
-    if (attrs.class && (filename.startsWith('previews/') || filename.startsWith('examples/'))) {
+    if (attrs.class && filename.startsWith('previews/')) {
       for (const name of attrs.class.split(/\s+/)) {
         if (name === 'alert' || /^[a-z][\w-]*--[a-z]/.test(name)) {
           errors.push(filename + ' uses a retired component class: ' + name);
@@ -129,4 +129,4 @@ for (const [filename, { links }] of documents) {
 }
 if (errors.length) throw new Error([...new Set(errors)].join('\n'));
 console.log(all.length + ' component records, ' + manifest.length + ' Figma families, ' + utilities.length +
-  ' utility references and ' + pages.length + ' page patterns. Compiled all component LESS examples and verified links across ' + documents.size + ' HTML files.');
+  ' utility references. Compiled all component LESS examples and verified links across ' + documents.size + ' HTML files.');

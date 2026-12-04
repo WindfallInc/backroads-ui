@@ -2,8 +2,6 @@ import { icon } from './icon-reference.mjs';
 
 // CMS-facing renderers return semantic HTML used verbatim by the documentation previews.
 // Pass text and URLs as data. Render trusted rich text separately after server-side sanitizing.
-import { activityListings } from './page-listings.mjs';
-
 const VISIT = 'https://visitmt.com';
 const photos = {
   rodeo: 'assets/travel/belt-arena-portrait.jpg',
@@ -265,7 +263,10 @@ const fort = {kind:'place',mapLocation:'Fort Benton',eyebrow:'Cities and towns',
 const park = {kind:'listing',mapLocation:'Sluice Boxes',eyebrow:'State park',title:'Sluice Boxes State Park',body:'Find a place to start your day along Belt Creek.',meta:'Belt, Montana',action:'View park details',href:links.park};
 const trip = {kind:'trip',mapLocation:'Fort Benton',eyebrow:'Road trip',title:'Three days in Central Montana',meta:'3 days',action:'See the itinerary',href:links.trip};
 const symes = {title:'Symes Hot Springs Hotel & Mineral Baths',image:photos.symes,address:'209 Wall St.\nHot Springs, MT 59845',categories:'Hot springs resort · Hotel · Restaurant',website:'http://www.symeshotsprings.com',href:links.symes};
-const bigSkyBar = {...activityListings[0], image:'assets/travel/montana-listing.png',address:'121 N Park Ave\nBroadus, MT 59317'};
+const bigSkyBar = {
+  title:'Big Sky Bar', href:VISIT+'/listing/big-sky-bar-21508', image:'assets/travel/montana-listing.png',
+  address:'121 N Park Ave\nBroadus, MT 59317', website:'https://www.facebook.com/BigSkyBar/'
+};
 const editorialPhotos = [
   {src:'assets/travel/ovando.jpg',alt:'A white clapboard museum with a covered porch.',caption:'Brand Bar Museum, Ovando'},
   {src:'assets/travel/rodeo-gate.jpg',alt:'Two mounted riders pass through the Little Belt Cowboys gate.',caption:'At the Belt rodeo'},

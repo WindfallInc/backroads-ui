@@ -1,6 +1,6 @@
 # Backroads UI
 
-VisitMT’s utility CSS and component library is a fork of [Windfall Orca](https://github.com/WindfallInc/Orca). It ships LESS source, compiled CSS and Alpine.js behaviors. The documentation runs the same distribution as the VisitMT page examples.
+VisitMT’s utility CSS and component library is a fork of [Windfall Orca](https://github.com/WindfallInc/Orca). It ships LESS source, compiled CSS and Alpine.js behaviors. The live component previews use the compiled distribution.
 
 [Documentation and live components](https://backroads-ui.ktm5411.chatgpt.site) · [Figma library](https://www.figma.com/design/LO0OKk3wyADhBLi4y05B2K/Backroads-UI)
 
@@ -90,6 +90,6 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The checks compile LESS recipes, validate documentation links and test the generated pages at 320 px and 1280 px. The guides include WCAG 2.2 Level AA criteria for acceptance in Pilot, including manual keyboard and screen reader checks with published content. The example pages use sample records and link to public VisitMT media. Connect live CMS queries, forms and service endpoints in the consuming project. Supply licensed brand webfonts through the project’s own asset pipeline.
+The checks compile LESS recipes, validate documentation links and test the generated pages at 320 px and 1280 px. The guides include WCAG 2.2 Level AA criteria for acceptance in Pilot, including manual keyboard and screen reader checks with published content. Connect live CMS queries, forms and service endpoints in the consuming project.
 
 The Pages workflow builds and checks pull requests. Successful pushes to `master` publish the site. Pull changes from the `upstream` remote when updating Orca.

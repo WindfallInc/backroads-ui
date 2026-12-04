@@ -38,7 +38,7 @@ document.addEventListener('alpine:init', () => {
             const query = key(this.query);
             const words = normalize(query).split(/\s+/).filter(Boolean);
             if (!words.length) {
-                return entries.filter(e => ['Installation','Component index','CSS utilities','Colors','Orca grid','Page examples','Accessibility'].includes(e.title));
+                return entries.filter(e => ['Installation','Component index','CSS utilities','Colors','Orca grid','Accessibility'].includes(e.title));
             }
             return entries.flatMap(entry => {
                 const names = [entry.title, ...(entry.aliases || [])];

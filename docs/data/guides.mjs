@@ -40,7 +40,7 @@ import '@windfall/backroads-ui/css';
 registerBackroads(Alpine);
 window.Alpine = Alpine;
 Alpine.start();`))+
-            section('Pick an implementation','<p>Open a <a href="../components/index.html">component reference</a> for its live behavior, HTML, LESS and Figma properties. The <a href="../patterns/index.html">page examples</a> show components composed into complete visitor tasks. See <a href="./states.html#maui">Maui class variants</a> to apply existing classes at runtime.</p>')
+            section('Pick an implementation','<p>Open a <a href="../components/index.html">component reference</a> for its live behavior, HTML, LESS and Figma properties. See <a href="./states.html#maui">Maui class variants</a> to apply existing classes at runtime.</p>')
         },
         {id:'architecture',title:'Orca architecture',description:'Follow Orca’s directory structure, modifier conventions and plugin boundaries when extending Backroads.',content:
             section('How the build fits together',table(['Source','Responsibility'],[
@@ -134,7 +134,7 @@ Alpine.start();`))+
     <p>{{ $town }}</p>
   @endif
 </article>`)+ '<p>When an editor can add several blocks to a page, keep every input ID and its label unique. Preserve source order and pass dates, labels and images as data. Keep JavaScript expressions in trusted templates.</p>')+
-            section('Connect the real service','<p>Page examples use sample listings and events. Connect live results, pagination and form submissions to your Pilot routes. Validate fields and destinations on the server, preserve input on errors and announce the final result in the page. Check the usage notes for the behavior of each demo.</p><p>Start with the <a href="../patterns/hot-springs.html">Hot Springs directory</a>, <a href="../patterns/symes-hot-springs.html">Symes listing</a> or <a href="../patterns/events.html">Events calendar</a> to see how the blocks fit together.</p>')
+            section('Connect the real service','<p>Connect live results, pagination and form submissions to your Pilot routes. Validate fields and destinations on the server, preserve input on errors and announce the final result in the page. See the <a href="../collections/pilot.html">Pilot module references</a> for behavior and markup.</p>')
         },
         {id:'accessibility',category:'Integration',title:'Accessibility',description:'Use WCAG 2.2 Level AA as the release target for each component, template and complete visitor task.',content:
             section('Check the finished journey','<p>Test the rendered page with real content at narrow and wide viewport sizes. Include every step needed to finish the task, from the first link to the final confirmation. Record the browser, assistive technology, template, result and any fix.</p>'+table(['Task','Acceptance check'],[

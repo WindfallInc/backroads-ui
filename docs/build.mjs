@@ -6,14 +6,13 @@ import { color, colorLabel, colorMatrix, colorUtilitySample, palette } from './d
 import { describeMarkup } from './data/component-reference.mjs';
 import { demoStyles, examples } from './data/examples.mjs';
 import { gaps, spans, tracks } from './data/grid-reference.mjs';
-import { firstPageMarkup, mauiExamples } from './data/handbook.mjs';
+import { mauiExamples } from './data/handbook.mjs';
 import { icon } from './data/icon-reference.mjs';
 
 import { controls } from './data/controls.mjs';
 import { travel } from './data/travel.mjs';
 import { pilot } from './data/pilot.mjs';
 import { utilities } from './data/utilities.mjs';
-import { pages } from './data/pages.mjs';
 import { makeGuides, gridMarkup } from './data/guides.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -27,8 +26,6 @@ const groups = [
     { title: 'Pilot modules', id: 'pilot', description: 'Page sections for VisitMT navigation, discovery and publishing.', items: pilot }
 ];
 const componentPath = (group, item) => `components/${group.id}-${item.id}.html`;
-const examplePath = item => `examples/${item.id}.html`;
-const patternPath = item => `patterns/${item.id}.html`;
 const guidePath = item => `guides/${item.id}.html`;
 const slug = str => String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const e = val => String(val ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -127,14 +124,12 @@ const navGroups = [
         title:category.title,
         items:category.groups.map(name=>({title:name,url:utilityUrl(name)}))
     })),
-    ...groups.map(g => ({title:g.title, url:`collections/${g.id}.html`, items:g.items.map(i=>({title:i.title, url:componentPath(g,i)}))})),
-    { title: 'Page examples', url:'patterns/index.html', items:pages.map(i=>({title:i.title,url:patternPath(i)})) }
+    ...groups.map(g => ({title:g.title, url:`collections/${g.id}.html`, items:g.items.map(i=>({title:i.title, url:componentPath(g,i)}))}))
 ];
 const topNav = [
     {title:'Overview',url:'index.html'},
     {title:'Component index',url:'components/index.html'},
-    {title:'Utility index',url:'utilities/index.html'},
-    {title:'Page examples',url:'patterns/index.html'}
+    {title:'Utility index',url:'utilities/index.html'}
 ];
 function sidebar(file) {
     const root = rootFrom(file);
@@ -253,13 +248,15 @@ function home() {
         {title:'Colors',description:'Compare swatches and find the Orca classes for each shade.',url:colorsPage}
     ];
     const total = groups.reduce((n,g)=>n+g.items.length,0);
-    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">VisitMT design system</p><h1>Backroads UI</h1><p class="doc-lead">Components, CSS utilities, and page patterns for VisitMT.com. Built with Orca, LESS, and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./components/index.html">Browse components</a><a class="doc-text-link" href="./guides/installation.html">Install Backroads UI</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption><a href="./patterns/hot-springs.html">Hot Springs, Montana</a></figcaption></figure></header>`;
+    const hero = `<header class="doc-hero"><div class="doc-hero-copy"><p class="doc-eyebrow">VisitMT design system</p><h1>Backroads UI</h1><p class="doc-lead">Components and CSS utilities for VisitMT.com. Built with Orca, LESS, and Alpine.js.</p><div class="doc-hero-actions"><a class="doc-action" href="./components/index.html">Browse components</a><a class="doc-text-link" href="./guides/installation.html">Install Backroads UI</a></div></div><figure class="doc-hero-media"><img src="${image}" width="760" height="760" alt="" fetchpriority="high"><figcaption>Hot Springs, Montana</figcaption></figure></header>`;
     const library = groups.map(g=>({title:g.title,description:g.description,count:g.items.length,url:'collections/'+g.id+'.html'}));
-    const featuredPages = pages.filter(i=>['things-to-do','events','symes-hot-springs'].includes(i.id));
     return hero + `
 <section class="doc-section"><div class="doc-section-heading"><h2>Component library</h2><a href="./components/index.html">All ${total} components</a></div>${linkList(library,'./')}</section>
-<section class="doc-section"><div class="doc-section-heading"><h2>Start building</h2></div>${itemCards(starts,'./',i=>i.url)}</section>
-<section class="doc-section"><div class="doc-section-heading"><h2>Page examples</h2><a href="./patterns/index.html">All ${pages.length} pages</a></div>${itemCards(featuredPages,'./',patternPath)}</section>`;
+<section class="doc-section"><div class="doc-section-heading"><h2>Start building</h2></div>${itemCards(starts,'./',i=>i.url)}</section>`;
+}
+// Clear retired page routes from existing local builds.
+for (const directory of ['examples', 'patterns']) {
+    await rm(path.join(dist, directory), {recursive:true, force:true});
 }
 // Remove pages generated by builds that still included the retired Alerts component.
 for (const directory of ['previews', 'components']) {
@@ -282,7 +279,6 @@ for (const { title, path: file, html } of Object.values(mauiExamples)) {
         `<body class="doc-preview-body"><main id="doc-specimen" aria-label="${e(title)} example">${html}</main>`+
         `<script defer src="${root}docs/vendor/maui.min.js"></script></body></html>`);
 }
-await emit('examples/first-page.html',firstPageMarkup.replace(/="\.\/(css|js)\//g,'="../$1/'));
 await emit('index.html',doc('index.html','Overview','The VisitMT design system built with Orca, LESS and Alpine.js.',home(),'',{isHome:true}));
 index('Overview','index.html','Backroads UI','installation introduction design system');
 for (const group of guideGroups) {
@@ -379,23 +375,5 @@ for(const [name,items] of utilityEntries){
     index(name,url,'Utility group');
     for(const i of items)index(i.name,url+'#'+i.anchor,'CSS utilities · '+name,i.description,i.aliases);
 }
-function editorialDate(iso) {
-    const date = new Date(iso+'T00:00:00Z');
-    const months = ['Jan.','Feb.','March','April','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
-    return months[date.getUTCMonth()] + ' ' + date.getUTCDate() + ', ' + date.getUTCFullYear();
-}
-const patternIndex='patterns/index.html';
-await emit(patternIndex,doc(patternIndex,'Page examples','Seven responsive VisitMT templates with full markup and standalone previews.',itemCards(pages,'../',patternPath),'Page examples'));
-index('Page examples',patternIndex,'Patterns');
-for(const item of pages) {
-    const url=patternPath(item), example=examplePath(item);
-    const standalone=head(item.title,item.description,'../',true)+`<body class="example-body">${mediaUrls(item.html,'../')}</body></html>`;
-    await emit(example,standalone);
-    const checked = item.snapshot ? editorialDate(item.snapshot) : '';
-    const citation = item.source ? `<p class="doc-source-note">${checked ? e('Source content checked '+checked)+'. ' : ''}<a href="${e(item.source)}">View source page</a></p>` : '';
-    const contents=`<div class="doc-pattern-open"><h2>Responsive page</h2><p>Open the standalone page to test its layout, keyboard order and interactions at full browser width.</p><a class="doc-action" href="../${example}">Open page example</a>${item.figma?`<a class="doc-design-link" href="${e(designURL(item.figma))}">View in Figma</a>`:''}${citation}</div><section class="doc-section"><h2>Page markup</h2><p>Paths in this document are relative to the <code>examples</code> directory inside the distribution.</p>${code('HTML document',standalone)}</section>`;
-    await emit(url,doc(url,item.title,item.description,contents,'Page examples'));
-    index(item.title,url,'Page example',item.description);
-}
 await emit('docs/search-index.js','window.BackroadsDocsIndex = '+JSON.stringify(searchItems).replaceAll('<','\\u003c')+';\n');
-console.log(`Built ${lookups.size} component references, ${utilities.length} utility entries, ${guides.length} guides and ${pages.length} page examples.`);
+console.log(`Built ${lookups.size} component references, ${utilities.length} utility entries and ${guides.length} guides.`);

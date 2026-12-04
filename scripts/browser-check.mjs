@@ -8,7 +8,7 @@ const iconManifest = JSON.parse(await readFile(new URL('../src/icons/montana-ico
 const iconCodes = new Map(iconManifest.groups.flatMap(group => group.icons.map(icon => [icon.name, parseInt(icon.codepoint, 16)])));
 
 async function checkMontanaWebfonts(page, goto) {
-  for (const path of ['guides/color.html', 'examples/first-page.html', 'previews/utility-typography.html']) {
+  for (const path of ['guides/color.html', 'previews/controls-button.html', 'previews/utility-typography.html']) {
     await goto(page, path);
     for (const [family, range] of [['Montana Sans Variable', '100 1000'], ['Montana Serif Variable', '400 700']]) {
       for (const style of ['normal', 'italic']) {
@@ -111,7 +111,7 @@ async function checkLinkUnderlines(page, goto) {
     assert.equal(await styleValue(controlLink, 'textDecorationLine'), 'none');
   }
 
-  await goto(page, 'examples/home.html');
+  await goto(page, 'previews/pilot-site-footer.html');
   const footerLink = page.locator('.site-footer-group a').first();
   await footerLink.hover();
   assert.equal(await styleValue(footerLink, 'textDecorationLine'), 'none');
@@ -403,7 +403,7 @@ try {
   await page.keyboard.press('Escape');
   assert.equal(await combo.getAttribute('aria-expanded'), 'false');
 
-  await goto(page, 'examples/events.html');
+  await goto(page, 'previews/pilot-events-search.html');
   const catalog = page.locator('[data-unit="event"]').first();
   const field = catalog.locator('[x-model="keyword"]');
   await field.fill('zzzzzz');
@@ -423,7 +423,7 @@ try {
   await checkCardsAndAccents(page, goto);
   await checkPilotViews(page, goto);
 
-  const directories = ['guides','utilities','collections','components','patterns','previews','examples'];
+  const directories = ['guides','utilities','collections','components','previews'];
   const sections = await Promise.all(directories.map(async directory => {
     const entries = await readdir(new URL('../dist/' + directory + '/', import.meta.url));
     return entries.filter(name => name.endsWith('.html')).map(name => directory + '/' + name);

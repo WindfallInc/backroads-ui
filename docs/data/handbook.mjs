@@ -1,4 +1,4 @@
-export const firstPageMarkup = `<!doctype html>
+const firstPageMarkup = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -47,12 +47,11 @@ export function handbook({section, table, code, previewFrame}) {
         {id:'first-page',category:'Getting started',title:'Build your first page',description:'Start with a static itinerary, then add a component and its behavior.',content:
             section('Link the styles and script',
                 '<p>Put this file beside the built <code>css</code>, <code>js</code>, and <code>assets</code> directories. Serve it over HTTP, then visit it in a browser. The styles cover the grid and button. Add the script when you use a component with Alpine state.</p>'+
-                code('HTML',firstPageMarkup)+
-                '<p><a href="../examples/first-page.html">Open the finished itinerary</a> and resize the browser to watch the columns reflow.</p>')+
+                code('HTML',firstPageMarkup))+
             section('Add one interactive component',
                 '<p>Copy a working example from the <a href="../components/index.html">component index</a>. For a dialog, keep the trigger, the <code>dialog</code>, and its label together. Open it with Enter, close it with Escape, and confirm focus returns to the trigger.</p>')+
             section('Test with real content',
-                '<p>Use a longer heading, check at 320 px, and test the actual links. Move to the <a href="../patterns/index.html">page examples</a> when you need a complete itinerary, listing, or search page.</p>')
+                '<p>Use a longer heading, check at 320 px, and test the actual links.</p>')
         },
         {id:'utilities-in-practice',title:'Style with utilities',description:'Compose Orca classes in HTML, then move repeated combinations into LESS.',content:
             section('Compose a block',
